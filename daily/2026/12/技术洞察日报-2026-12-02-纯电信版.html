@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术洞察日报 2026-12-02（纯电信版）</title>
+  <style>
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #1f2d2f;
+  --muted: #647174;
+  --line: #d9e3e0;
+  --teal: #207a74;
+  --teal-2: #e8f5f3;
+  --gold: #d79b31;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #263235;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+}
+.report-shell {
+  width: min(1180px, calc(100vw - 40px));
+  margin: 28px auto 48px;
+}
+.report-header {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.report-header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.report-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-meta span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fbfdfc;
+}
+.report-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.markdown {
+  line-height: 1.65;
+  margin: 0;
+  color: #263235;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.markdown h1 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  font-size: 26px;
+}
+.markdown h2 {
+  margin: 26px 0 12px;
+  padding: 8px 12px;
+  background: var(--teal-2);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+.markdown h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.report-return-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 16px;
+}
+.report-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdded9;
+  border-radius: 7px;
+  background: #f4faf8;
+  color: var(--teal);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.markdown a.report-return-button {
+  border-bottom: 0;
+}
+.report-return-button:hover {
+  border-color: #8dc8c1;
+  background: var(--teal-2);
+}
+.markdown p {
+  margin: 8px 0;
+}
+.markdown blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--gold);
+  background: #fff8ec;
+  color: #453525;
+  border-radius: 6px;
+}
+.markdown ul {
+  margin: 8px 0 12px 0;
+  padding-left: 22px;
+}
+.markdown li {
+  margin: 5px 0;
+}
+.daily-summary-box {
+  margin: 16px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #f4faf8;
+  color: #304744;
+}
+.daily-summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.daily-summary-box li {
+  margin: 5px 0;
+}
+.report-tabs {
+  margin: 18px 0 22px;
+}
+.report-tab-buttons {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.report-tab-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 10px 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-tab-button.active {
+  color: var(--teal);
+  border-color: #9bcfca;
+  background: var(--teal-2);
+}
+.report-tab-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  background: #eef7f5;
+  color: #0d7770;
+  border: 1px solid #c5dfdc;
+  font-size: 10px;
+  line-height: 1;
+}
+.report-tab-button.active .report-tab-icon {
+  background: #0f8c84;
+  border-color: #0f8c84;
+  color: #fff;
+}
+.report-tab-label {
+  white-space: nowrap;
+}
+.report-tab-panel {
+  display: none;
+  padding-top: 8px;
+}
+.report-tab-panel.active {
+  display: block;
+}
+.report-collapse {
+  margin: 14px 0 20px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #fbfefd;
+}
+.report-collapse > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #eef8f6;
+  border-radius: 8px;
+}
+.report-collapse-body {
+  padding: 0 14px 12px;
+}
+.markdown a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(32, 122, 116, 0.28);
+}
+.markdown strong {
+  color: var(--teal);
+}
+.markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f4f3;
+  color: #31545a;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  background: var(--teal-2);
+  border: 1px solid #bdded9;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.md-table {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 16px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.md-table th,
+.md-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: #f3f8f7;
+  color: var(--ink);
+}
+.numbered-line {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .report-shell { width: min(100vw - 20px, 1180px); margin-top: 12px; }
+  .report-header, .report-card { padding: 16px; }
+  .report-tab-buttons { position: static; }
+}
+</style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="report-header">
+      <h1>技术洞察日报 2026-12-02（纯电信版）</h1>
+      <div class="report-meta">
+        <span>报告类型：技术洞察日报</span>
+        <span>覆盖周期：2026-11-26T16:00:00+00:00 ~ 2026-12-02T16:00:00+00:00</span>
+        <span>HTML 导出时间：2026-12-02 17:23:55 CST</span>
+      </div>
+    </header>
+    <article class="report-card markdown">
+      <p><strong>日期：2026年12月02日</strong></p><p><strong>生成时间：2026-12-02 17:19 CST（Asia/Shanghai）</strong></p><p><strong>生效信源：9 个 | 本期条目：17 条 | 覆盖板块：4 个</strong></p><div class="daily-summary-box"><ul><li>板块分布：核心网与通信系统架构 9 条，标准、协议与产业联盟 3 条，通信设备供应商 3 条，通信服务提供商 2 条，合计 17 条。</li><li>日报内容：今日头条聚焦 <strong>NVIDIA推出Aerial Sense，仿真中检测精度平均提升41.2%</strong>，并同步关注3GPP披露6G节奏：迁移方案12月定夺、6G工作项2027年3月立项。</li><li>关键亮点：本期重点聚焦 核心网与通信系统架构、标准、协议与产业联盟、通信设备供应商、通信服务提供商，核心事件集中在 NVIDIA、3GPP，适合用于技术选型、竞品研判和专题复盘。</li></ul></div><hr><h2 id="report-return-daily-headlines">今日头条</h2><ul><li><a href="#event-294329">NVIDIA推出Aerial Sense，仿真中检测精度平均提升41.2%</a></li></ul><ul><li><a href="#event-295027">3GPP披露6G节奏：迁移方案12月定夺、6G工作项2027年3月立项</a></li></ul><div class="report-tabs" data-report-tabs><div class="report-tab-buttons"><button type="button" class="report-tab-button active" data-report-tab="report-tabs-0-0"><span class="report-tab-icon" aria-hidden="true">全</span><span class="report-tab-label">全部</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-1"><span class="report-tab-icon" aria-hidden="true">AI</span><span class="report-tab-label">AI产业&amp;行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-2"><span class="report-tab-icon" aria-hidden="true">基</span><span class="report-tab-label">基础竞争力</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-3"><span class="report-tab-icon" aria-hidden="true">5G</span><span class="report-tab-label">通信行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-4"><span class="report-tab-icon" aria-hidden="true">研</span><span class="report-tab-label">学术研究</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-5"><span class="report-tab-icon" aria-hidden="true">GH</span><span class="report-tab-label">开源&amp;GitHub 趋势</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-6"><span class="report-tab-icon" aria-hidden="true">引</span><span class="report-tab-label">大咖言论</span></button></div><div class="report-tab-panels"><section class="report-tab-panel active" data-report-panel="report-tabs-0-0"><hr><h2>核心网与通信系统架构</h2><h3 id="event-292915">1、ETSI OpenOP Release 2引入Keycloak认证与端到端运营商联邦</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">ETSI OpenOP</span> <span class="md-tag">CAMARA API</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>ETSI</strong>软件开发组OpenOP发布开放运营商平台Release 2，在安全、标准符合性、自动化部署与测试、多运营商协作四方面做增强。平台在Portal、API和联邦接口上统一采用Keycloak做认证授权；新增Data Lab模块用于跨分布式环境发布、发现和交换数据集；扩展<strong>CAMARA API</strong>覆盖流量影响、边缘应用管理、按需质量和位置检索；端到端运营商联邦对齐GSMA <strong>Operator Platform</strong> Group东西向接口规范，并配套架构仓库与文档，源码在<strong>ETSI</strong> Labs开放。</p><p>📌 <strong>总结</strong>：该版本把运营商能力开放的关键缺口落在认证与联邦两个方向上，Keycloak统一认证和GSMA东西向接口对齐意味着运营商间API互通有了可参考的开源实现。对核心网架构师和标准专家，<strong>Data</strong> Lab与<strong>CAMARA API</strong>扩展提供了边缘数据交换和QoD类能力的具体落地路径，也是评估GSMA <strong>Open</strong> Gateway生态成熟度的技术锚点。</p><p>来源：<a href="https://www.etsi.org/newsroom/news/openop-release-2/" target="_blank" rel="noreferrer">ETSI News Events</a></p><p>原文标题：ETSI OpenOP Release 2 Enhances Security, Federation and AI Capabilities</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293445">2、中国移动河北联合中兴完成云原生NFVO首局商用割接，连续稳定运行两月余</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">中国移动河北与中兴云原生NFVO</span> <span class="md-tag">容器化编排</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年9月10日，<strong>中国移动</strong>河北公司联合中兴通讯在河北廊坊完成云原生NFVO首局商用割接，截至11月下旬系统已连续稳定运行两个多月，业务运行平稳，并平稳度过中秋、国庆双节业务高峰，在流量激增场景下实现零故障。该网络云编排管理控制中心采用容器化、微服务与DevOps理念，以容器为基本编排单元，通过声明式API与统一编排入口实现网络能力服务化开放和网络服务秒级扩缩容，缩短新业务上线周期；通过虚机与容器网元统一编排、统一运维保护存量投资，并引入DPU与GPU等AI资源编排管理；依托微服务多副本部署、健康探针、自愈重启与持续集成、灰度升级实现网络持续在线。</p><p>📌 <strong>总结</strong>：NFVO是运营商网络云的核心编排中枢，其云原生化落地意味着编排层从以虚机为中心转向容器与虚机统一纳管，这为存量5G网元分批容器化改造提供了不推倒重建的演进路径，也把DPU、GPU等异构资源纳入统一编排视野，为后续算力类网元与AI负载进入网络云预留了调度入口。对核心网架构而言，声明式API、秒级扩缩容与灰度升级是网络云走向持续在线的关键能力；但素材未披露扩容规模、资源利用率和编排时延等量化指标，其规模化复制效果仍需后续商用局数据佐证。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1321911.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-291890">3、Omdia调查显示83%运营商计划多厂商5G核心网，SCP迁移暴露互操作难题</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">Omdia</span> <span class="md-tag">5G核心网SBA互操作</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：2026年11月，市场研究公司<strong>Omdia</strong>发布报告指出，5G核心网服务化架构本应实现厂商间互操作性与部署灵活性，但不同厂商在网络功能实现上的差异以及对服务通信代理通信模型支持的不一致，仍在带来集成挑战与供应商锁定风险。<strong>Omdia</strong>于2026年7月对111家通信服务提供商开展核心网调查，<strong>83%</strong>的受访者表示计划采用多厂商构建5G核心网。报告指出，多数早期5G SA部署尤其是基于3GPP <strong>Release</strong> 15的部署普遍采用模型B，即网络功能从NRF获取发现信息后相互建立直接服务关系，会产生大量需单独管理的点对点连接。随着运营商向引入SCP作为中心中介的模型C和模型D迁移，不同厂商NF支持的通信模型不一，部分仍沿用模型B流程，部分SCP厂商只允许针对模型C或模型D做系统级配置而不支持混合配置，同一厂商产品组合内部也可能存在不一致。运营商因此越来越多评估独立的中间协调与互操作性层。</p><p>📌 <strong>总结</strong>：对核心网架构师与设备商而言，该报告把SBA互操作问题定位在NF通信模型与SCP路由实现的组合差异上，说明模型B与模型D混合组网难以获得良好可扩展性。这提示SCP产品应明确支持模型C/D混合配置，NF产品需给出通信模型迁移路线，同时也为独立mediation层的产品机会提供依据。运营商在5G SA规模扩展阶段的架构选择将影响后续网络切片与漫游就绪度，标准侧也需要在互操作测试与配置规范上补强。</p><p>来源：<a href="https://www.c114.com.cn/wireless/2934/a1321776.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-291303">4、Elisa与Drei打通北欧至奥地利商用5G SA漫游连接</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">5G SA漫游</span> <span class="md-tag">BICS</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：欧洲运营商Elisa与Drei宣布开通商用5G独立组网国际漫游连接，Elisa用户在奥地利旅行时可接入Drei的5G SA网络，<strong>BICS</strong>作为批发互联平台提供5G <strong>Service Hub</strong>，通过传输层安全协议交换双方信令，并附带简化的漫游连接管理、分析能力与漫游引导功能。<strong>BICS</strong>自去年起已为双方提供<strong>5G SA漫游</strong>能力，Elisa自2024年起提供消费与企业5G SA套餐，并将该漫游视为面向IoT与企业连接用例的基础。Drei方面称此为欧洲首个此类商用服务，BICS所属Proximus Global将其定位为欧洲电信互联的里程碑。</p><p>📌 <strong>总结</strong>：<strong>5G SA漫游</strong>长期受限于SA核心网互操作与信令安全，此次商用连接表明基于TLS的信令交换与批发枢纽模式可以支撑跨境SA互通，为运营商把切片、低时延等SA能力扩展到漫游场景提供参考；对设备商与核心网架构而言，需关注SA漫游对信令网、安全网关和漫游引导策略的产品要求，但覆盖范围与规模仍有限。</p><p>来源：<a href="https://www.sdxcentral.com/news/nordics-and-continental-europe-tethered-in-new-5g-sa-roaming-connection/" target="_blank" rel="noreferrer">SDxCentral</a></p><p>原文标题：Nordics and continental Europe tethered in new 5G SA roaming connection</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293440">5、中国移动11.26亿元新通话集采公示，NCP与UMF能力建设推进</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">中国移动新通话集采</span> <span class="md-tag">NCP与UMF</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>中国移动</strong>2026至2027年新通话设备采购完成中标候选人公示，规模约<strong>11.26亿</strong>元、采购新建设备能力<strong>9024万</strong>户。NCP标包列出华为、中兴、东方通信及新讯数字科技等候选人；UMF标包以二次招标转谈判方式确定华为和中兴份额。</p><p>📌 <strong>总结</strong>：体现新通话能力网元与媒体面能力的持续建设投入；应区分候选人公示与最终合同，不把两个标包都简化为仅华为、中兴两家中标。</p><p>来源：<a href="https://www.c114.com.cn/news/118/a1321925.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-294502">6、Nokia与NVIDIA在T-Mobile现网跑通物理AI，机器人边缘响应快一倍</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">Nokia与NVIDIA AI-RAN</span> <span class="md-tag">边缘推理</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>Nokia</strong>与<strong>NVIDIA</strong>宣布其<strong>AI-</strong>RAN合作取得新进展，联合T-<strong>Mobile</strong> US及Serve <strong>Robotics</strong>、Vaidio在洛杉矶AEG旗下Dignity <strong>Health Sports</strong> Park落地两个物理AI应用：一是用场馆实时摄像头视频为运营团队提供车位占用与车辆计数、安全告警、自然语言视频检索和使用率热力图；二是支持Serve <strong>Robotics</strong>的交互机器人，把基于<strong>NVIDIA</strong> Cosmos模型的感知AI放在<strong>AI-</strong>RAN边缘运行，使其自主迎宾响应速度比在云端运行同样负载快一倍。方案由Vaidio的AI智能体、<strong>Nokia</strong> anyRAN软件与NVIDIA AI-RAN基础设施组成。</p><p>📌 <strong>总结</strong>：该里程碑把AI-RAN的讨论从“能否共存”推进到“能否变现”：同一套基础设施同时承载RAN与第三方AI负载，并给出边缘相对云端的响应速度对比，意味着运营商可把站址与边缘节点包装成低时延推理服务对外销售。对网络架构的影响在于RAN软件需具备AI工作负载编排、隔离与SLA保障能力，并推动边缘云与RAN在资源管理层融合；对设备商而言，谁能提供可被应用方直接调用的AI-RAN接口，谁就更容易锁定物理AI生态。</p><p>来源：<a href="https://www.mobileworldlive.com/ranvendors/nokia-nvidia-tout-ai-ran-physical-ai-milestone/" target="_blank" rel="noreferrer">Mobile World Live</a></p><p>原文标题：Nokia, Nvidia tout AI-RAN physical AI milestone</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293000">7、中国联通完成核心网域首个现网自治网络等级评估，故障诊断成功率98.3%</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">中国联通</span> <span class="md-tag">自治网络</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：TelecomTV周报转述<strong>中国联通</strong>核心网域现网自治评估：基于实际生产数据，按月成功5GC诊断数相对于总诊断数验证<strong>98.3%</strong>的诊断成功率，并由TM <strong>Forum</strong> ANLAV服务核验相关测试证据与自评结果。</p><p>📌 <strong>总结</strong>：该指标针对评估范围中的诊断成功率，不等于全网故障自动闭环率；其价值在于用可复现的现网数据评估核心网自治能力。</p><p>来源：<a href="https://www.telecomtv.com/content/ai/the-week-in-ai-native-telco-21-27-nov-2026-56785/" target="_blank" rel="noreferrer">TelecomTV Content</a></p><p>原文标题：The week in AI-native telco (21-27 Nov 2026)</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293011">8、西班牙电信将SA 5G覆盖马德里地铁18站，2027年一季度扩至30站</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">Telefónica</span> <span class="md-tag">SA 5G与DAS</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>Telefónica</strong>已在马德里地铁18个高客流车站启用Movistar 5G+，依托Metrocall中立主机的分布式天线系统。原文说明5G+是其5G SA商业名称；计划年底前覆盖24站，2027年一季度达到30站。</p><p>📌 <strong>总结</strong>：案例体现共享DAS基础设施对地下高密度场景的覆盖价值；18站是当前开通范围，30站是规划，不能把未来扩围当作已完成。</p><p>来源：<a href="https://www.mobileworldlive.com/spanish/telefonica-lleva-su-5g-sa-a-18-estaciones-del-metro-de-madrid-y-preve-30-en-2027/" target="_blank" rel="noreferrer">Mobile World Live</a></p><p>原文标题：Telefónica lleva su 5G SA a 18 estaciones del Metro de Madrid y prevé 30 en 2027</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-294495">9、SK电讯与LG Uplus开通5G SA，韩国三大运营商独立组网就位</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">SK电讯与LG Uplus</span> <span class="md-tag">5G独立组网</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：报道指出，SK Telecom与LG Uplus已在各自网络开通5G <strong>Standalone</strong>，加入自2021年提供相关服务的KT，韩国三大运营商均进入独立组网。</p><p>📌 <strong>总结</strong>：本条合并同一时间窗口内SKT及LG Uplus的SA商用报道，不重复刊登此前仅涉及SKT的同事件条目；不据此推断所有用户、终端或区域均已切换SA。</p><p>来源：<a href="https://www.telecoms.com/5g-6g/skt-and-lg-uplus-have-finally-launched-5g-standalone" target="_blank" rel="noreferrer">Telecoms.com</a></p><p>原文标题：SKT and LG Uplus have finally launched 5G standalone</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>标准、协议与产业联盟</h2><h3 id="event-295027">1、3GPP披露6G节奏：迁移方案12月定夺、6G工作项2027年3月立项</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">3GPP</span> <span class="md-tag">6G Rel-21</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：2026年11月18日录制的<strong>3GPP</strong>访谈中，<strong>TSG</strong> <strong>RAN</strong>主席Younsun <strong>Kim</strong>、SA主席Puneet Jain与CT主席Peter Schmitt披露：<strong>Rel-</strong>20中5G-Advanced的<strong>RAN</strong>1 <strong>Stage</strong> 3在卡尔加里会议冻结、其余工作组2027年二季度冻结；9月未达成一致的6G迁移方案（以6G为锚点或保留5G为锚点）推迟至12月<strong>TSG</strong> RAN#114定夺，6G工作项拟2027年3月批准；SA2围绕6G系统架构研究24个关键议题，重点包括AI代理在网络中的授权、安全、生命周期与可观测性，以及NAS信令路由和非连接服务边界；CT已就FS_6G_AIP_CT等6G协议研究立项，并计划推动IETF设立AI协议工作组；<strong>IMT-</strong>2030自评估计划2028年12月完成。</p><p>📌 <strong>总结</strong>：对设备商与运营商而言，6G时间表被具体锚定：迁移方案二选一的决定、2027年3月工作项批准与2028年12月自评估，直接约束预研排期与样机验证节奏。SA2围绕AI代理授权、生命周期与可观测性的讨论意味着核心网需提前规划代理身份、权限与治理接口，而不能把AI当作外挂优化层；CT提前启动协议分析并要求与RAN3对齐用户面协议，提示设备商在UPF与NAS演进上预留选项；CT拟借IETF承载AI协议，也意味着标准话语权部分外溢至IETF，需同步布局。</p><p>来源：<a href="https://www.3gpp.org/news-events/3gpp-news/calgary-videos" target="_blank" rel="noreferrer">3GPP</a></p><p>原文标题：Cold Calgary - Warm Debate &amp; TSG Chair Interviews</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293449">2、TM Forum发布自智网络测评白皮书3.0，本次峰会24个项目获L4认证</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">TM Forum</span> <span class="md-tag">自智网络L4认证</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>TM Forum</strong>在Innovate <strong>Asia</strong> 2026发布IG1392《自智网络等级测评白皮书3.0》，向23家运营商的46个测评项目颁证。峰会共有24个项目获得L4认证，中国移动、中国电信、中国联通有相关项目获证；24是峰会总数，不是三家中国运营商的合计数。</p><p>📌 <strong>总结</strong>：以标准化场景评估和复验把网络自治能力转成可核验结果，有助于定位能力差距和投资方向；获证范围应按具体业务场景理解，不能外推为运营商全网均达L4。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1321900.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293443">3、6G论坛专家提出以意图为交互入口，3GPP SA2已就6G架构融入AI达成中间结论</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">3GPP SA2 6G架构</span> <span class="md-tag">意图驱动与CCF</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：第五届6G前沿技术与趋势论坛讨论AI与算力进入网络、以意图替代参数交互等方向。中信科移动艾明介绍，3GPP SA2已就6G架构深度融入AI、接收处理意图等原则形成较高共识，通算协同CCF网元和数据框架等研究形成中间结论。</p><p>📌 <strong>总结</strong>：该信息是具名专家对标准化进展的介绍，不等于3GPP已发布最终6G标准；值得跟踪意图处理、通算协同与核心网功能设计的后续规范。</p><p>来源：<a href="https://www.c114.com.cn/wireless/2934/a1321920.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信设备供应商</h2><h3 id="event-294329">1、NVIDIA推出Aerial Sense，仿真中检测精度平均提升41.2%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">NVIDIA Aerial Sense</span> <span class="md-tag">ISAC</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>NVIDIA</strong>将无线测量、GPU加速信号处理和AI感知算法整合进Aerial <strong>Sense</strong>。其NeuralMTI模块用于抑制杂波和去噪；原文报告的仿真结果是检测精度平均提升<strong>41.2%</strong>、误检减少<strong>60.7%</strong>、杂波功率降低<strong>85倍</strong>，并非现网普遍实测指标。</p><p>📌 <strong>总结</strong>：把<strong>ISAC</strong>感知与AI-RAN基础设施结合，为蜂窝网络感知开发提供可编程工具；多模态感知参考设计尚未提供，落地效果仍取决于部署环境。</p><p>来源：<a href="https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/" target="_blank" rel="noreferrer">NVIDIA</a></p><p>原文标题：NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293453">2、英国电信在EE伦敦网络商用部署爱立信AI原生链路自适应调度器</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">爱立信</span> <span class="md-tag">AI原生RAN调度</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年11月，英国电信在旗下移动运营商EE的伦敦网络上激活<strong>爱立信</strong>AI原生链路自适应调度器，这是英国运营商首次将该软件功能从试验推进至全面商用部署。该功能运行于EE网络中已部署的AI就绪RAN Compute平台，完全通过远程软件更新完成，无需额外硬件和现场人工干预。与传统链路自适应相比，该AI原生模型不再依赖基于规则的反馈回路，而是持续分析实时无线环境，利用信道状态信息及其他设备数据即时预测最优下行传输速率。结果显示伦敦网络平均下载吞吐量提升<strong>26%</strong>，频谱效率提高超过<strong>13%</strong>，且未增加能耗。该成果建立在双方此前在曼彻斯特和爱丁堡部署高级RAN协调方案的基础上，ARC已使下行链路性能平均提升约<strong>19%</strong>。</p><p>📌 <strong>总结</strong>：这一商用部署表明AI原生无线调度已具备在现网规模落地并带来可量化增益的能力，吞吐提升<strong>26%</strong>和频谱效率提升超<strong>13%</strong>均通过软件升级实现，意味着运营商可在不新增硬件、不增加能耗的前提下释放既有网络容量潜力，对网络TCO和容量规划形成直接影响。对RAN与网络架构团队，模型依赖CSI等设备数据实时预测，提示AI与RAN计算平台的耦合将加深，软件定义优化可能成为设备商差异化竞争点；对商业主管，无需现场施工的远程升级模式也降低了功能商用推广的边际成本。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1321878.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-295038">3、陕西电信联合中兴通讯验证1.8G+3.5G上行3CC，单用户上行峰值达1.2Gbps</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中兴通讯</span> <span class="md-tag">上行三载波聚合</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：随着AI多模态交互、超高清视频实时回传和智能终端并发上传在高校等场景密集落地，传统“下行优先”的网络在上行带宽与边缘体验上出现短板。2026年12月，陕西电信与<strong>中兴通讯</strong>在陕西高校场景完成全国电信市场首个1.8GHz+3.5GHz<strong>上行三载波聚合</strong>商用验证：对1.8GHz频段实施NR重耕释放50M带宽补强上行覆盖与链路稳定性，与3.5GHz 200M大带宽协同聚合，实测单用户上行峰值达1.2Gbps。方案复用现网站址与天面资源，同时为2.1G+3.5G等中高频大上行组合积累外场数据。</p><p>📌 <strong>总结</strong>：该验证把5G-A大上行从技术试验推进到商用可复制阶段，对网络规划的直接价值在于：上行容量可以靠存量频谱重耕加多载波聚合获得，不必依赖大规模新增站点与天面，从而压低高校、体育场馆、产业园区等高密度上行场景的建网成本。对设备商而言，这为1.8G重耕与三载波聚合组合提供了可引用的外场性能数据，也提示上行能力正成为AI时代网络差异化的关键指标。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1321984.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-293462">1、du在迪拜现网以单台商用CPE实现U6GHz超5Gbps下行</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">du U6GHz商用测试</span> <span class="md-tag">端到端CPE</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：据C114报道，继9月底阿联酋etisalat宣布全球首个U6GHz商用网络投入运营后，该国另一家主要运营商du在迪拜现网测试中，利用单台商用U6GHz CPE实现超过5Gbps的单用户下行速率，且全部聚合载波均来自U6GHz、没有其他频段参与，测试基于商用现网而非实验环境。du首席技术官Saleem Al Blooshi表示，随着配套芯片组和商用终端成熟，计划将U6GHz与C-band结合在商用网络实现单用户10Gbps，以支撑阿联酋TDRA提出的万兆智国愿景。</p><p>📌 <strong>总结</strong>：此前U6GHz的进展多集中在网络侧，du的测试首次在公开信息中证明终端侧商用CPE可接入并跑出5Gbps以上速率，使700MHz连续频谱的价值从容量潜力转为可交付业务能力；对运营商而言，U6GHz叠加C-band的10Gbps路线图将影响频谱投资与5G-A演进节奏，对设备与终端厂商则意味着芯片组和CPE成熟度成为规模商用的关键路径。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1321839.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-292806">2、爱立信移动报告：2026年迄今5G新增4.8亿连接，GenAI流量开始显现</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">Ericsson Mobility Report</span> <span class="md-tag">6G预测</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：爱立信2026年11月移动报告新闻材料称，2026年迄今新增5G连接<strong>4.8亿</strong>，GenAI已产生较小但值得注意的流量影响。材料同时给出2032年底6G连接及人口覆盖预测。</p><p>📌 <strong>总结</strong>：应区分年内迄今统计与全年最终数，也不能将远期<strong>6G预测</strong>写成已实现规模；现有材料可支撑流量趋势观察，不补造未抓取的详细测量。</p><p>来源：<a href="https://www.ericsson.com/en/press-releases/2026/11/ericsson-mobility-report-november-2026-the-green-shoots-of-genai-traffic-are-growing" target="_blank" rel="noreferrer">Ericsson</a></p><p>原文标题：Ericsson Mobility Report November 2026: the green shoots of GenAI traffic are growing</p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-1"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-2"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-3"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信设备供应商</h2><h3 id="event-294329">1、NVIDIA推出Aerial Sense，仿真中检测精度平均提升41.2%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">NVIDIA Aerial Sense</span> <span class="md-tag">ISAC</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>NVIDIA</strong>将无线测量、GPU加速信号处理和AI感知算法整合进Aerial <strong>Sense</strong>。其NeuralMTI模块用于抑制杂波和去噪；原文报告的仿真结果是检测精度平均提升<strong>41.2%</strong>、误检减少<strong>60.7%</strong>、杂波功率降低<strong>85倍</strong>，并非现网普遍实测指标。</p><p>📌 <strong>总结</strong>：把<strong>ISAC</strong>感知与AI-RAN基础设施结合，为蜂窝网络感知开发提供可编程工具；多模态感知参考设计尚未提供，落地效果仍取决于部署环境。</p><p>来源：<a href="https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/" target="_blank" rel="noreferrer">NVIDIA</a></p><p>原文标题：NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-293453">2、英国电信在EE伦敦网络商用部署爱立信AI原生链路自适应调度器</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">爱立信</span> <span class="md-tag">AI原生RAN调度</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年11月，英国电信在旗下移动运营商EE的伦敦网络上激活<strong>爱立信</strong>AI原生链路自适应调度器，这是英国运营商首次将该软件功能从试验推进至全面商用部署。该功能运行于EE网络中已部署的AI就绪RAN Compute平台，完全通过远程软件更新完成，无需额外硬件和现场人工干预。与传统链路自适应相比，该AI原生模型不再依赖基于规则的反馈回路，而是持续分析实时无线环境，利用信道状态信息及其他设备数据即时预测最优下行传输速率。结果显示伦敦网络平均下载吞吐量提升<strong>26%</strong>，频谱效率提高超过<strong>13%</strong>，且未增加能耗。该成果建立在双方此前在曼彻斯特和爱丁堡部署高级RAN协调方案的基础上，ARC已使下行链路性能平均提升约<strong>19%</strong>。</p><p>📌 <strong>总结</strong>：这一商用部署表明AI原生无线调度已具备在现网规模落地并带来可量化增益的能力，吞吐提升<strong>26%</strong>和频谱效率提升超<strong>13%</strong>均通过软件升级实现，意味着运营商可在不新增硬件、不增加能耗的前提下释放既有网络容量潜力，对网络TCO和容量规划形成直接影响。对RAN与网络架构团队，模型依赖CSI等设备数据实时预测，提示AI与RAN计算平台的耦合将加深，软件定义优化可能成为设备商差异化竞争点；对商业主管，无需现场施工的远程升级模式也降低了功能商用推广的边际成本。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1321878.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-295038">3、陕西电信联合中兴通讯验证1.8G+3.5G上行3CC，单用户上行峰值达1.2Gbps</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中兴通讯</span> <span class="md-tag">上行三载波聚合</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：随着AI多模态交互、超高清视频实时回传和智能终端并发上传在高校等场景密集落地，传统“下行优先”的网络在上行带宽与边缘体验上出现短板。2026年12月，陕西电信与<strong>中兴通讯</strong>在陕西高校场景完成全国电信市场首个1.8GHz+3.5GHz<strong>上行三载波聚合</strong>商用验证：对1.8GHz频段实施NR重耕释放50M带宽补强上行覆盖与链路稳定性，与3.5GHz 200M大带宽协同聚合，实测单用户上行峰值达1.2Gbps。方案复用现网站址与天面资源，同时为2.1G+3.5G等中高频大上行组合积累外场数据。</p><p>📌 <strong>总结</strong>：该验证把5G-A大上行从技术试验推进到商用可复制阶段，对网络规划的直接价值在于：上行容量可以靠存量频谱重耕加多载波聚合获得，不必依赖大规模新增站点与天面，从而压低高校、体育场馆、产业园区等高密度上行场景的建网成本。对设备商而言，这为1.8G重耕与三载波聚合组合提供了可引用的外场性能数据，也提示上行能力正成为AI时代网络差异化的关键指标。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1321984.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-293462">1、du在迪拜现网以单台商用CPE实现U6GHz超5Gbps下行</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">du U6GHz商用测试</span> <span class="md-tag">端到端CPE</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：据C114报道，继9月底阿联酋etisalat宣布全球首个U6GHz商用网络投入运营后，该国另一家主要运营商du在迪拜现网测试中，利用单台商用U6GHz CPE实现超过5Gbps的单用户下行速率，且全部聚合载波均来自U6GHz、没有其他频段参与，测试基于商用现网而非实验环境。du首席技术官Saleem Al Blooshi表示，随着配套芯片组和商用终端成熟，计划将U6GHz与C-band结合在商用网络实现单用户10Gbps，以支撑阿联酋TDRA提出的万兆智国愿景。</p><p>📌 <strong>总结</strong>：此前U6GHz的进展多集中在网络侧，du的测试首次在公开信息中证明终端侧商用CPE可接入并跑出5Gbps以上速率，使700MHz连续频谱的价值从容量潜力转为可交付业务能力；对运营商而言，U6GHz叠加C-band的10Gbps路线图将影响频谱投资与5G-A演进节奏，对设备与终端厂商则意味着芯片组和CPE成熟度成为规模商用的关键路径。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1321839.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-292806">2、爱立信移动报告：2026年迄今5G新增4.8亿连接，GenAI流量开始显现</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">Ericsson Mobility Report</span> <span class="md-tag">6G预测</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：爱立信2026年11月移动报告新闻材料称，2026年迄今新增5G连接<strong>4.8亿</strong>，GenAI已产生较小但值得注意的流量影响。材料同时给出2032年底6G连接及人口覆盖预测。</p><p>📌 <strong>总结</strong>：应区分年内迄今统计与全年最终数，也不能将远期<strong>6G预测</strong>写成已实现规模；现有材料可支撑流量趋势观察，不补造未抓取的详细测量。</p><p>来源：<a href="https://www.ericsson.com/en/press-releases/2026/11/ericsson-mobility-report-november-2026-the-green-shoots-of-genai-traffic-are-growing" target="_blank" rel="noreferrer">Ericsson</a></p><p>原文标题：Ericsson Mobility Report November 2026: the green shoots of GenAI traffic are growing</p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-4"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-5"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-6"><ul><li>暂无入选条目</li></ul></section></div></div><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>快报候选</h2><ul><li><strong>ETSI OpenOP Release 2引入Keycloak认证与端到端运营商联邦</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>中国移动河北联合中兴完成云原生NFVO首局商用割接，连续稳定运行两月余</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>Omdia调查显示83%运营商计划多厂商5G核心网，SCP迁移暴露互操作难题</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>Elisa与Drei打通北欧至奥地利商用5G SA漫游连接</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>中国移动11.26亿元新通话集采公示，NCP与UMF能力建设推进</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>Nokia与NVIDIA在T-Mobile现网跑通物理AI，机器人边缘响应快一倍</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>中国联通完成核心网域首个现网自治网络等级评估，故障诊断成功率98.3%</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>西班牙电信将SA 5G覆盖马德里地铁18站，2027年一季度扩至30站</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li></ul><h2>统计</h2><table class="md-table"><tr><th>板块</th><th>条目数</th></tr><tr><td>核心网与通信系统架构</td><td>9</td></tr><tr><td>标准、协议与产业联盟</td><td>3</td></tr><tr><td>通信设备供应商</td><td>3</td></tr><tr><td>通信服务提供商</td><td>2</td></tr><tr><td><strong>合计</strong></td><td><strong>17</strong></td></tr></table>
+    </article>
+  </main>
+  <script>
+document.querySelectorAll("[data-report-tabs]").forEach((container) => {
+  const buttons = Array.from(container.querySelectorAll("[data-report-tab]"));
+  const panels = Array.from(container.querySelectorAll("[data-report-panel]"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.reportTab;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.reportPanel === target));
+    });
+  });
+});
+function activateReportPanelForElement(element) {
+  const panel = element && element.closest("[data-report-panel]");
+  if (!panel) return;
+  const tabs = panel.closest("[data-report-tabs]");
+  if (!tabs) return;
+  const panelId = panel.dataset.reportPanel;
+  tabs.querySelectorAll("[data-report-tab]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.reportTab === panelId);
+  });
+  tabs.querySelectorAll("[data-report-panel]").forEach((item) => {
+    item.classList.toggle("active", item === panel);
+  });
+}
+document.querySelectorAll("[data-report-return-target]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetId = button.dataset.reportReturnTarget || "";
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    activateReportPanelForElement(target);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target.id && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${target.id}`);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
