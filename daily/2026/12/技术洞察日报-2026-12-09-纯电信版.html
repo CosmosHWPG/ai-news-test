@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术洞察日报 2026-12-09（纯电信版）</title>
+  <style>
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #1f2d2f;
+  --muted: #647174;
+  --line: #d9e3e0;
+  --teal: #207a74;
+  --teal-2: #e8f5f3;
+  --gold: #d79b31;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #263235;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+}
+.report-shell {
+  width: min(1180px, calc(100vw - 40px));
+  margin: 28px auto 48px;
+}
+.report-header {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.report-header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.report-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-meta span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fbfdfc;
+}
+.report-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.markdown {
+  line-height: 1.65;
+  margin: 0;
+  color: #263235;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.markdown h1 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  font-size: 26px;
+}
+.markdown h2 {
+  margin: 26px 0 12px;
+  padding: 8px 12px;
+  background: var(--teal-2);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+.markdown h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.report-return-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 16px;
+}
+.report-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdded9;
+  border-radius: 7px;
+  background: #f4faf8;
+  color: var(--teal);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.markdown a.report-return-button {
+  border-bottom: 0;
+}
+.report-return-button:hover {
+  border-color: #8dc8c1;
+  background: var(--teal-2);
+}
+.markdown p {
+  margin: 8px 0;
+}
+.markdown blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--gold);
+  background: #fff8ec;
+  color: #453525;
+  border-radius: 6px;
+}
+.markdown ul {
+  margin: 8px 0 12px 0;
+  padding-left: 22px;
+}
+.markdown li {
+  margin: 5px 0;
+}
+.daily-summary-box {
+  margin: 16px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #f4faf8;
+  color: #304744;
+}
+.daily-summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.daily-summary-box li {
+  margin: 5px 0;
+}
+.report-tabs {
+  margin: 18px 0 22px;
+}
+.report-tab-buttons {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.report-tab-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 10px 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-tab-button.active {
+  color: var(--teal);
+  border-color: #9bcfca;
+  background: var(--teal-2);
+}
+.report-tab-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  background: #eef7f5;
+  color: #0d7770;
+  border: 1px solid #c5dfdc;
+  font-size: 10px;
+  line-height: 1;
+}
+.report-tab-button.active .report-tab-icon {
+  background: #0f8c84;
+  border-color: #0f8c84;
+  color: #fff;
+}
+.report-tab-label {
+  white-space: nowrap;
+}
+.report-tab-panel {
+  display: none;
+  padding-top: 8px;
+}
+.report-tab-panel.active {
+  display: block;
+}
+.report-collapse {
+  margin: 14px 0 20px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #fbfefd;
+}
+.report-collapse > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #eef8f6;
+  border-radius: 8px;
+}
+.report-collapse-body {
+  padding: 0 14px 12px;
+}
+.markdown a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(32, 122, 116, 0.28);
+}
+.markdown strong {
+  color: var(--teal);
+}
+.markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f4f3;
+  color: #31545a;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  background: var(--teal-2);
+  border: 1px solid #bdded9;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.md-table {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 16px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.md-table th,
+.md-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: #f3f8f7;
+  color: var(--ink);
+}
+.numbered-line {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .report-shell { width: min(100vw - 20px, 1180px); margin-top: 12px; }
+  .report-header, .report-card { padding: 16px; }
+  .report-tab-buttons { position: static; }
+}
+</style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="report-header">
+      <h1>技术洞察日报 2026-12-09（纯电信版）</h1>
+      <div class="report-meta">
+        <span>报告类型：技术洞察日报</span>
+        <span>覆盖周期：2026-12-02T16:00:00+00:00 ~ 2026-12-09T16:00:00+00:00</span>
+        <span>HTML 导出时间：2026-12-10 02:52:22 CST</span>
+      </div>
+    </header>
+    <article class="report-card markdown">
+      <p><strong>日期：2026年12月09日</strong></p><p><strong>生成时间：2026-12-10 01:50 CST（Asia/Shanghai）</strong></p><p><strong>生效信源：9 个 | 本期条目：30 条 | 覆盖板块：4 个</strong></p><div class="daily-summary-box"><ul><li>板块分布：核心网与通信系统架构 7 条，标准、协议与产业联盟 3 条，通信设备供应商 8 条，通信服务提供商 12 条，合计 30 条。</li><li>日报内容：今日头条聚焦 <strong>Bouygues与Ericsson在法国5G商用网部署AI调度器，下行吞吐均值提升13%</strong>。</li><li>关键亮点：本期重点聚焦 核心网与通信系统架构、标准、协议与产业联盟、通信设备供应商、通信服务提供商，核心事件集中在 Ericsson，适合用于技术选型、竞品研判和专题复盘。</li></ul></div><hr><h2 id="report-return-daily-headlines">今日头条</h2><ul><li><a href="#event-300727">Bouygues与Ericsson在法国5G商用网部署AI调度器，下行吞吐均值提升13%</a></li></ul><div class="report-tabs" data-report-tabs><div class="report-tab-buttons"><button type="button" class="report-tab-button active" data-report-tab="report-tabs-0-0"><span class="report-tab-icon" aria-hidden="true">全</span><span class="report-tab-label">全部</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-1"><span class="report-tab-icon" aria-hidden="true">AI</span><span class="report-tab-label">AI产业&amp;行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-2"><span class="report-tab-icon" aria-hidden="true">基</span><span class="report-tab-label">基础竞争力</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-3"><span class="report-tab-icon" aria-hidden="true">5G</span><span class="report-tab-label">通信行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-4"><span class="report-tab-icon" aria-hidden="true">研</span><span class="report-tab-label">学术研究</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-5"><span class="report-tab-icon" aria-hidden="true">GH</span><span class="report-tab-label">开源&amp;GitHub 趋势</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-6"><span class="report-tab-icon" aria-hidden="true">引</span><span class="report-tab-label">大咖言论</span></button></div><div class="report-tab-panels"><section class="report-tab-panel active" data-report-panel="report-tabs-0-0"><hr><h2>核心网与通信系统架构</h2><h3 id="event-299689">1、中国移动6G智简无线网络完成样机云化验证，部署效率提升超50%</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">中国移动</span> <span class="md-tag">6G智简无线网络</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：刘光毅介绍<strong>6G智简无线网络</strong>：云化资源、端到端服务化、内生AI和数字孪生协同。<strong>中国移动</strong>支持10余家单位样机云化升级；文中称部分场景部署效率提升超<strong>50%</strong>、资源利用率超<strong>60%</strong>，RRC模块化减少会话建立时延和处理步骤。</p><p>📌 <strong>总结</strong>：指标属于样机和特定场景，不冒充全网商用；QoAIS把用户意图映射为服务链并联合通信/计算资源调度。</p><p>来源：<a href="https://www.c114.com.cn/wireless/2934/a1322088.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-299696">2、邬贺铨提出6G以演进式嵌入引入AI推理，而非GPU原生重构架构</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">6G架构演进</span> <span class="md-tag">演进式嵌入</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：邬贺铨比较6G<strong>演进式嵌入</strong>AI与GPU原生重构，主张沿用通信确定性数据路径、以ASIC配NPU/轻量FPGA按需推理并保留规则校验和失效回滚；任务包括核心网拥塞控制/<strong>QoS</strong>、终端卸载及外部推理。</p><p>📌 <strong>总结</strong>：这是技术路线主张，不是部署结果；其对公众6G网承接外部推理的经济性持谨慎态度，不能删掉适用条件。</p><p>来源：<a href="https://www.c114.com.cn/wireless/2934/a1322050.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-303284">3、中国电信TeleAI将智传网解码模型部署上星，1080P传输带宽降至40kbps</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">中国电信智传网AI Flow</span> <span class="md-tag">星地传输</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：TeleAI将智传网解码模型部署上星并完成星地联调，以词元流传输、星上重建再回传视频。文章称1080P生成式传输带宽降至40kbps以下，音频可低至0.266kbps。</p><p>📌 <strong>总结</strong>：这是特定应用验证，非大规模星座商业闭环；编解码指标按文章明确场景表达，不把全部文章的市场预测当技术事实。</p><p>来源：<a href="https://www.c114.com.cn/satellite/2514/a1322220.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-304162">4、中国移动王晓云提出6G智能体化网络架构ABA，主张先落地Agentic-SBA</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">中国移动王晓云团队</span> <span class="md-tag">智能体化网络架构ABA</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：<strong>中国移动</strong>王晓云提出以智能体作为6G服务对象的ABA架构：意图处理层负责解析、分解、编排和闭环，任务调度层组织连接、数据、计算与安全智能体，工具执行层调用网络执行单元。她主张当前先构建Agentic-<strong>SBA</strong>，在<strong>SBA</strong>中适度引入智能体。</p><p>📌 <strong>总结</strong>：这是具名专家的架构与分阶段演进主张，不是已落地ABA产品或已确定的3GPP标准；接口和端网意图协议也需同步演进。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1322243.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305134">5、Telefónica德国终止双核心网试验，爱立信独揽约3500万用户5G核心网</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">Telefónica德国与爱立信5G核心网</span> <span class="md-tag">AWS Outposts与CNIS</span> <span class="md-tag">竞争威胁</span></p><p>📋 <strong>要点</strong>：<strong>Light Reading</strong>报道，Telefónica德国结束Nokia与Ericsson双核心网试验，Nokia发言人确认退出，AWS仍参与。Ericsson称新方案跨<strong>AWS Outposts与CNIS</strong>，支持约<strong>3500万</strong>用户。</p><p>📌 <strong>总结</strong>：正文明确厂商未披露各网元落在哪个平台；UPF在Outposts、控制面在CNIS是记者推断，不写成已确认的部署分工。</p><p>来源：<a href="https://www.lightreading.com/mobile-core/nokia-loses-at-telef-nica-germany-in-5g-core-as-ericsson-wins" target="_blank" rel="noreferrer">Light Reading</a></p><p>原文标题：Nokia loses at Telefónica Germany in 5G core as Ericsson wins</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-304152">6、浙江移动联合华为完成国内首个接入网抗量子试点，运维通道TLS叠加PQC</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">浙江移动与华为</span> <span class="md-tag">后量子密码PQC</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：<strong>浙江移动与华为</strong>在现网运维通道升级TLS，采用经典与NIST后量子密钥封装算法混合方案，验证兼容性、业务连续性和抗量子加密通道。</p><p>📌 <strong>总结</strong>：试点证明特定迁移路径可行，源文未给出通用性能百分比，不补写。</p><p>来源：<a href="https://www.c114.com.cn/news/126/a1322280.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-303606">7、LG Uplus在万人棒球赛验证SA 5G网络切片上行直播</h3><p><span class="md-tag">核心网与通信系统架构</span> <span class="md-tag">LG Uplus</span> <span class="md-tag">网络切片</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>LG Uplus</strong>在首尔万人棒球赛中以SA 5G切片承载裁判头盔及移动云台摄像头的高清上行，验证高负荷场景视频传输，并结合兼容终端及转播系统。</p><p>📌 <strong>总结</strong>：12月5日的具体试验区别于此前SA网络开通；后续一万客户试验至2027年3月，不写成已完成。</p><p>来源：<a href="https://www.mobileworldlive.com/industry/lg-uplus-fields-sa-5g-slicing-trial/" target="_blank" rel="noreferrer">Mobile World Live</a></p><p>原文标题：LG Uplus fields SA 5G slicing trial</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>标准、协议与产业联盟</h2><h3 id="event-300763">1、ITU-T SG5 成立 AI+能源焦点组，为 2030 年近 945TWh 数据中心用电预置标准</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">ITU FG-AIEnergy</span> <span class="md-tag">预标准化</span> <span class="md-tag">能耗下降</span></p><p>📋 <strong>要点</strong>：ITU技术博客解释AI+能源焦点组的<strong>预标准化</strong>任务，包括算力负荷与电网协调、可再生能源、需求侧弹性、能效及生命周期方法，目标是形成术语、报告和路线图。</p><p>📌 <strong>总结</strong>：焦点组10月29日成立，本文是技术说明而非12月新成立或已完成标准；2030年<strong>945T</strong>Wh是IEA预测。</p><p>来源：<a href="https://www.itu.int/hub/2026/12/ai-and-energy-rising-demand-new-opportunities/" target="_blank" rel="noreferrer">ITU</a></p><p>原文标题：AI and energy: Rising demand, new opportunities</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-299395">2、Google 以最高级别加入 CAMARA，推动电信网络API开放与互操作</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">CAMARA</span> <span class="md-tag">网络API</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：Google作为Premier Member加入<strong>CAMARA</strong>并参与治理。公告将FIDO的手机号码持有验证PNPV与开放、可互操作的运营商<strong>网络API</strong>连接，以支持抗钓鱼验证并降低跨运营商碎片化。</p><p>📌 <strong>总结</strong>：成员加入已经宣布，PNPV全球规模互通仍是协作方向，不写成已全面商用替代短信OTP。</p><p>来源：<a href="https://www.linuxfoundation.org/press/camara-welcomes-google-as-a-premier-member-to-advance-open-interoperable-network-apis-1" target="_blank" rel="noreferrer">Linux Foundation Press</a></p><p>原文标题：CAMARA Welcomes Google as a Premier Member to Advance Open, Interoperable Network APIs</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301423">3、VIAVI 的 Site Spacing rApp 完成与三星 Non-RT RIC 互操作验证</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">VIAVI Site Spacing rApp</span> <span class="md-tag">O-RAN Non-RT RIC</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>VIAVI Site Spacing rApp</strong>在三星CognitiV <strong>VISTA Non-RT</strong> RIC上完成互操作集成，通过API部署，使用4G/5G配置及位置数据分析站间距。</p><p>📌 <strong>总结</strong>：云测试完成验证的是该rApp，不外推所有rApp或运营商现网已接入。</p><p>来源：<a href="https://www.c114.com.cn/news/50/a1322120.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信设备供应商</h2><h3 id="event-300727">1、Bouygues与Ericsson在法国5G商用网部署AI调度器，下行吞吐均值提升13%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Ericsson AI原生调度器</span> <span class="md-tag">5G RAN</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：Bouygues与<strong>Ericsson</strong>在法兰西岛5G网引入AI-native <strong>Scheduler</strong> for <strong>Link Adaptation</strong>，平均下行吞吐提升<strong>13%</strong>，部分区域达<strong>21%</strong>，部分站点频谱效率提升最高<strong>19.5%</strong>。</p><p>📌 <strong>总结</strong>：区域商用部署已发生，2027年全国商用是目标；三组数字的统计范围不同，不能混为全网平均。</p><p>来源：<a href="https://www.ericsson.com/en/press-releases/3/2026/bouygues-telecom-and-ericsson-bring-ai-into-mobile-networks" target="_blank" rel="noreferrer">Ericsson</a></p><p>原文标题：Bouygues Telecom and Ericsson bring AI to mobile networks with a first real-world deployment in France</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305690">2、中信科移动提出AutoRAN四层架构，以数字孪生预验证约束AI网络动作</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中信科移动</span> <span class="md-tag">6G</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中信科移动</strong>白晨介绍AutoRAN意图驱动架构，将编排中枢、区域网络智能、多站协同智能和空口内生智能分为四层。候选策略先在数字孪生环境复现，核验权限、动作范围与回退条件，再进入实体网络持续监控。</p><p>📌 <strong>总结</strong>：机制把策略预验证、运行中监控、异常降级或人工接管和执行数据回流串成闭环。本条聚焦新披露的AutoRAN安全执行路径，不重复已推送的SA2意图/CCF中间结论；它仍是具名技术介绍而非现网商用验收。</p><p>来源：<a href="https://www.c114.com.cn/news/654/a1322335.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-298936">3、爱立信联合联发科与T-Mobile完成跨厂商Pre-6G OTA试验，时延低至4毫秒</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Pre-6G跨厂商OTA试验</span> <span class="md-tag">端到端时延</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>Ericsson</strong>、联发科与T-Mobile完成跨供应商Pre-6G OTA连接测试，源摘要报告端到端延迟低至4毫秒。</p><p>📌 <strong>总结</strong>：仅证明所述外场互通与延迟结果，不能据短摘要补出频段、规模或已商用。</p><p>来源：<a href="https://www.ericsson.com/zh-tw/press-releases/2/2026/ericsson-mediatek-achieve-worlds-first-successful-multi-vendor-pre-6g-joint-field-trial-with-t-mobile-us" target="_blank" rel="noreferrer">Ericsson</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-300048">4、德国电信与Nokia试点自动跟踪多频段微波天线，传感器自动重对准稳住E波段回传</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Nokia</span> <span class="md-tag">E波段微波回传</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：德国电信与<strong>Nokia</strong>试验自动跟踪多频段微波天线，结合80GHz E波段和18GHz微波，传感器测桅杆位移后由机械控制自动重对准。</p><p>📌 <strong>总结</strong>：这是具名试验及具体控制机制，未给出全网可用率收益或成本数字。</p><p>来源：<a href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/staying-aligned-in-wind-and-heat-new-multiband-antenna-adjusts-automatically" target="_blank" rel="noreferrer">Telekom Media</a></p><p>原文标题：Staying aligned in wind and heat: New multiband antenna adjusts automatically</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-300921">5、Orange西班牙联合Ericsson在5G SA商用网部署AI调度，下载速率提升超20%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Ericsson AI-native Sche…</span> <span class="md-tag">5G SA</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：Orange西班牙马德里商用<strong>5G SA</strong>试验以已有Ericsson设备的软件AI调度提升下行超<strong>20%</strong>，频谱效率提升<strong>10%</strong>，报道试验在7月完成并逐步推广。</p><p>📌 <strong>总结</strong>：与英文同事件去重；不能把7月试验改写为12月刚完成。</p><p>来源：<a href="https://www.mobileworldlive.com/spanish/orange-espana-mejora-mas-de-un-20-la-descarga-en-5g-con-ia-de-ericsson/" target="_blank" rel="noreferrer">Mobile World Live</a></p><p>原文标题：Orange España mejora más de un 20% la descarga en 5G con IA de Ericsson</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-304154">6、华为5G-A无源物联基站通过信通院外场测试，具备预商用能力</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">华为5G-A无源物联基站</span> <span class="md-tag">Ambient IoT</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：信通院公布<strong>华为5G-A无源物联基站</strong>外场测试：900MHz、38dBm，接收灵敏度优于R19指标2至6dB；LOS标签盘存距离51米、多标签盘存成功率<strong>100%</strong>。</p><p>📌 <strong>总结</strong>：仅外场条件和预商用能力，不能写成任意场景51米或已大规模商用。</p><p>来源：<a href="https://www.c114.com.cn/news/126/a1322276.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301400">7、中兴通讯参与发布智能云网操作系统4.0，质差预警准确率超93%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中兴通讯</span> <span class="md-tag">云网自智</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：昆仑联盟发布智能云网操作系统4.0；案例由VoLTE/VoNR信令监测和告警拨测组成车辆网络质量保障，<strong>PMAS-</strong>QEO多智能体系统实现质差研判与优化闭环，场景验证准确率超<strong>93%</strong>。</p><p>📌 <strong>总结</strong>：<strong>93%</strong>是具体场景验证，不等于全网根因判断准确率；奖项不是独立技术性能证明。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1322198.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-304168">8、中国电信2026年城域云网MCN集采落定，华为中兴新华三入围1.14万台</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中国电信MCN集采</span> <span class="md-tag">华为中兴新华三</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>城域云网MCN集采完成评审，华为、中兴、新华三等入围，三个标包包括MCN-A3 9674台、<strong>Leaf</strong> 1670台、<strong>Spine</strong> 67台。</p><p>📌 <strong>总结</strong>：合计11411台是集采范围，不是已交付安装量，也非供应商已实现收入。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322229.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-299686">1、中国电信AI终端首年落地48款AI手机，终端智能体平台覆盖16个品类</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信</span> <span class="md-tag">AI终端</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>介绍终端智能体服务平台覆盖16品类、40余终端和83项能力，报告eSIM/北斗短信端网试验及基于端侧服务的QoE保障试验，并通过标准、试验与认证推进接入。</p><p>📌 <strong>总结</strong>：将平台和端网能力与销量统计分开，不把终端销售数当成核心网性能。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322099.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305013">2、英国EE在Alexandra Palace部署5G SA，用Ericsson Radio Dot应对高密度场馆</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">EE（BT）</span> <span class="md-tag">5G SA室内覆盖</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：EE在伦敦Alexandra Palace扩展5G SA覆盖，针对复杂室内环境和高密度活动部署<strong>Ericsson</strong> <strong>Radio Dot</strong>，<strong>Great</strong> Hall采用内置天线小型无线单元。</p><p>📌 <strong>总结</strong>：这是具名场馆部署，和EE伦敦AI调度器的网络级软件部署不是同一事件。</p><p>来源：<a href="https://www.sdxcentral.com/news/brit-operator-giant-banks-on-ericsson-in-5g-sa-upgrade-to-historic-london-venue/" target="_blank" rel="noreferrer">SDxCentral</a></p><p>原文标题：Brit operator giant banks on Ericsson in 5G SA upgrade to historic London venue</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-297017">3、T-Mobile联合Nokia与英伟达，用AI-RAN同一GPU承载机器人与视频分析</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">T-Mobile AI-RAN</span> <span class="md-tag">共享GPU算力</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>T-Mobile</strong>、Nokia与Nvidia在洛杉矶体育场私有5G网共用GPU运行RAN、视频分析和交互式机器人；文中明确核心信令未放在停车场COW节点。</p><p>📌 <strong>总结</strong>：这是演示，文章正文标12月2日；须按原生时间凭证与已推送历史核对，不能当成新完成的商用网络。</p><p>来源：<a href="https://www.lightreading.com/ai-machine-learning/t-mobile-connects-talking-robots-in-latest-ai-ran-test-with-nokia-and-nvidia" target="_blank" rel="noreferrer">Light Reading</a></p><p>原文标题：T-Mobile connects talking robots in latest AI-RAN test with Nokia and Nvidia</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-299681">4、中国电信成立全国飞服运营团队并启动低空新型基础设施建设</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信低空端到端能力体系</span> <span class="md-tag">低空经济</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>升级AI+1+1+4+N低空能力体系，以综合服务底座和空天地融合网络支撑智能网联、安全防控、公共航路及场景作业，并成立全国飞服团队。源文称六城已常态化运营飞行服务中心。</p><p>📌 <strong>总结</strong>：系列产品发布和已有城市运营分开，近<strong>600万</strong>次是累计保障飞行次数，不是新增付费客户数。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322108.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-299682">5、中国电信以智感智连智信布局6G+AI终端，直播QoE评分提升75.1%</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信6G+AI终端布局</span> <span class="md-tag">端网协同</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>张婷介绍端侧意图感知与QoE闭环：终端百毫秒级上报质差，5G先行试验中直播质量评分提升<strong>75.1%</strong>、上行均速提升<strong>1.48倍</strong>。可信智能体以SIM/eSIM硬件身份、PQC签名及权限和行为审计支撑跨端协作。</p><p>📌 <strong>总结</strong>：区分已做的5G试验与6G总体布局，<strong>75.1%</strong>是直播质量评分而非网络吞吐；具名发言不是最终标准。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322106.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301409">6、中国电信发布6G全域智惠网络白皮书，提出通智融合架构与网络意图编排智能体</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信6G UIN</span> <span class="md-tag">意图编排智能体</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>发布6G全域智惠网络UIN白皮书。毕奇介绍通信与计算双基础设施融合、端网云协同调度、网络<strong>意图编排智能体</strong>与按需部署的网络服务智能体，并讨论核心网服务资源共建共享及能力标准化开放。</p><p>📌 <strong>总结</strong>：这是白皮书与具名架构介绍，不是6G商用建成；意图编排、通算资源协同和标准化服务封装给出具体技术路径。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322167.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301415">7、中国电信柯瑞文披露Token经营成绩：月调用超120万亿，TeleAgent用户破300万</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信</span> <span class="md-tag">Token经营</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：柯瑞文披露TeleAgent上线5个月用户超<strong>300万</strong>、日均Token消耗超<strong>3万</strong>亿，广东10000号AI独立接话<strong>80%</strong>；并说明PD分离、KV多级缓存与跨区域模型/算力适配降低Token单位成本。</p><p>📌 <strong>总结</strong>：这是2026年12月的运营进展和具体系统机制，不重复旧版智改战略发布；收入与用量是公司披露，不推断利润或全网故障闭环。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322153.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305655">8、中韩运营商同步重组AI组织，韩国全民AI服务12月15日上线</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">SK电讯</span> <span class="md-tag">主权AI与AIDC</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>SK电讯</strong>12月3日重组电信与AI指挥体系，KT拆分AX平台与解决方案并集中Token工厂开发。文章还说明Token Gateway通过模型路由、资源聚合和调度管理企业AI需求。</p><p>📌 <strong>总结</strong>：组织调整与平台运营方向是当前信息；韩国全民AI服务12月15日才计划上线，不能写成12月8日已正式提供。</p><p>来源：<a href="https://www.c114.com.cn/ai/5339/a1322313.html" target="_blank" rel="noreferrer">C114 通信网</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305679">9、KT联合英伟达研发AI-RAN与6G，拟将电信机房改造为微型AI边缘</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">KT</span> <span class="md-tag">AI-RAN</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：KT与Nvidia宣布研究微型AI边缘、语义通信和<strong>AI-RAN</strong>，拟用Jetson <strong>Orin NX</strong>/<strong>CUDA-</strong>X提取必要信息，并用Aerial研究无线与AI共用算力。</p><p>📌 <strong>总结</strong>：合作已披露，电信机房GPU测试在明年开展，不能写成已验证收益或完成部署。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1322369.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305692">10、中国电信联合中兴完成AI原生基站定位现网验证，67%概率精度约25米</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信研究院</span> <span class="md-tag">AI原生基站</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>与中兴在陕西理工大学周边24个5G小区完成AI原生定位试点，采集90余万条数据训练基站侧模型，<strong>CDF67</strong>%约25米、<strong>CDF74</strong>%小于40米。</p><p>📌 <strong>总结</strong>：保留分位覆盖率和试点规模，不写成任意环境25米或全网现成定位服务。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1322326.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305700">11、中信数科获批算力互联网行业节点，以中信智网切入六张网中立连接层</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中信数科</span> <span class="md-tag">算力互联网</span> <span class="md-tag">竞争威胁</span></p><p>📋 <strong>要点</strong>：中信智网依托自有光纤骨干网，以AIDC为端点，建设算网互联调度中枢和混合云调度平台，并获批互联网数据服务行业节点。</p><p>📌 <strong>总结</strong>：获批在11月18日、产品于其后一周推出；本篇是技术/商业机制分析，不能变成12月新获批或已完成400G全国覆盖。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1322311.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305697">12、中国电信新创院展示6G物理智能样机，主张网络承担算力终端只做感知</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信新创院</span> <span class="md-tag">6G物理智能</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>新创院展示<strong>6G物理智能</strong>样机，采用终端轻量化、能力网络化路径，由网络承担计算决策、终端感知执行，并以触/力觉平台验证多模态信息传输。</p><p>📌 <strong>总结</strong>：初步样机验证与未来应用潜力分开，不声称已规模商用。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322319.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-1"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-2"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-3"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信设备供应商</h2><h3 id="event-300727">1、Bouygues与Ericsson在法国5G商用网部署AI调度器，下行吞吐均值提升13%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Ericsson AI原生调度器</span> <span class="md-tag">5G RAN</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：Bouygues与<strong>Ericsson</strong>在法兰西岛5G网引入AI-native <strong>Scheduler</strong> for <strong>Link Adaptation</strong>，平均下行吞吐提升<strong>13%</strong>，部分区域达<strong>21%</strong>，部分站点频谱效率提升最高<strong>19.5%</strong>。</p><p>📌 <strong>总结</strong>：区域商用部署已发生，2027年全国商用是目标；三组数字的统计范围不同，不能混为全网平均。</p><p>来源：<a href="https://www.ericsson.com/en/press-releases/3/2026/bouygues-telecom-and-ericsson-bring-ai-into-mobile-networks" target="_blank" rel="noreferrer">Ericsson</a></p><p>原文标题：Bouygues Telecom and Ericsson bring AI to mobile networks with a first real-world deployment in France</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305690">2、中信科移动提出AutoRAN四层架构，以数字孪生预验证约束AI网络动作</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中信科移动</span> <span class="md-tag">6G</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中信科移动</strong>白晨介绍AutoRAN意图驱动架构，将编排中枢、区域网络智能、多站协同智能和空口内生智能分为四层。候选策略先在数字孪生环境复现，核验权限、动作范围与回退条件，再进入实体网络持续监控。</p><p>📌 <strong>总结</strong>：机制把策略预验证、运行中监控、异常降级或人工接管和执行数据回流串成闭环。本条聚焦新披露的AutoRAN安全执行路径，不重复已推送的SA2意图/CCF中间结论；它仍是具名技术介绍而非现网商用验收。</p><p>来源：<a href="https://www.c114.com.cn/news/654/a1322335.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-298936">3、爱立信联合联发科与T-Mobile完成跨厂商Pre-6G OTA试验，时延低至4毫秒</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Pre-6G跨厂商OTA试验</span> <span class="md-tag">端到端时延</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>Ericsson</strong>、联发科与T-Mobile完成跨供应商Pre-6G OTA连接测试，源摘要报告端到端延迟低至4毫秒。</p><p>📌 <strong>总结</strong>：仅证明所述外场互通与延迟结果，不能据短摘要补出频段、规模或已商用。</p><p>来源：<a href="https://www.ericsson.com/zh-tw/press-releases/2/2026/ericsson-mediatek-achieve-worlds-first-successful-multi-vendor-pre-6g-joint-field-trial-with-t-mobile-us" target="_blank" rel="noreferrer">Ericsson</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-300048">4、德国电信与Nokia试点自动跟踪多频段微波天线，传感器自动重对准稳住E波段回传</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Nokia</span> <span class="md-tag">E波段微波回传</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：德国电信与<strong>Nokia</strong>试验自动跟踪多频段微波天线，结合80GHz E波段和18GHz微波，传感器测桅杆位移后由机械控制自动重对准。</p><p>📌 <strong>总结</strong>：这是具名试验及具体控制机制，未给出全网可用率收益或成本数字。</p><p>来源：<a href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/staying-aligned-in-wind-and-heat-new-multiband-antenna-adjusts-automatically" target="_blank" rel="noreferrer">Telekom Media</a></p><p>原文标题：Staying aligned in wind and heat: New multiband antenna adjusts automatically</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-300921">5、Orange西班牙联合Ericsson在5G SA商用网部署AI调度，下载速率提升超20%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">Ericsson AI-native Sche…</span> <span class="md-tag">5G SA</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：Orange西班牙马德里商用<strong>5G SA</strong>试验以已有Ericsson设备的软件AI调度提升下行超<strong>20%</strong>，频谱效率提升<strong>10%</strong>，报道试验在7月完成并逐步推广。</p><p>📌 <strong>总结</strong>：与英文同事件去重；不能把7月试验改写为12月刚完成。</p><p>来源：<a href="https://www.mobileworldlive.com/spanish/orange-espana-mejora-mas-de-un-20-la-descarga-en-5g-con-ia-de-ericsson/" target="_blank" rel="noreferrer">Mobile World Live</a></p><p>原文标题：Orange España mejora más de un 20% la descarga en 5G con IA de Ericsson</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-304154">6、华为5G-A无源物联基站通过信通院外场测试，具备预商用能力</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">华为5G-A无源物联基站</span> <span class="md-tag">Ambient IoT</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：信通院公布<strong>华为5G-A无源物联基站</strong>外场测试：900MHz、38dBm，接收灵敏度优于R19指标2至6dB；LOS标签盘存距离51米、多标签盘存成功率<strong>100%</strong>。</p><p>📌 <strong>总结</strong>：仅外场条件和预商用能力，不能写成任意场景51米或已大规模商用。</p><p>来源：<a href="https://www.c114.com.cn/news/126/a1322276.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301400">7、中兴通讯参与发布智能云网操作系统4.0，质差预警准确率超93%</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中兴通讯</span> <span class="md-tag">云网自智</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：昆仑联盟发布智能云网操作系统4.0；案例由VoLTE/VoNR信令监测和告警拨测组成车辆网络质量保障，<strong>PMAS-</strong>QEO多智能体系统实现质差研判与优化闭环，场景验证准确率超<strong>93%</strong>。</p><p>📌 <strong>总结</strong>：<strong>93%</strong>是具体场景验证，不等于全网根因判断准确率；奖项不是独立技术性能证明。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1322198.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-304168">8、中国电信2026年城域云网MCN集采落定，华为中兴新华三入围1.14万台</h3><p><span class="md-tag">通信设备供应商</span> <span class="md-tag">中国电信MCN集采</span> <span class="md-tag">华为中兴新华三</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>城域云网MCN集采完成评审，华为、中兴、新华三等入围，三个标包包括MCN-A3 9674台、<strong>Leaf</strong> 1670台、<strong>Spine</strong> 67台。</p><p>📌 <strong>总结</strong>：合计11411台是集采范围，不是已交付安装量，也非供应商已实现收入。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322229.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-299686">1、中国电信AI终端首年落地48款AI手机，终端智能体平台覆盖16个品类</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信</span> <span class="md-tag">AI终端</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>介绍终端智能体服务平台覆盖16品类、40余终端和83项能力，报告eSIM/北斗短信端网试验及基于端侧服务的QoE保障试验，并通过标准、试验与认证推进接入。</p><p>📌 <strong>总结</strong>：将平台和端网能力与销量统计分开，不把终端销售数当成核心网性能。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322099.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305013">2、英国EE在Alexandra Palace部署5G SA，用Ericsson Radio Dot应对高密度场馆</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">EE（BT）</span> <span class="md-tag">5G SA室内覆盖</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：EE在伦敦Alexandra Palace扩展5G SA覆盖，针对复杂室内环境和高密度活动部署<strong>Ericsson</strong> <strong>Radio Dot</strong>，<strong>Great</strong> Hall采用内置天线小型无线单元。</p><p>📌 <strong>总结</strong>：这是具名场馆部署，和EE伦敦AI调度器的网络级软件部署不是同一事件。</p><p>来源：<a href="https://www.sdxcentral.com/news/brit-operator-giant-banks-on-ericsson-in-5g-sa-upgrade-to-historic-london-venue/" target="_blank" rel="noreferrer">SDxCentral</a></p><p>原文标题：Brit operator giant banks on Ericsson in 5G SA upgrade to historic London venue</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-297017">3、T-Mobile联合Nokia与英伟达，用AI-RAN同一GPU承载机器人与视频分析</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">T-Mobile AI-RAN</span> <span class="md-tag">共享GPU算力</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>T-Mobile</strong>、Nokia与Nvidia在洛杉矶体育场私有5G网共用GPU运行RAN、视频分析和交互式机器人；文中明确核心信令未放在停车场COW节点。</p><p>📌 <strong>总结</strong>：这是演示，文章正文标12月2日；须按原生时间凭证与已推送历史核对，不能当成新完成的商用网络。</p><p>来源：<a href="https://www.lightreading.com/ai-machine-learning/t-mobile-connects-talking-robots-in-latest-ai-ran-test-with-nokia-and-nvidia" target="_blank" rel="noreferrer">Light Reading</a></p><p>原文标题：T-Mobile connects talking robots in latest AI-RAN test with Nokia and Nvidia</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-299681">4、中国电信成立全国飞服运营团队并启动低空新型基础设施建设</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信低空端到端能力体系</span> <span class="md-tag">低空经济</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>升级AI+1+1+4+N低空能力体系，以综合服务底座和空天地融合网络支撑智能网联、安全防控、公共航路及场景作业，并成立全国飞服团队。源文称六城已常态化运营飞行服务中心。</p><p>📌 <strong>总结</strong>：系列产品发布和已有城市运营分开，近<strong>600万</strong>次是累计保障飞行次数，不是新增付费客户数。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322108.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-299682">5、中国电信以智感智连智信布局6G+AI终端，直播QoE评分提升75.1%</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信6G+AI终端布局</span> <span class="md-tag">端网协同</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>张婷介绍端侧意图感知与QoE闭环：终端百毫秒级上报质差，5G先行试验中直播质量评分提升<strong>75.1%</strong>、上行均速提升<strong>1.48倍</strong>。可信智能体以SIM/eSIM硬件身份、PQC签名及权限和行为审计支撑跨端协作。</p><p>📌 <strong>总结</strong>：区分已做的5G试验与6G总体布局，<strong>75.1%</strong>是直播质量评分而非网络吞吐；具名发言不是最终标准。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322106.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301409">6、中国电信发布6G全域智惠网络白皮书，提出通智融合架构与网络意图编排智能体</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信6G UIN</span> <span class="md-tag">意图编排智能体</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>发布6G全域智惠网络UIN白皮书。毕奇介绍通信与计算双基础设施融合、端网云协同调度、网络<strong>意图编排智能体</strong>与按需部署的网络服务智能体，并讨论核心网服务资源共建共享及能力标准化开放。</p><p>📌 <strong>总结</strong>：这是白皮书与具名架构介绍，不是6G商用建成；意图编排、通算资源协同和标准化服务封装给出具体技术路径。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322167.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-301415">7、中国电信柯瑞文披露Token经营成绩：月调用超120万亿，TeleAgent用户破300万</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信</span> <span class="md-tag">Token经营</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：柯瑞文披露TeleAgent上线5个月用户超<strong>300万</strong>、日均Token消耗超<strong>3万</strong>亿，广东10000号AI独立接话<strong>80%</strong>；并说明PD分离、KV多级缓存与跨区域模型/算力适配降低Token单位成本。</p><p>📌 <strong>总结</strong>：这是2026年12月的运营进展和具体系统机制，不重复旧版智改战略发布；收入与用量是公司披露，不推断利润或全网故障闭环。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322153.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305655">8、中韩运营商同步重组AI组织，韩国全民AI服务12月15日上线</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">SK电讯</span> <span class="md-tag">主权AI与AIDC</span> <span class="md-tag">新收入机会</span></p><p>📋 <strong>要点</strong>：<strong>SK电讯</strong>12月3日重组电信与AI指挥体系，KT拆分AX平台与解决方案并集中Token工厂开发。文章还说明Token Gateway通过模型路由、资源聚合和调度管理企业AI需求。</p><p>📌 <strong>总结</strong>：组织调整与平台运营方向是当前信息；韩国全民AI服务12月15日才计划上线，不能写成12月8日已正式提供。</p><p>来源：<a href="https://www.c114.com.cn/ai/5339/a1322313.html" target="_blank" rel="noreferrer">C114 通信网</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305679">9、KT联合英伟达研发AI-RAN与6G，拟将电信机房改造为微型AI边缘</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">KT</span> <span class="md-tag">AI-RAN</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：KT与Nvidia宣布研究微型AI边缘、语义通信和<strong>AI-RAN</strong>，拟用Jetson <strong>Orin NX</strong>/<strong>CUDA-</strong>X提取必要信息，并用Aerial研究无线与AI共用算力。</p><p>📌 <strong>总结</strong>：合作已披露，电信机房GPU测试在明年开展，不能写成已验证收益或完成部署。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1322369.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305692">10、中国电信联合中兴完成AI原生基站定位现网验证，67%概率精度约25米</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信研究院</span> <span class="md-tag">AI原生基站</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>与中兴在陕西理工大学周边24个5G小区完成AI原生定位试点，采集90余万条数据训练基站侧模型，<strong>CDF67</strong>%约25米、<strong>CDF74</strong>%小于40米。</p><p>📌 <strong>总结</strong>：保留分位覆盖率和试点规模，不写成任意环境25米或全网现成定位服务。</p><p>来源：<a href="https://www.c114.com.cn/news/127/a1322326.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305700">11、中信数科获批算力互联网行业节点，以中信智网切入六张网中立连接层</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中信数科</span> <span class="md-tag">算力互联网</span> <span class="md-tag">竞争威胁</span></p><p>📋 <strong>要点</strong>：中信智网依托自有光纤骨干网，以AIDC为端点，建设算网互联调度中枢和混合云调度平台，并获批互联网数据服务行业节点。</p><p>📌 <strong>总结</strong>：获批在11月18日、产品于其后一周推出；本篇是技术/商业机制分析，不能变成12月新获批或已完成400G全国覆盖。</p><p>来源：<a href="https://www.c114.com.cn/news/16/a1322311.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305697">12、中国电信新创院展示6G物理智能样机，主张网络承担算力终端只做感知</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国电信新创院</span> <span class="md-tag">6G物理智能</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>中国电信</strong>新创院展示<strong>6G物理智能</strong>样机，采用终端轻量化、能力网络化路径，由网络承担计算决策、终端感知执行，并以触/力觉平台验证多模态信息传输。</p><p>📌 <strong>总结</strong>：初步样机验证与未来应用潜力分开，不声称已规模商用。</p><p>来源：<a href="https://www.c114.com.cn/news/117/a1322319.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-4"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-5"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>标准、协议与产业联盟</h2><h3 id="event-299395">1、Google 以最高级别加入 CAMARA，推动电信网络API开放与互操作</h3><p><span class="md-tag">标准、协议与产业联盟</span> <span class="md-tag">CAMARA</span> <span class="md-tag">网络API</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：Google作为Premier Member加入<strong>CAMARA</strong>并参与治理。公告将FIDO的手机号码持有验证PNPV与开放、可互操作的运营商<strong>网络API</strong>连接，以支持抗钓鱼验证并降低跨运营商碎片化。</p><p>📌 <strong>总结</strong>：成员加入已经宣布，PNPV全球规模互通仍是协作方向，不写成已全面商用替代短信OTP。</p><p>来源：<a href="https://www.linuxfoundation.org/press/camara-welcomes-google-as-a-premier-member-to-advance-open-interoperable-network-apis-1" target="_blank" rel="noreferrer">Linux Foundation Press</a></p><p>原文标题：CAMARA Welcomes Google as a Premier Member to Advance Open, Interoperable Network APIs</p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-6"><ul><li>暂无入选条目</li></ul></section></div></div><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>快报候选</h2><ul><li><strong>中国移动6G智简无线网络完成样机云化验证，部署效率提升超50%</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>邬贺铨提出6G以演进式嵌入引入AI推理，而非GPU原生重构架构</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>中国电信TeleAI将智传网解码模型部署上星，1080P传输带宽降至40kbps</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>中国移动王晓云提出6G智能体化网络架构ABA，主张先落地Agentic-SBA</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>Telefónica德国终止双核心网试验，爱立信独揽约3500万用户5G核心网</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>浙江移动联合华为完成国内首个接入网抗量子试点，运维通道TLS叠加PQC</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>LG Uplus在万人棒球赛验证SA 5G网络切片上行直播</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li><li><strong>Bouygues与Ericsson在法国5G商用网部署AI调度器，下行吞吐均值提升13%</strong>｜业务强相关｜建议动作：生成快报草稿或指派领域责任人</li></ul><h2>统计</h2><table class="md-table"><tr><th>板块</th><th>条目数</th></tr><tr><td>通信服务提供商</td><td>12</td></tr><tr><td>通信设备供应商</td><td>8</td></tr><tr><td>核心网与通信系统架构</td><td>7</td></tr><tr><td>标准、协议与产业联盟</td><td>3</td></tr><tr><td><strong>合计</strong></td><td><strong>30</strong></td></tr></table>
+    </article>
+  </main>
+  <script>
+document.querySelectorAll("[data-report-tabs]").forEach((container) => {
+  const buttons = Array.from(container.querySelectorAll("[data-report-tab]"));
+  const panels = Array.from(container.querySelectorAll("[data-report-panel]"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.reportTab;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.reportPanel === target));
+    });
+  });
+});
+function activateReportPanelForElement(element) {
+  const panel = element && element.closest("[data-report-panel]");
+  if (!panel) return;
+  const tabs = panel.closest("[data-report-tabs]");
+  if (!tabs) return;
+  const panelId = panel.dataset.reportPanel;
+  tabs.querySelectorAll("[data-report-tab]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.reportTab === panelId);
+  });
+  tabs.querySelectorAll("[data-report-panel]").forEach((item) => {
+    item.classList.toggle("active", item === panel);
+  });
+}
+document.querySelectorAll("[data-report-return-target]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetId = button.dataset.reportReturnTarget || "";
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    activateReportPanelForElement(target);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target.id && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${target.id}`);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
