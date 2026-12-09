@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术洞察日报 2026-12-06</title>
+  <style>
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #1f2d2f;
+  --muted: #647174;
+  --line: #d9e3e0;
+  --teal: #207a74;
+  --teal-2: #e8f5f3;
+  --gold: #d79b31;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #263235;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+}
+.report-shell {
+  width: min(1180px, calc(100vw - 40px));
+  margin: 28px auto 48px;
+}
+.report-header {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.report-header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.report-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-meta span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fbfdfc;
+}
+.report-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.markdown {
+  line-height: 1.65;
+  margin: 0;
+  color: #263235;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.markdown h1 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  font-size: 26px;
+}
+.markdown h2 {
+  margin: 26px 0 12px;
+  padding: 8px 12px;
+  background: var(--teal-2);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+.markdown h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.report-return-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 16px;
+}
+.report-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdded9;
+  border-radius: 7px;
+  background: #f4faf8;
+  color: var(--teal);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.markdown a.report-return-button {
+  border-bottom: 0;
+}
+.report-return-button:hover {
+  border-color: #8dc8c1;
+  background: var(--teal-2);
+}
+.markdown p {
+  margin: 8px 0;
+}
+.markdown blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--gold);
+  background: #fff8ec;
+  color: #453525;
+  border-radius: 6px;
+}
+.markdown ul {
+  margin: 8px 0 12px 0;
+  padding-left: 22px;
+}
+.markdown li {
+  margin: 5px 0;
+}
+.daily-summary-box {
+  margin: 16px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #f4faf8;
+  color: #304744;
+}
+.daily-summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.daily-summary-box li {
+  margin: 5px 0;
+}
+.report-tabs {
+  margin: 18px 0 22px;
+}
+.report-tab-buttons {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.report-tab-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 10px 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-tab-button.active {
+  color: var(--teal);
+  border-color: #9bcfca;
+  background: var(--teal-2);
+}
+.report-tab-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  background: #eef7f5;
+  color: #0d7770;
+  border: 1px solid #c5dfdc;
+  font-size: 10px;
+  line-height: 1;
+}
+.report-tab-button.active .report-tab-icon {
+  background: #0f8c84;
+  border-color: #0f8c84;
+  color: #fff;
+}
+.report-tab-label {
+  white-space: nowrap;
+}
+.report-tab-panel {
+  display: none;
+  padding-top: 8px;
+}
+.report-tab-panel.active {
+  display: block;
+}
+.report-collapse {
+  margin: 14px 0 20px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #fbfefd;
+}
+.report-collapse > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #eef8f6;
+  border-radius: 8px;
+}
+.report-collapse-body {
+  padding: 0 14px 12px;
+}
+.markdown a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(32, 122, 116, 0.28);
+}
+.markdown strong {
+  color: var(--teal);
+}
+.markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f4f3;
+  color: #31545a;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  background: var(--teal-2);
+  border: 1px solid #bdded9;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.md-table {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 16px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.md-table th,
+.md-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: #f3f8f7;
+  color: var(--ink);
+}
+.numbered-line {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .report-shell { width: min(100vw - 20px, 1180px); margin-top: 12px; }
+  .report-header, .report-card { padding: 16px; }
+  .report-tab-buttons { position: static; }
+}
+</style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="report-header">
+      <h1>技术洞察日报 2026-12-06</h1>
+      <div class="report-meta">
+        <span>报告类型：技术洞察日报</span>
+        <span>覆盖周期：2026-12-05T00:00:00+00:00 ~ 2026-12-06T00:00:00+00:00</span>
+        <span>HTML 导出时间：2026-12-10 02:50:32 CST</span>
+      </div>
+    </header>
+    <article class="report-card markdown">
+      <p><strong>日期：2026年12月06日</strong></p><p><strong>生成时间：2026-12-10 01:39 CST（Asia/Shanghai）</strong></p><p><strong>生效信源：4 个 | 本期条目：4 条 | 覆盖板块：4 个</strong></p><div class="daily-summary-box"><ul><li>板块分布：智能体平台、协议与执行系统 1 条，AI安全、可信与治理 1 条，AI与通算硬件 1 条，通信服务提供商 1 条，合计 4 条。</li><li>日报内容：亚马逊云科技按Agent重构全线技术栈，云计费转向任务成本；英特尔量产9倍光罩AI芯片封装，完成三星、SK海力士、美光HBM验证；中国移动高阶自智网络项目获中国通信学会一等奖，40万基站已部署；OpenAI与Anthropic称测试发现密码学弱点，推动后量子密码迁移提速。</li><li>关键亮点：亚马逊云科技按Agent重构全线技术栈，云计费转向任务成本；英特尔量产9倍光罩AI芯片封装，完成三星、SK海力士、美光HBM验证；中国移动高阶自智网络项目获中国通信学会一等奖，40万基站已部署；OpenAI与Anthropic称测试发现密码学弱点，推动后量子密码迁移提速。</li></ul></div><hr><h2 id="report-return-daily-headlines">今日头条</h2><ul><li><a href="#event-302629">亚马逊云科技按Agent重构全线技术栈，云计费转向任务成本</a></li><li><a href="#event-303310">英特尔量产9倍光罩AI芯片封装，完成三星、SK海力士、美光HBM验证</a></li><li><a href="#event-302861">中国移动高阶自智网络项目获中国通信学会一等奖，40万基站已部署</a></li><li><a href="#event-302502">OpenAI与Anthropic称测试发现密码学弱点，推动后量子密码迁移提速</a></li></ul><div class="report-tabs" data-report-tabs><div class="report-tab-buttons"><button type="button" class="report-tab-button active" data-report-tab="report-tabs-0-0"><span class="report-tab-icon" aria-hidden="true">全</span><span class="report-tab-label">全部</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-1"><span class="report-tab-icon" aria-hidden="true">AI</span><span class="report-tab-label">AI产业&amp;行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-2"><span class="report-tab-icon" aria-hidden="true">基</span><span class="report-tab-label">基础竞争力</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-3"><span class="report-tab-icon" aria-hidden="true">5G</span><span class="report-tab-label">通信行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-4"><span class="report-tab-icon" aria-hidden="true">研</span><span class="report-tab-label">学术研究</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-5"><span class="report-tab-icon" aria-hidden="true">GH</span><span class="report-tab-label">开源&amp;GitHub 趋势</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-6"><span class="report-tab-icon" aria-hidden="true">引</span><span class="report-tab-label">大咖言论</span></button></div><div class="report-tab-panels"><section class="report-tab-panel active" data-report-panel="report-tabs-0-0"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-302629">1、亚马逊云科技按Agent重构全线技术栈，云计费转向任务成本</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">亚马逊云科技</span> <span class="md-tag">Agent 身份与运行时</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：在2026年re:Invent上，<strong>亚马逊云科技</strong>把整套技术栈按Agent重做：发布<strong>Kiro Crew</strong>持久化开发工作空间与团队版Shared <strong>Kiro Crew</strong>，让成员共享记忆与技能；<strong>Project</strong> C2以Agentic AI结合自动化推理，在22个开源项目中找出800多个缺陷；<strong>Strands</strong> harness在同等模型下Token开销比主流方案低<strong>28%</strong>。数据侧推出Aurora数据库分支与单集群超1000个数据组、<strong>Athena</strong> powered by DuckDB较上一代查询快<strong>2倍</strong>、成本降<strong>50%</strong>，并用Amazon Context构建企业业务上下文图谱。</p><p>📌 <strong>总结</strong>：这套发布把竞争指标从每百万<strong>Token</strong>价格转向任务完成成本与可靠性：<strong>Ergo 1.</strong>1T开放权重模型配合Trainium3SR的prefill/decode分离，使Ergo Turbo出词达每秒2200 <strong>Token</strong>，<strong>Smart</strong> Routing宣称可再降<strong>50%</strong>推理成本；<strong>IAM</strong> for agents与Greenlight让Agent拥有独立可验证身份，规则在模型之外确定性执行，无法通过改写Prompt绕过。对核心网与云架构的意义在于，身份、审计与上下文治理必须先于业务上线设计，否则Agent接入生产系统会放大权限与责任风险。</p><p>来源：<a href="http://www.geekpark.net/news/374937" target="_blank" rel="noreferrer">极客公园</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><hr><h2>AI安全、可信与治理</h2><h3 id="event-302502">1、OpenAI与Anthropic称测试发现密码学弱点，推动后量子密码迁移提速</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">OpenAI与Anthropic</span> <span class="md-tag">后量子密码迁移</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：<strong>OpenAI</strong>与Anthropic于2026年12月5日发布联合声明称，两家在测试未发布模型时分别发现当前互联网所用部分密码学存在数学层面的弱点，这些弱点一直存在但不影响NIST后量子标准，也不构成对公众的即时威胁；两家已向美国政府报告并配合披露节奏，并宣布将自身系统的后量子迁移从数年后提前至2027年上半年、关键系统更早完成，同时收紧高能力模型访问并加强防护以防模型被用于开发新的密码攻击。</p><p>📌 <strong>总结</strong>：该声明把模型能力评估直接与密码学安全和后量子迁移进度绑定，说明前沿实验室正把“模型可能发现底层协议弱点”作为默认假设规划安全路线；对设备商与标准专家而言，核心网与传输设备中的TLS、证书链、IPsec等密码套件迁移时间表可能被客户提前要求，产品架构需预留PQC算法可插拔与混合密钥协商能力，并同步建立模型越权访问的审计与沙箱边界。</p><p>来源：<a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noreferrer">OpenAI</a></p><p>原文标题：Joint statement from OpenAI and Anthropic on recent advances in cryptography</p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI与通算硬件</h2><h3 id="event-303310">1、英特尔量产9倍光罩AI芯片封装，完成三星、SK海力士、美光HBM验证</h3><p><span class="md-tag">AI与通算硬件</span> <span class="md-tag">英特尔</span> <span class="md-tag">EMIB-T封装</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年12月4日，<strong>英特尔</strong>在先进封装技术媒体圆桌会上宣布，约120×120毫米、相当于<strong>9倍</strong>光罩尺寸的超大型AI芯片封装已进入初期批量生产，代工执行副总裁李锡熙称该规格目前仅<strong>英特尔</strong>具备量产能力，良率超过年末目标；公司同时开发240×240毫米、逾<strong>40倍</strong>光罩尺寸方案，通过增加硅桥数量扩大单封装内计算芯片、I/O芯片与HBM的集成规模，其中EMIB-T在硅桥中引入硅通孔，使供电经垂直通道直达上方芯片并兼顾高速信号互连，使用约20个硅桥的客户产品已完成设计定版并启动初期批次生产。</p><p>📌 <strong>总结</strong>：<strong>9倍</strong>光罩封装进入客户批次生产，意味着单封装可容纳更多计算芯片和HBM堆栈，为大模型训练与推理加速器提供把更多算力与显存收进一个封装、减少跨封装互连开销的路径；<strong>英特尔</strong>已完成三星、SK海力士、美光三家HBM验证并让客户自选内存供应商，同时规划2027年扩大EMIB-T量产，这为以CoWoS为主要瓶颈的先进封装供给格局增加替代选项，云厂商与设备商在做加速器供应风险评估时，可将其视为第二来源纳入路线规划。</p><p>来源：<a href="https://www.ithome.com/1/037/539.htm" target="_blank" rel="noreferrer">IT之家 - Discovery / Invention</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-302861">1、中国移动高阶自智网络项目获中国通信学会一等奖，40万基站已部署</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国移动高阶自智网络</span> <span class="md-tag">A2A-T</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月，由<strong>中国移动</strong>网络事业部主导，联合华为、北京邮电大学、亚信科技、中移设计院完成的高阶自智网络关键技术及规模应用项目获中国通信学会科技进步一等奖。团队用超过<strong>15.6TB</strong>时空数据集训练首个通信网络时空大模型支撑无线容量自主优化；推动网元就地识别加密业务流量，准确率由<strong>60%</strong>升至<strong>95%</strong>、标签识别从分钟级降至毫秒级，已在<strong>40万</strong>个基站部署，网络时延降低<strong>15%</strong>、丢包率降低<strong>40%</strong>；并提出智能体交互协议<strong>A2A-T</strong>，主导相关国际与行业标准。</p><p>📌 <strong>总结</strong>：该项目把自智网络的评价从功能演示拉回到可计量指标：31省应用、年节电<strong>90亿</strong>度、相当于6500人一年的工作量，说明智能体化运维已能进入损益表，并已随沙特、阿联酋、印尼等运营商商用形成外溢。<strong>A2A-T</strong>若被国际标准采纳，跨专业、跨厂商智能体互通将从私有接口转向统一协议，核心网与网管的架构边界、智能体权限与审计要求都需重新设计。</p><p>来源：<a href="https://www.c114.com.cn/news/118/a1322206.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-1"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><hr><h2>AI安全、可信与治理</h2><h3 id="event-302502">1、OpenAI与Anthropic称测试发现密码学弱点，推动后量子密码迁移提速</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">OpenAI与Anthropic</span> <span class="md-tag">后量子密码迁移</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：<strong>OpenAI</strong>与Anthropic于2026年12月5日发布联合声明称，两家在测试未发布模型时分别发现当前互联网所用部分密码学存在数学层面的弱点，这些弱点一直存在但不影响NIST后量子标准，也不构成对公众的即时威胁；两家已向美国政府报告并配合披露节奏，并宣布将自身系统的后量子迁移从数年后提前至2027年上半年、关键系统更早完成，同时收紧高能力模型访问并加强防护以防模型被用于开发新的密码攻击。</p><p>📌 <strong>总结</strong>：该声明把模型能力评估直接与密码学安全和后量子迁移进度绑定，说明前沿实验室正把“模型可能发现底层协议弱点”作为默认假设规划安全路线；对设备商与标准专家而言，核心网与传输设备中的TLS、证书链、IPsec等密码套件迁移时间表可能被客户提前要求，产品架构需预留PQC算法可插拔与混合密钥协商能力，并同步建立模型越权访问的审计与沙箱边界。</p><p>来源：<a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noreferrer">OpenAI</a></p><p>原文标题：Joint statement from OpenAI and Anthropic on recent advances in cryptography</p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI与通算硬件</h2><h3 id="event-303310">1、英特尔量产9倍光罩AI芯片封装，完成三星、SK海力士、美光HBM验证</h3><p><span class="md-tag">AI与通算硬件</span> <span class="md-tag">英特尔</span> <span class="md-tag">EMIB-T封装</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年12月4日，<strong>英特尔</strong>在先进封装技术媒体圆桌会上宣布，约120×120毫米、相当于<strong>9倍</strong>光罩尺寸的超大型AI芯片封装已进入初期批量生产，代工执行副总裁李锡熙称该规格目前仅<strong>英特尔</strong>具备量产能力，良率超过年末目标；公司同时开发240×240毫米、逾<strong>40倍</strong>光罩尺寸方案，通过增加硅桥数量扩大单封装内计算芯片、I/O芯片与HBM的集成规模，其中EMIB-T在硅桥中引入硅通孔，使供电经垂直通道直达上方芯片并兼顾高速信号互连，使用约20个硅桥的客户产品已完成设计定版并启动初期批次生产。</p><p>📌 <strong>总结</strong>：<strong>9倍</strong>光罩封装进入客户批次生产，意味着单封装可容纳更多计算芯片和HBM堆栈，为大模型训练与推理加速器提供把更多算力与显存收进一个封装、减少跨封装互连开销的路径；<strong>英特尔</strong>已完成三星、SK海力士、美光三家HBM验证并让客户自选内存供应商，同时规划2027年扩大EMIB-T量产，这为以CoWoS为主要瓶颈的先进封装供给格局增加替代选项，云厂商与设备商在做加速器供应风险评估时，可将其视为第二来源纳入路线规划。</p><p>来源：<a href="https://www.ithome.com/1/037/539.htm" target="_blank" rel="noreferrer">IT之家 - Discovery / Invention</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-2"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-3"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-302861">1、中国移动高阶自智网络项目获中国通信学会一等奖，40万基站已部署</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">中国移动高阶自智网络</span> <span class="md-tag">A2A-T</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月，由<strong>中国移动</strong>网络事业部主导，联合华为、北京邮电大学、亚信科技、中移设计院完成的高阶自智网络关键技术及规模应用项目获中国通信学会科技进步一等奖。团队用超过<strong>15.6TB</strong>时空数据集训练首个通信网络时空大模型支撑无线容量自主优化；推动网元就地识别加密业务流量，准确率由<strong>60%</strong>升至<strong>95%</strong>、标签识别从分钟级降至毫秒级，已在<strong>40万</strong>个基站部署，网络时延降低<strong>15%</strong>、丢包率降低<strong>40%</strong>；并提出智能体交互协议<strong>A2A-T</strong>，主导相关国际与行业标准。</p><p>📌 <strong>总结</strong>：该项目把自智网络的评价从功能演示拉回到可计量指标：31省应用、年节电<strong>90亿</strong>度、相当于6500人一年的工作量，说明智能体化运维已能进入损益表，并已随沙特、阿联酋、印尼等运营商商用形成外溢。<strong>A2A-T</strong>若被国际标准采纳，跨专业、跨厂商智能体互通将从私有接口转向统一协议，核心网与网管的架构边界、智能体权限与审计要求都需重新设计。</p><p>来源：<a href="https://www.c114.com.cn/news/118/a1322206.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-4"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-302629">1、亚马逊云科技按Agent重构全线技术栈，云计费转向任务成本</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">亚马逊云科技</span> <span class="md-tag">Agent 身份与运行时</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：在2026年re:Invent上，<strong>亚马逊云科技</strong>把整套技术栈按Agent重做：发布<strong>Kiro Crew</strong>持久化开发工作空间与团队版Shared <strong>Kiro Crew</strong>，让成员共享记忆与技能；<strong>Project</strong> C2以Agentic AI结合自动化推理，在22个开源项目中找出800多个缺陷；<strong>Strands</strong> harness在同等模型下Token开销比主流方案低<strong>28%</strong>。数据侧推出Aurora数据库分支与单集群超1000个数据组、<strong>Athena</strong> powered by DuckDB较上一代查询快<strong>2倍</strong>、成本降<strong>50%</strong>，并用Amazon Context构建企业业务上下文图谱。</p><p>📌 <strong>总结</strong>：这套发布把竞争指标从每百万<strong>Token</strong>价格转向任务完成成本与可靠性：<strong>Ergo 1.</strong>1T开放权重模型配合Trainium3SR的prefill/decode分离，使Ergo Turbo出词达每秒2200 <strong>Token</strong>，<strong>Smart</strong> Routing宣称可再降<strong>50%</strong>推理成本；<strong>IAM</strong> for agents与Greenlight让Agent拥有独立可验证身份，规则在模型之外确定性执行，无法通过改写Prompt绕过。对核心网与云架构的意义在于，身份、审计与上下文治理必须先于业务上线设计，否则Agent接入生产系统会放大权限与责任风险。</p><p>来源：<a href="http://www.geekpark.net/news/374937" target="_blank" rel="noreferrer">极客公园</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2></div></details></section><section class="report-tab-panel" data-report-panel="report-tabs-0-5"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-6"><ul><li>暂无入选条目</li></ul></section></div></div><hr><h2>快报候选</h2><ul><li><a href="#event-302861">中国移动高阶自智网络项目获中国通信学会一等奖，40万基站已部署</a></li></ul><h2>统计</h2><table class="md-table"><tr><th>板块</th><th>条目数</th></tr><tr><td>AI模型</td><td>0</td></tr><tr><td>智能体平台、协议与执行系统</td><td>1</td></tr><tr><td>AI安全、可信与治理</td><td>1</td></tr><tr><td>AI与通算硬件</td><td>1</td></tr><tr><td>通信服务提供商</td><td>1</td></tr><tr><td><strong>合计</strong></td><td><strong>4</strong></td></tr></table>
+    </article>
+  </main>
+  <script>
+document.querySelectorAll("[data-report-tabs]").forEach((container) => {
+  const buttons = Array.from(container.querySelectorAll("[data-report-tab]"));
+  const panels = Array.from(container.querySelectorAll("[data-report-panel]"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.reportTab;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.reportPanel === target));
+    });
+  });
+});
+function activateReportPanelForElement(element) {
+  const panel = element && element.closest("[data-report-panel]");
+  if (!panel) return;
+  const tabs = panel.closest("[data-report-tabs]");
+  if (!tabs) return;
+  const panelId = panel.dataset.reportPanel;
+  tabs.querySelectorAll("[data-report-tab]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.reportTab === panelId);
+  });
+  tabs.querySelectorAll("[data-report-panel]").forEach((item) => {
+    item.classList.toggle("active", item === panel);
+  });
+}
+document.querySelectorAll("[data-report-return-target]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetId = button.dataset.reportReturnTarget || "";
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    activateReportPanelForElement(target);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target.id && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${target.id}`);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
