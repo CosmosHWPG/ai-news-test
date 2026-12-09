@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术洞察日报 2026-12-07</title>
+  <style>
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #1f2d2f;
+  --muted: #647174;
+  --line: #d9e3e0;
+  --teal: #207a74;
+  --teal-2: #e8f5f3;
+  --gold: #d79b31;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #263235;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+}
+.report-shell {
+  width: min(1180px, calc(100vw - 40px));
+  margin: 28px auto 48px;
+}
+.report-header {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.report-header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.report-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-meta span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fbfdfc;
+}
+.report-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.markdown {
+  line-height: 1.65;
+  margin: 0;
+  color: #263235;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.markdown h1 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  font-size: 26px;
+}
+.markdown h2 {
+  margin: 26px 0 12px;
+  padding: 8px 12px;
+  background: var(--teal-2);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+.markdown h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.report-return-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 16px;
+}
+.report-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdded9;
+  border-radius: 7px;
+  background: #f4faf8;
+  color: var(--teal);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.markdown a.report-return-button {
+  border-bottom: 0;
+}
+.report-return-button:hover {
+  border-color: #8dc8c1;
+  background: var(--teal-2);
+}
+.markdown p {
+  margin: 8px 0;
+}
+.markdown blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--gold);
+  background: #fff8ec;
+  color: #453525;
+  border-radius: 6px;
+}
+.markdown ul {
+  margin: 8px 0 12px 0;
+  padding-left: 22px;
+}
+.markdown li {
+  margin: 5px 0;
+}
+.daily-summary-box {
+  margin: 16px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #f4faf8;
+  color: #304744;
+}
+.daily-summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.daily-summary-box li {
+  margin: 5px 0;
+}
+.report-tabs {
+  margin: 18px 0 22px;
+}
+.report-tab-buttons {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.report-tab-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 10px 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-tab-button.active {
+  color: var(--teal);
+  border-color: #9bcfca;
+  background: var(--teal-2);
+}
+.report-tab-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  background: #eef7f5;
+  color: #0d7770;
+  border: 1px solid #c5dfdc;
+  font-size: 10px;
+  line-height: 1;
+}
+.report-tab-button.active .report-tab-icon {
+  background: #0f8c84;
+  border-color: #0f8c84;
+  color: #fff;
+}
+.report-tab-label {
+  white-space: nowrap;
+}
+.report-tab-panel {
+  display: none;
+  padding-top: 8px;
+}
+.report-tab-panel.active {
+  display: block;
+}
+.report-collapse {
+  margin: 14px 0 20px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #fbfefd;
+}
+.report-collapse > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #eef8f6;
+  border-radius: 8px;
+}
+.report-collapse-body {
+  padding: 0 14px 12px;
+}
+.markdown a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(32, 122, 116, 0.28);
+}
+.markdown strong {
+  color: var(--teal);
+}
+.markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f4f3;
+  color: #31545a;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  background: var(--teal-2);
+  border: 1px solid #bdded9;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.md-table {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 16px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.md-table th,
+.md-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: #f3f8f7;
+  color: var(--ink);
+}
+.numbered-line {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .report-shell { width: min(100vw - 20px, 1180px); margin-top: 12px; }
+  .report-header, .report-card { padding: 16px; }
+  .report-tab-buttons { position: static; }
+}
+</style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="report-header">
+      <h1>技术洞察日报 2026-12-07</h1>
+      <div class="report-meta">
+        <span>报告类型：技术洞察日报</span>
+        <span>覆盖周期：2026-12-06T00:00:00+00:00 ~ 2026-12-07T00:00:00+00:00</span>
+        <span>HTML 导出时间：2026-12-10 02:50:58 CST</span>
+      </div>
+    </header>
+    <article class="report-card markdown">
+      <p><strong>日期：2026年12月07日</strong></p><p><strong>生成时间：2026-12-10 01:41 CST（Asia/Shanghai）</strong></p><p><strong>生效信源：4 个 | 本期条目：9 条 | 覆盖板块：6 个</strong></p><div class="daily-summary-box"><ul><li>板块分布：智能体平台、协议与执行系统 1 条，AI推理与服务加速 1 条，AI模型 4 条，模型训练 1 条，模型评测 1 条，AI安全、可信与治理 1 条，合计 9 条。</li><li>日报内容：Qwen发布Search-ASR，联网核验实体拼写使英文WER降53.1%；上海AI Lab 联合四校发布 μ-Bench，以800用例评测多用户语音智能体；PAC把价值模型拉回LLM强化学习，多轮搜索训练提速3.7倍；LoopMax面向循环Transformer做推测解码，自回归解码平均加速9.9倍。</li><li>关键亮点：Qwen发布Search-ASR，联网核验实体拼写使英文WER降53.1%；上海AI Lab 联合四校发布 μ-Bench，以800用例评测多用户语音智能体；PAC把价值模型拉回LLM强化学习，多轮搜索训练提速3.7倍；LoopMax面向循环Transformer做推测解码，自回归解码平均加速9.9倍。</li></ul></div><hr><h2 id="report-return-daily-headlines">今日头条</h2><ul><li><a href="#event-303291">Qwen发布Search-ASR，联网核验实体拼写使英文WER降53.1%</a></li><li><a href="#event-303131">上海AI Lab 联合四校发布 μ-Bench，以800用例评测多用户语音智能体</a></li><li><a href="#event-305387">PAC把价值模型拉回LLM强化学习，多轮搜索训练提速3.7倍</a></li><li><a href="#event-305365">LoopMax面向循环Transformer做推测解码，自回归解码平均加速9.9倍</a></li></ul><div class="report-tabs" data-report-tabs><div class="report-tab-buttons"><button type="button" class="report-tab-button active" data-report-tab="report-tabs-0-0"><span class="report-tab-icon" aria-hidden="true">全</span><span class="report-tab-label">全部</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-1"><span class="report-tab-icon" aria-hidden="true">AI</span><span class="report-tab-label">AI产业&amp;行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-2"><span class="report-tab-icon" aria-hidden="true">基</span><span class="report-tab-label">基础竞争力</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-3"><span class="report-tab-icon" aria-hidden="true">5G</span><span class="report-tab-label">通信行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-4"><span class="report-tab-icon" aria-hidden="true">研</span><span class="report-tab-label">学术研究</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-5"><span class="report-tab-icon" aria-hidden="true">GH</span><span class="report-tab-label">开源&amp;GitHub 趋势</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-6"><span class="report-tab-icon" aria-hidden="true">引</span><span class="report-tab-label">大咖言论</span></button></div><div class="report-tab-panels"><section class="report-tab-panel active" data-report-panel="report-tabs-0-0"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-305371">1、ParaOmniAgent 以主动取证与并行子智能体，长视频VQA提升8.3分</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">ParaOmniAgent</span> <span class="md-tag">长视频理解</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>长视频理解</strong>需要在有限上下文预算内定位并整合稀疏证据，被动感知难以灵活获取与查询相关的观察，而既有“用图像思考”的视频智能体多依赖粗粒度初始帧扫描，难以平衡时间覆盖与采样密度。<strong>ParaOmniAgent</strong> 作为原生全模态智能体，主动询问音视频流并按推理需求动态调整采样密度和空间分辨率，同时保留原始媒体供跨轮推理；为缓解上下文记忆瓶颈，它设计 <strong>SubAgent</strong> 工具在隔离上下文中并行执行子任务并返回简明文本结论，并以混合智能体监督微调与 <strong>JMS-GSPO</strong> 联合优化主智能体编排和子智能体感知。实验显示其在 <strong>VQA</strong>、TG、A<strong>VQA</strong>、L-<strong>AVQA</strong> 上分别取得8.3、16.2、5.8、12.4个百分点的平均绝对提升，且总 token 更少。</p><p>📌 <strong>总结</strong>：<strong>ParaOmniAgent</strong> 把<strong>长视频理解</strong>从一次性被动编码推进到主动取证与并行子智能体协作的执行架构，<strong>JMS-GSPO</strong> 用主智能体轨迹级优势联合优化编排与感知，减少对辅助子任务奖励的依赖。对产品架构而言，这为视频分析 <strong>Agent</strong> 的工具调用、上下文内存管理和多智能体任务分解提供可复用设计；对推理服务而言，动态采样和隔离上下文可能降低长视频 token 成本，但收益依赖任务分解策略、子智能体通信开销和实际部署中的并发稳定性。</p><p>来源：<a href="https://arxiv.org/abs/2612.10424" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-305365">1、LoopMax面向循环Transformer做推测解码，自回归解码平均加速9.9倍</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">LoopMax</span> <span class="md-tag">推测解码</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>LoopMax</strong>针对循环Transformer的推理瓶颈提出专用<strong>推测解码</strong>框架。循环Transformer在不同递归深度重复应用同一组Transformer块，以较小参数量获得较强能力，但递归结构使其解码延迟高于同等参数量的标准Transformer；常规<strong>推测解码</strong>因草稿模型与全深度目标模型不匹配，接受前缀被截短。<strong>LoopMax</strong>复用目标模型的预训练权重与最后一轮循环的prefix KV <strong>Cache</strong>，在浅层并行草拟多个token，并引入跨递归深度的投机验证，使一次全深度验证可接收多个块。</p><p>📌 <strong>总结</strong>：在三个循环Transformer与七个基准上，<strong>LoopMax</strong>使自回归解码平均加速<strong>9.9倍</strong>，分别为DFlash与LoopSpec加速比的<strong>1.9倍</strong>与<strong>2.8倍</strong>，平均接受长度超过16个token，显著高于两者的约5.7与4.6个token。其价值在于把“小参数量高性能”的循环结构从延迟劣势转为可部署选项，为端侧部署与高并发推理服务提供新的加速路径，也说明<strong>推测解码</strong>的优化空间正从独立草稿模型转向复用目标模型自身权重与缓存。</p><p>来源：<a href="https://arxiv.org/abs/2612.11533" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：LoopMax: Aggressive Speculative Decoding for Looped Transformers</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-303291">1、Qwen发布Search-ASR，联网核验实体拼写使英文WER降53.1%</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Qwen Search-ASR</span> <span class="md-tag">语音识别与检索增强</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>Qwen</strong>团队基于<strong>Qwen</strong>3-<strong>Omni-</strong>30B<strong>-A</strong>3B<strong>-</strong>Instruct发布Search-<strong>ASR</strong>，核心是让语音识别模型自行判断何时需要联网搜索，并在解码阶段核验新兴实体与长尾实体的正确拼写，而不是把所有专有名词交给声学模型猜。相比基座Qwen3-<strong>Omni</strong>，该模型在英文上WER降低<strong>53.1%</strong>，中文CER降低<strong>25.5%</strong>，并在六项实体相关指标上超过所有被评测的开源基线，说明检索增强对实体纠错的收益明显大于对整体字错率的平均改善。</p><p>📌 <strong>总结</strong>：对技术路线判断而言，<strong>Search-</strong>ASR说明语音识别的错误重心已从声学层面转向实体与专有名词，把联网检索作为解码阶段的一种工具调用，可在不重训声学模型的前提下显著降低WER与CER。对产品架构而言，这类方案必须设计检索触发策略、置信度判断与超时回退，否则联网依赖会抬高时延并带来可用性与隐私风险；六项实体指标领先也提示语音评测应把长尾实体单列维度，而非只看整体字错率。</p><p>来源：<a href="https://aihot.news/items/ujw50sybl39xsnjple4mjwdjq" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-303043">2、MiniMax 发布 M4 并披露强化学习系统，称吞吐提升 5 倍</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">MiniMax M4</span> <span class="md-tag">MSA2 稀疏注意力</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>MiniMax</strong> 举办伙伴日，创始人闫俊杰介绍新一代模型 M4 与视频模型 H3。M4 以 <strong>2.7T</strong> 参数基座为基础，预训练完成后用两个月做强化学习，产出二十余个专家模型再整合；为缓解 <strong>HBM</strong> 容量限制，团队自研 <strong>MSA2 稀疏注意力</strong>与 <strong>MFlashKV</strong>，把 KV 计算放到 <strong>SSD</strong> 并按层提前搬运数据，同时用 <strong>MegaKernel</strong> 在长程与短程任务间调度，使强化学习系统吞吐相比两个月前提升 <strong>5 倍</strong>，目前强化学习仅占整体算力 <strong>20%</strong>。按其说法，同等模型在国产算力上的推理吞吐可达其他国内模型在先进芯片上的 2-<strong>3 倍</strong>；H3 过去两个月下载 <strong>2 亿</strong>次，衍生近两千个模型。</p><p>📌 <strong>总结</strong>：对技术路线的意义在于，<strong>MiniMax</strong> 把极致效率当作继续 <strong>Scaling</strong> 的前提而非结果：通过稀疏注意力、KV 下沉 <strong>SSD</strong> 与异构算力编排，在 <strong>HBM</strong> 受限条件下把算力利用率推向芯片功率上限，并把强化学习从 <strong>20%</strong> 算力占比继续放大作为下一版目标。这为受高端显存与单一芯片供应约束的团队提供了一条可参考的工程路径，也把竞争焦点从单纯堆卡转向训练系统与 AI 原生基建效率。需注意吞吐倍数与推理对比均为厂商自述，尚缺第三方复现。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;amp;mid=2247489400&amp;amp;idx=1&amp;amp;sn=108c06c39e0d5f7a32c6211849aa1b79" target="_blank" rel="noreferrer">MiniMax</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305372">3、LynnReal-Omni 2.0 协同导演LLM与扩散模型，生成原生1080p电影</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">LynnReal-Omni 2.0</span> <span class="md-tag">多模态视频生成</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：长视频音视频制作既需要叙事规划，也需要细粒度视觉与声音合成，单独的语言模型或扩散Transformer难以同时完成。<strong>LynnReal-Omni 2.0</strong> 将规划与渲染解耦：<strong>Omni-Agent</strong> 基于社区后训练的 <strong>Qwen3.8-27B</strong> 检查点，通过SFT和RLOO适配为<strong>27B</strong> <strong>Omni-Director</strong>，负责视觉定位、分镜、白盒3D创作和闭环扩散工具调用；渲染侧<strong>32B</strong> <strong>Omni-</strong>Base与<strong>27B</strong> <strong>Omni-</strong>Flash共享端到端多模态扩散管线，覆盖文本、图像、视频、音频参考、人体与手部姿态、白盒3D代理、编辑、原生首轮修复和双向流式生成，并用Reference-DINO框监督、inverse-CFG训练和T2V锚点混合稳定扩展。Omni-Refiner在一次前向中将756p草稿提升到1080p，TDM与运动区域DMD蒸馏使Omni-Flash在单张H100上以3步LoRA和Light-VAE达到<strong>0.479秒</strong>延迟，Omni-Base在432项WorldDraft条件上以66.81总分排名第一。</p><p>📌 <strong>总结</strong>：<strong>LynnReal-Omni 2.0</strong> 把电影级视频生成组织为导演LLM与扩散渲染器的协同系统，用闭环工具调用、一步超分和蒸馏加速把规划、生成、修复和交互串成可部署管线，对多模态视频模型的产品架构具有参考价值：一方面说明模型—系统协同设计可在有限算力下支撑1080p长视频，另一方面也提示训练数据规模、参考条件控制和推理延迟仍是商业化门槛。对AI视频制作工具、XR/VR内容生产和世界模型交互而言，其规划与渲染解耦思路值得复用，但真实长片的一致性和成本仍需验证。</p><p>来源：<a href="https://arxiv.org/abs/2612.11071" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305377">4、MIRAGE 用合成图像流训练流式视频助手，降低长视频记忆成本</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">MIRAGE</span> <span class="md-tag">流式视频理解</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：流式视频助手需要决定何时主动发言，并以内存高效方式记住看过的内容，而学习何时说话或保持沉默需要稠密细粒度时间标注。<strong>MIRAGE</strong> 提出两条互补合成数据生成管线：<strong>MIRAPIX</strong> 把现有图文数据转成合成图像流，答案和回复时间由构造保证精确，无需重新标注；<strong>MIRAVID</strong> 用VLM以“先叙述后讨论”的模块化方法为完整真实视频生成多轮对话。为处理长上下文并降低内存，<strong>MIRAGE</strong> 将现有VLM改造为通过交叉注意力逐帧读取视觉流，图像token不再进入KV cache，模型仍通过标记每帧时间戳等结构化文本token携带过去视觉信息。作者还提出统一流式模型评测协议，MIRAGE 在主动和时间定位基准上取得SOTA，在<strong>0.8B</strong>到<strong>9B</strong>参数骨干上保持有竞争力的视频理解表现且长流内存低位。</p><p>📌 <strong>总结</strong>：<strong>MIRAGE</strong> 把<strong>流式视频理解</strong>的产品问题拆成主动发言、长时记忆和统一评测三部分，用合成数据预训练降低细粒度时间标注成本，用逐帧交叉注意力避免图像token常驻KV cache，为实时视频助手和视频Agent提供可部署的模型架构。其统一评测协议若被采用，可能影响流式视频模型的比较方式；但主动发言策略在真实场景中的误触发、隐私、延迟和长尾事件覆盖仍需验证，<strong>0.8B</strong>到<strong>9B</strong>参数范围的工程成本也需结合部署环境评估。</p><p>来源：<a href="https://arxiv.org/abs/2612.11602" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：MIRAGE: Unlocking Proactive Video Understanding from Image Streams</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>模型训练</h2><h3 id="event-305387">1、PAC把价值模型拉回LLM强化学习，多轮搜索训练提速3.7倍</h3><p><span class="md-tag">模型训练</span> <span class="md-tag">Proximal Actor-Critic</span> <span class="md-tag">LLM强化学习</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：信用分配决定强化学习的样本效率，<strong>LLM强化学习</strong>正转向长程、多轮工具使用，但actor-critic中的critic因难训练、成本收益不明而被大量放弃。论文把critic失败归因于两点：平方误差回归与交叉熵预训练冲突，无法利用预训练表示；近端策略更新下，小幅价值漂移被大回报方差淹没，使critic在线腐化。<strong>Proximal Actor-Critic</strong>把预训练对齐的二元交叉熵目标与近端在线critic正则结合，正则可闭式化为价值空间平滑，抑制回报噪声又不让估计误差累积。它只改几行代码、相对PPO零额外开销，可把critic从<strong>0.6B</strong>可靠扩展到<strong>32B</strong>，在线跟踪演化策略并支持激进bootstrapping。多轮搜索中，PAC相对GRPO样本效率最高<strong>3.7倍</strong>、端到端墙钟加速<strong>2.4倍</strong>，分布内准确率+3.3分、零样本分布外+7.4分，同时生成token少<strong>3.1倍</strong>、工具调用少<strong>26%</strong>。</p><p>📌 <strong>总结</strong>：PAC把价值模型重新放回<strong>LLM强化学习</strong>的设计中心，关键不是简单加回critic，而是用与预训练分布对齐的二元交叉熵目标和近端正则把价值估计变成可在线维护的平滑信号，从而支撑长程多轮任务中的细粒度信用分配。对训练路线而言，<strong>3.7倍</strong>样本效率、<strong>2.4倍</strong>墙钟加速和更少token与工具调用说明actor-critic在智能体RL中仍有明确成本收益，可能改变当前以GRPO等无critic方法为主的默认选择；对产品架构而言，更少工具调用和更高零样本泛化直接关系到智能体执行成本与可靠性，但论文集中在多轮搜索，跨任务、跨模型规模的稳定性仍需验证。</p><p>来源：<a href="https://arxiv.org/abs/2612.10857" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：Proximal Actor-Critic</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>模型评测</h2><h3 id="event-303131">1、上海AI Lab 联合四校发布 μ-Bench，以800用例评测多用户语音智能体</h3><p><span class="md-tag">模型评测</span> <span class="md-tag">μ-Bench</span> <span class="md-tag">多用户语音智能体</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：2026年12月，上海AI <strong>Lab</strong> 联合上海交大、中科大、复旦、清华发布 <strong>μ-Bench</strong>，这是首个面向多人共享交互场景的全双工语音智能体闭环评测基准。它以100个基础场景覆盖车载协作、智能家居、电信、医疗照护等20个领域，按参与人数、声学清晰度、信息获取轮数三个受控因子扩展为800个确定性音频用例，拆分无工具与工具增强两条赛道，并以反应式多用户模拟器叠加双路语义复核与确定性程序校验，输出联合任务成功率 <strong>JTS</strong> 与零越权 Pure <strong>JTS</strong>。</p><p>📌 <strong>总结</strong>：评测结果显示，无工具赛道闭源系统最高 <strong>JTS</strong> 仅<strong>62.24%</strong>（<strong>Grok Voice 3.0</strong>），<strong>GPT-Realtime-2</strong> 为<strong>58.42%</strong>，8款开源全双工模型全部低于<strong>20%</strong>；在现有工具框架信任模型自报调用人的前提下，越权调用或身份错配出现在<strong>21.8%</strong>–<strong>71.8%</strong>的会话中，启用 Pure <strong>JTS</strong> 后闭源系统得分下滑11.0至24.0个百分点。这说明多用户语音 <strong>Agent</strong> 瓶颈不在声学重叠，而在多方状态追踪与权限绑定，车载座舱、会议室与客服场景须把 caller_id 显式鉴权与业务状态等价校验纳入架构。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&amp;amp;mid=2247514262&amp;amp;idx=2&amp;amp;sn=0568bce336c864d24f66fcd45152cdcb" target="_blank" rel="noreferrer">微信科技 RSS（bestblogs 待验证）</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI安全、可信与治理</h2><h3 id="event-304183">1、Goodfire 为 Kimi K3.1 Pro 部署激活探针，通用越狱归零</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Goodfire</span> <span class="md-tag">激活探针</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>Goodfire</strong> Research 针对 <strong>Kimi K3.1 Pro</strong> 发布基于<strong>激活探针</strong>的前沿级安全监控套件，覆盖模型滥用、越权操作、奖励黑客和提示词注入等四类风险。其探针在前向传播中读取模型内部激活，先以低开销筛查全量流量，再把可疑样本升级给 <strong>LLM</strong> 评判器，形成级联监控；外部红队 1500 个攻击变体中通用越狱从 138 个降至 0，内部评测对滥用违规标记率超过 <strong>95%</strong>，完整级联仅增加 <strong>1.2%</strong> 计算开销和每轮 10-100 毫秒延迟。</p><p>📌 <strong>总结</strong>：该方案把安全防护从输出文本过滤前移到模型内部状态检测，证明开源权重模型也能以较低算力获得接近闭源前沿模型的安全监控能力。对提供 <strong>Kimi K3.1 Pro</strong> 服务的云厂商和企业而言，这意味着可在现有推理链路上叠加可校准的安全层，把高成本审核集中在少量可疑请求上，在不大幅牺牲吞吐和时延的情况下满足生产环境的安全与合规要求，并为更多开源模型和 <strong>Agent</strong> 工具调用场景提供可复制的监控工程范式。</p><p>来源：<a href="https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI与通算硬件</h2></section><section class="report-tab-panel" data-report-panel="report-tabs-0-1"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>AI推理与服务加速</h2><hr><h2>AI模型</h2><h3 id="event-303291">1、Qwen发布Search-ASR，联网核验实体拼写使英文WER降53.1%</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Qwen Search-ASR</span> <span class="md-tag">语音识别与检索增强</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>Qwen</strong>团队基于<strong>Qwen</strong>3-<strong>Omni-</strong>30B<strong>-A</strong>3B<strong>-</strong>Instruct发布Search-<strong>ASR</strong>，核心是让语音识别模型自行判断何时需要联网搜索，并在解码阶段核验新兴实体与长尾实体的正确拼写，而不是把所有专有名词交给声学模型猜。相比基座Qwen3-<strong>Omni</strong>，该模型在英文上WER降低<strong>53.1%</strong>，中文CER降低<strong>25.5%</strong>，并在六项实体相关指标上超过所有被评测的开源基线，说明检索增强对实体纠错的收益明显大于对整体字错率的平均改善。</p><p>📌 <strong>总结</strong>：对技术路线判断而言，<strong>Search-</strong>ASR说明语音识别的错误重心已从声学层面转向实体与专有名词，把联网检索作为解码阶段的一种工具调用，可在不重训声学模型的前提下显著降低WER与CER。对产品架构而言，这类方案必须设计检索触发策略、置信度判断与超时回退，否则联网依赖会抬高时延并带来可用性与隐私风险；六项实体指标领先也提示语音评测应把长尾实体单列维度，而非只看整体字错率。</p><p>来源：<a href="https://aihot.news/items/ujw50sybl39xsnjple4mjwdjq" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-303043">2、MiniMax 发布 M4 并披露强化学习系统，称吞吐提升 5 倍</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">MiniMax M4</span> <span class="md-tag">MSA2 稀疏注意力</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>MiniMax</strong> 举办伙伴日，创始人闫俊杰介绍新一代模型 M4 与视频模型 H3。M4 以 <strong>2.7T</strong> 参数基座为基础，预训练完成后用两个月做强化学习，产出二十余个专家模型再整合；为缓解 <strong>HBM</strong> 容量限制，团队自研 <strong>MSA2 稀疏注意力</strong>与 <strong>MFlashKV</strong>，把 KV 计算放到 <strong>SSD</strong> 并按层提前搬运数据，同时用 <strong>MegaKernel</strong> 在长程与短程任务间调度，使强化学习系统吞吐相比两个月前提升 <strong>5 倍</strong>，目前强化学习仅占整体算力 <strong>20%</strong>。按其说法，同等模型在国产算力上的推理吞吐可达其他国内模型在先进芯片上的 2-<strong>3 倍</strong>；H3 过去两个月下载 <strong>2 亿</strong>次，衍生近两千个模型。</p><p>📌 <strong>总结</strong>：对技术路线的意义在于，<strong>MiniMax</strong> 把极致效率当作继续 <strong>Scaling</strong> 的前提而非结果：通过稀疏注意力、KV 下沉 <strong>SSD</strong> 与异构算力编排，在 <strong>HBM</strong> 受限条件下把算力利用率推向芯片功率上限，并把强化学习从 <strong>20%</strong> 算力占比继续放大作为下一版目标。这为受高端显存与单一芯片供应约束的团队提供了一条可参考的工程路径，也把竞争焦点从单纯堆卡转向训练系统与 AI 原生基建效率。需注意吞吐倍数与推理对比均为厂商自述，尚缺第三方复现。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;amp;mid=2247489400&amp;amp;idx=1&amp;amp;sn=108c06c39e0d5f7a32c6211849aa1b79" target="_blank" rel="noreferrer">MiniMax</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>模型评测</h2><h3 id="event-303131">1、上海AI Lab 联合四校发布 μ-Bench，以800用例评测多用户语音智能体</h3><p><span class="md-tag">模型评测</span> <span class="md-tag">μ-Bench</span> <span class="md-tag">多用户语音智能体</span> <span class="md-tag">标准/生态影响</span></p><p>📋 <strong>要点</strong>：2026年12月，上海AI <strong>Lab</strong> 联合上海交大、中科大、复旦、清华发布 <strong>μ-Bench</strong>，这是首个面向多人共享交互场景的全双工语音智能体闭环评测基准。它以100个基础场景覆盖车载协作、智能家居、电信、医疗照护等20个领域，按参与人数、声学清晰度、信息获取轮数三个受控因子扩展为800个确定性音频用例，拆分无工具与工具增强两条赛道，并以反应式多用户模拟器叠加双路语义复核与确定性程序校验，输出联合任务成功率 <strong>JTS</strong> 与零越权 Pure <strong>JTS</strong>。</p><p>📌 <strong>总结</strong>：评测结果显示，无工具赛道闭源系统最高 <strong>JTS</strong> 仅<strong>62.24%</strong>（<strong>Grok Voice 3.0</strong>），<strong>GPT-Realtime-2</strong> 为<strong>58.42%</strong>，8款开源全双工模型全部低于<strong>20%</strong>；在现有工具框架信任模型自报调用人的前提下，越权调用或身份错配出现在<strong>21.8%</strong>–<strong>71.8%</strong>的会话中，启用 Pure <strong>JTS</strong> 后闭源系统得分下滑11.0至24.0个百分点。这说明多用户语音 <strong>Agent</strong> 瓶颈不在声学重叠，而在多方状态追踪与权限绑定，车载座舱、会议室与客服场景须把 caller_id 显式鉴权与业务状态等价校验纳入架构。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&amp;amp;mid=2247514262&amp;amp;idx=2&amp;amp;sn=0568bce336c864d24f66fcd45152cdcb" target="_blank" rel="noreferrer">微信科技 RSS（bestblogs 待验证）</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI安全、可信与治理</h2><h3 id="event-304183">1、Goodfire 为 Kimi K3.1 Pro 部署激活探针，通用越狱归零</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Goodfire</span> <span class="md-tag">激活探针</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>Goodfire</strong> Research 针对 <strong>Kimi K3.1 Pro</strong> 发布基于<strong>激活探针</strong>的前沿级安全监控套件，覆盖模型滥用、越权操作、奖励黑客和提示词注入等四类风险。其探针在前向传播中读取模型内部激活，先以低开销筛查全量流量，再把可疑样本升级给 <strong>LLM</strong> 评判器，形成级联监控；外部红队 1500 个攻击变体中通用越狱从 138 个降至 0，内部评测对滥用违规标记率超过 <strong>95%</strong>，完整级联仅增加 <strong>1.2%</strong> 计算开销和每轮 10-100 毫秒延迟。</p><p>📌 <strong>总结</strong>：该方案把安全防护从输出文本过滤前移到模型内部状态检测，证明开源权重模型也能以较低算力获得接近闭源前沿模型的安全监控能力。对提供 <strong>Kimi K3.1 Pro</strong> 服务的云厂商和企业而言，这意味着可在现有推理链路上叠加可校准的安全层，把高成本审核集中在少量可疑请求上，在不大幅牺牲吞吐和时延的情况下满足生产环境的安全与合规要求，并为更多开源模型和 <strong>Agent</strong> 工具调用场景提供可复制的监控工程范式。</p><p>来源：<a href="https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI与通算硬件</h2></section><section class="report-tab-panel" data-report-panel="report-tabs-0-2"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-3"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-4"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-305371">1、ParaOmniAgent 以主动取证与并行子智能体，长视频VQA提升8.3分</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">ParaOmniAgent</span> <span class="md-tag">长视频理解</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>长视频理解</strong>需要在有限上下文预算内定位并整合稀疏证据，被动感知难以灵活获取与查询相关的观察，而既有“用图像思考”的视频智能体多依赖粗粒度初始帧扫描，难以平衡时间覆盖与采样密度。<strong>ParaOmniAgent</strong> 作为原生全模态智能体，主动询问音视频流并按推理需求动态调整采样密度和空间分辨率，同时保留原始媒体供跨轮推理；为缓解上下文记忆瓶颈，它设计 <strong>SubAgent</strong> 工具在隔离上下文中并行执行子任务并返回简明文本结论，并以混合智能体监督微调与 <strong>JMS-GSPO</strong> 联合优化主智能体编排和子智能体感知。实验显示其在 <strong>VQA</strong>、TG、A<strong>VQA</strong>、L-<strong>AVQA</strong> 上分别取得8.3、16.2、5.8、12.4个百分点的平均绝对提升，且总 token 更少。</p><p>📌 <strong>总结</strong>：<strong>ParaOmniAgent</strong> 把<strong>长视频理解</strong>从一次性被动编码推进到主动取证与并行子智能体协作的执行架构，<strong>JMS-GSPO</strong> 用主智能体轨迹级优势联合优化编排与感知，减少对辅助子任务奖励的依赖。对产品架构而言，这为视频分析 <strong>Agent</strong> 的工具调用、上下文内存管理和多智能体任务分解提供可复用设计；对推理服务而言，动态采样和隔离上下文可能降低长视频 token 成本，但收益依赖任务分解策略、子智能体通信开销和实际部署中的并发稳定性。</p><p>来源：<a href="https://arxiv.org/abs/2612.10424" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-305365">1、LoopMax面向循环Transformer做推测解码，自回归解码平均加速9.9倍</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">LoopMax</span> <span class="md-tag">推测解码</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>LoopMax</strong>针对循环Transformer的推理瓶颈提出专用<strong>推测解码</strong>框架。循环Transformer在不同递归深度重复应用同一组Transformer块，以较小参数量获得较强能力，但递归结构使其解码延迟高于同等参数量的标准Transformer；常规<strong>推测解码</strong>因草稿模型与全深度目标模型不匹配，接受前缀被截短。<strong>LoopMax</strong>复用目标模型的预训练权重与最后一轮循环的prefix KV <strong>Cache</strong>，在浅层并行草拟多个token，并引入跨递归深度的投机验证，使一次全深度验证可接收多个块。</p><p>📌 <strong>总结</strong>：在三个循环Transformer与七个基准上，<strong>LoopMax</strong>使自回归解码平均加速<strong>9.9倍</strong>，分别为DFlash与LoopSpec加速比的<strong>1.9倍</strong>与<strong>2.8倍</strong>，平均接受长度超过16个token，显著高于两者的约5.7与4.6个token。其价值在于把“小参数量高性能”的循环结构从延迟劣势转为可部署选项，为端侧部署与高并发推理服务提供新的加速路径，也说明<strong>推测解码</strong>的优化空间正从独立草稿模型转向复用目标模型自身权重与缓存。</p><p>来源：<a href="https://arxiv.org/abs/2612.11533" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：LoopMax: Aggressive Speculative Decoding for Looped Transformers</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-305372">1、LynnReal-Omni 2.0 协同导演LLM与扩散模型，生成原生1080p电影</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">LynnReal-Omni 2.0</span> <span class="md-tag">多模态视频生成</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：长视频音视频制作既需要叙事规划，也需要细粒度视觉与声音合成，单独的语言模型或扩散Transformer难以同时完成。<strong>LynnReal-Omni 2.0</strong> 将规划与渲染解耦：<strong>Omni-Agent</strong> 基于社区后训练的 <strong>Qwen3.8-27B</strong> 检查点，通过SFT和RLOO适配为<strong>27B</strong> <strong>Omni-Director</strong>，负责视觉定位、分镜、白盒3D创作和闭环扩散工具调用；渲染侧<strong>32B</strong> <strong>Omni-</strong>Base与<strong>27B</strong> <strong>Omni-</strong>Flash共享端到端多模态扩散管线，覆盖文本、图像、视频、音频参考、人体与手部姿态、白盒3D代理、编辑、原生首轮修复和双向流式生成，并用Reference-DINO框监督、inverse-CFG训练和T2V锚点混合稳定扩展。Omni-Refiner在一次前向中将756p草稿提升到1080p，TDM与运动区域DMD蒸馏使Omni-Flash在单张H100上以3步LoRA和Light-VAE达到<strong>0.479秒</strong>延迟，Omni-Base在432项WorldDraft条件上以66.81总分排名第一。</p><p>📌 <strong>总结</strong>：<strong>LynnReal-Omni 2.0</strong> 把电影级视频生成组织为导演LLM与扩散渲染器的协同系统，用闭环工具调用、一步超分和蒸馏加速把规划、生成、修复和交互串成可部署管线，对多模态视频模型的产品架构具有参考价值：一方面说明模型—系统协同设计可在有限算力下支撑1080p长视频，另一方面也提示训练数据规模、参考条件控制和推理延迟仍是商业化门槛。对AI视频制作工具、XR/VR内容生产和世界模型交互而言，其规划与渲染解耦思路值得复用，但真实长片的一致性和成本仍需验证。</p><p>来源：<a href="https://arxiv.org/abs/2612.11071" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-305377">2、MIRAGE 用合成图像流训练流式视频助手，降低长视频记忆成本</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">MIRAGE</span> <span class="md-tag">流式视频理解</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：流式视频助手需要决定何时主动发言，并以内存高效方式记住看过的内容，而学习何时说话或保持沉默需要稠密细粒度时间标注。<strong>MIRAGE</strong> 提出两条互补合成数据生成管线：<strong>MIRAPIX</strong> 把现有图文数据转成合成图像流，答案和回复时间由构造保证精确，无需重新标注；<strong>MIRAVID</strong> 用VLM以“先叙述后讨论”的模块化方法为完整真实视频生成多轮对话。为处理长上下文并降低内存，<strong>MIRAGE</strong> 将现有VLM改造为通过交叉注意力逐帧读取视觉流，图像token不再进入KV cache，模型仍通过标记每帧时间戳等结构化文本token携带过去视觉信息。作者还提出统一流式模型评测协议，MIRAGE 在主动和时间定位基准上取得SOTA，在<strong>0.8B</strong>到<strong>9B</strong>参数骨干上保持有竞争力的视频理解表现且长流内存低位。</p><p>📌 <strong>总结</strong>：<strong>MIRAGE</strong> 把<strong>流式视频理解</strong>的产品问题拆成主动发言、长时记忆和统一评测三部分，用合成数据预训练降低细粒度时间标注成本，用逐帧交叉注意力避免图像token常驻KV cache，为实时视频助手和视频Agent提供可部署的模型架构。其统一评测协议若被采用，可能影响流式视频模型的比较方式；但主动发言策略在真实场景中的误触发、隐私、延迟和长尾事件覆盖仍需验证，<strong>0.8B</strong>到<strong>9B</strong>参数范围的工程成本也需结合部署环境评估。</p><p>来源：<a href="https://arxiv.org/abs/2612.11602" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：MIRAGE: Unlocking Proactive Video Understanding from Image Streams</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>模型训练</h2><h3 id="event-305387">1、PAC把价值模型拉回LLM强化学习，多轮搜索训练提速3.7倍</h3><p><span class="md-tag">模型训练</span> <span class="md-tag">Proximal Actor-Critic</span> <span class="md-tag">LLM强化学习</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：信用分配决定强化学习的样本效率，<strong>LLM强化学习</strong>正转向长程、多轮工具使用，但actor-critic中的critic因难训练、成本收益不明而被大量放弃。论文把critic失败归因于两点：平方误差回归与交叉熵预训练冲突，无法利用预训练表示；近端策略更新下，小幅价值漂移被大回报方差淹没，使critic在线腐化。<strong>Proximal Actor-Critic</strong>把预训练对齐的二元交叉熵目标与近端在线critic正则结合，正则可闭式化为价值空间平滑，抑制回报噪声又不让估计误差累积。它只改几行代码、相对PPO零额外开销，可把critic从<strong>0.6B</strong>可靠扩展到<strong>32B</strong>，在线跟踪演化策略并支持激进bootstrapping。多轮搜索中，PAC相对GRPO样本效率最高<strong>3.7倍</strong>、端到端墙钟加速<strong>2.4倍</strong>，分布内准确率+3.3分、零样本分布外+7.4分，同时生成token少<strong>3.1倍</strong>、工具调用少<strong>26%</strong>。</p><p>📌 <strong>总结</strong>：PAC把价值模型重新放回<strong>LLM强化学习</strong>的设计中心，关键不是简单加回critic，而是用与预训练分布对齐的二元交叉熵目标和近端正则把价值估计变成可在线维护的平滑信号，从而支撑长程多轮任务中的细粒度信用分配。对训练路线而言，<strong>3.7倍</strong>样本效率、<strong>2.4倍</strong>墙钟加速和更少token与工具调用说明actor-critic在智能体RL中仍有明确成本收益，可能改变当前以GRPO等无critic方法为主的默认选择；对产品架构而言，更少工具调用和更高零样本泛化直接关系到智能体执行成本与可靠性，但论文集中在多轮搜索，跨任务、跨模型规模的稳定性仍需验证。</p><p>来源：<a href="https://arxiv.org/abs/2612.10857" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：Proximal Actor-Critic</p></div></details></section><section class="report-tab-panel" data-report-panel="report-tabs-0-5"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-6"><ul><li>暂无入选条目</li></ul></section></div></div><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>快报候选</h2><ul><li><a href="#event-303291">Qwen发布Search-ASR，联网核验实体拼写使英文WER降53.1%</a></li><li><a href="#event-305365">LoopMax面向循环Transformer做推测解码，自回归解码平均加速9.9倍</a></li><li><a href="#event-303043">MiniMax 发布 M4 并披露强化学习系统，称吞吐提升 5 倍</a></li><li><a href="#event-305372">LynnReal-Omni 2.0 协同导演LLM与扩散模型，生成原生1080p电影</a></li><li><a href="#event-305377">MIRAGE 用合成图像流训练流式视频助手，降低长视频记忆成本</a></li></ul><h2>统计</h2><table class="md-table"><tr><th>板块</th><th>条目数</th></tr><tr><td>AI模型</td><td>4</td></tr><tr><td>AI推理与服务加速</td><td>1</td></tr><tr><td>智能体平台、协议与执行系统</td><td>1</td></tr><tr><td>模型训练</td><td>1</td></tr><tr><td>模型评测</td><td>1</td></tr><tr><td>AI安全、可信与治理</td><td>1</td></tr><tr><td>AI与通算硬件</td><td>0</td></tr><tr><td><strong>合计</strong></td><td><strong>9</strong></td></tr></table>
+    </article>
+  </main>
+  <script>
+document.querySelectorAll("[data-report-tabs]").forEach((container) => {
+  const buttons = Array.from(container.querySelectorAll("[data-report-tab]"));
+  const panels = Array.from(container.querySelectorAll("[data-report-panel]"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.reportTab;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.reportPanel === target));
+    });
+  });
+});
+function activateReportPanelForElement(element) {
+  const panel = element && element.closest("[data-report-panel]");
+  if (!panel) return;
+  const tabs = panel.closest("[data-report-tabs]");
+  if (!tabs) return;
+  const panelId = panel.dataset.reportPanel;
+  tabs.querySelectorAll("[data-report-tab]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.reportTab === panelId);
+  });
+  tabs.querySelectorAll("[data-report-panel]").forEach((item) => {
+    item.classList.toggle("active", item === panel);
+  });
+}
+document.querySelectorAll("[data-report-return-target]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetId = button.dataset.reportReturnTarget || "";
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    activateReportPanelForElement(target);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target.id && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${target.id}`);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
