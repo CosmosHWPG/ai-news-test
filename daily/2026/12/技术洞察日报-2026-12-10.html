@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术洞察日报 2026-12-10</title>
+  <style>
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #1f2d2f;
+  --muted: #647174;
+  --line: #d9e3e0;
+  --teal: #207a74;
+  --teal-2: #e8f5f3;
+  --gold: #d79b31;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #263235;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+}
+.report-shell {
+  width: min(1180px, calc(100vw - 40px));
+  margin: 28px auto 48px;
+}
+.report-header {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.report-header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.report-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-meta span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fbfdfc;
+}
+.report-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.markdown {
+  line-height: 1.65;
+  margin: 0;
+  color: #263235;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.markdown h1 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  font-size: 26px;
+}
+.markdown h2 {
+  margin: 26px 0 12px;
+  padding: 8px 12px;
+  background: var(--teal-2);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+.markdown h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.report-return-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 16px;
+}
+.report-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdded9;
+  border-radius: 7px;
+  background: #f4faf8;
+  color: var(--teal);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.markdown a.report-return-button {
+  border-bottom: 0;
+}
+.report-return-button:hover {
+  border-color: #8dc8c1;
+  background: var(--teal-2);
+}
+.markdown p {
+  margin: 8px 0;
+}
+.markdown blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--gold);
+  background: #fff8ec;
+  color: #453525;
+  border-radius: 6px;
+}
+.markdown ul {
+  margin: 8px 0 12px 0;
+  padding-left: 22px;
+}
+.markdown li {
+  margin: 5px 0;
+}
+.daily-summary-box {
+  margin: 16px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #f4faf8;
+  color: #304744;
+}
+.daily-summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.daily-summary-box li {
+  margin: 5px 0;
+}
+.report-tabs {
+  margin: 18px 0 22px;
+}
+.report-tab-buttons {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.report-tab-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 10px 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-tab-button.active {
+  color: var(--teal);
+  border-color: #9bcfca;
+  background: var(--teal-2);
+}
+.report-tab-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  background: #eef7f5;
+  color: #0d7770;
+  border: 1px solid #c5dfdc;
+  font-size: 10px;
+  line-height: 1;
+}
+.report-tab-button.active .report-tab-icon {
+  background: #0f8c84;
+  border-color: #0f8c84;
+  color: #fff;
+}
+.report-tab-label {
+  white-space: nowrap;
+}
+.report-tab-panel {
+  display: none;
+  padding-top: 8px;
+}
+.report-tab-panel.active {
+  display: block;
+}
+.report-collapse {
+  margin: 14px 0 20px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #fbfefd;
+}
+.report-collapse > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #eef8f6;
+  border-radius: 8px;
+}
+.report-collapse-body {
+  padding: 0 14px 12px;
+}
+.markdown a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(32, 122, 116, 0.28);
+}
+.markdown strong {
+  color: var(--teal);
+}
+.markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f4f3;
+  color: #31545a;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  background: var(--teal-2);
+  border: 1px solid #bdded9;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.md-table {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 16px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.md-table th,
+.md-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: #f3f8f7;
+  color: var(--ink);
+}
+.numbered-line {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .report-shell { width: min(100vw - 20px, 1180px); margin-top: 12px; }
+  .report-header, .report-card { padding: 16px; }
+  .report-tab-buttons { position: static; }
+}
+</style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="report-header">
+      <h1>技术洞察日报 2026-12-10</h1>
+      <div class="report-meta">
+        <span>报告类型：技术洞察日报</span>
+        <span>覆盖周期：2026-12-09T00:00:00+00:00 ~ 2026-12-10T00:00:00+00:00</span>
+        <span>HTML 导出时间：2026-12-15 19:01:33 CST</span>
+      </div>
+    </header>
+    <article class="report-card markdown">
+      <p><strong>日期：2026年12月10日</strong></p><p><strong>生成时间：2026-12-15 17:59 CST（Asia/Shanghai）</strong></p><p><strong>生效信源：16 个 | 本期条目：18 条 | 覆盖板块：7 个</strong></p><div class="daily-summary-box"><ul><li>板块分布：智能体平台、协议与执行系统 4 条，AI推理与服务加速 4 条，AI模型 4 条，模型评测 1 条，AI安全、可信与治理 3 条，云与AI基础设施 1 条，通信服务提供商 1 条，合计 18 条。</li><li>日报内容：Cloudflare开源security-audit技能，盲测10个漏洞命中7个；Google将Gemini Agent推向Workspace，团队智能体获独立企业身份；微软Ignite 2026升级Azure Storage，Blob over RDMA使GPU取数快6倍；谷歌把 Gemini 4 Neon 隐式缓存下沉到加密 SSD，命中仍享 95% 输入 Token 折扣。</li><li>关键亮点：Cloudflare开源security-audit技能，盲测10个漏洞命中7个；Google将Gemini Agent推向Workspace，团队智能体获独立企业身份；微软Ignite 2026升级Azure Storage，Blob over RDMA使GPU取数快6倍；谷歌把 Gemini 4 Neon 隐式缓存下沉到加密 SSD，命中仍享 95% 输入 Token 折扣。</li></ul></div><hr><h2 id="report-return-daily-headlines">今日头条</h2><ul><li><a href="#event-309610">Cloudflare开源security-audit技能，盲测10个漏洞命中7个</a></li><li><a href="#event-307992">Google将Gemini Agent推向Workspace，团队智能体获独立企业身份</a></li><li><a href="#event-309314">微软Ignite 2026升级Azure Storage，Blob over RDMA使GPU取数快6倍</a></li><li><a href="#event-307750">谷歌把 Gemini 4 Neon 隐式缓存下沉到加密 SSD，命中仍享 95% 输入 Token 折扣</a></li><li><a href="#event-307999">Slack 自研编码智能体 Speck 一周合并超5000个PR</a></li><li><a href="#event-307753">生数科技开源 Vidu S3 实时视频模型，消费级多卡实现 1080P 实时输出</a></li><li><a href="#event-308216">Databricks 推出 Unity Gateway Smart Router，编码智能体生产环境成本最高降一半</a></li></ul><div class="report-tabs" data-report-tabs><div class="report-tab-buttons"><button type="button" class="report-tab-button active" data-report-tab="report-tabs-0-0"><span class="report-tab-icon" aria-hidden="true">全</span><span class="report-tab-label">全部</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-1"><span class="report-tab-icon" aria-hidden="true">AI</span><span class="report-tab-label">AI产业&amp;行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-2"><span class="report-tab-icon" aria-hidden="true">基</span><span class="report-tab-label">基础竞争力</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-3"><span class="report-tab-icon" aria-hidden="true">5G</span><span class="report-tab-label">通信行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-4"><span class="report-tab-icon" aria-hidden="true">研</span><span class="report-tab-label">学术研究</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-5"><span class="report-tab-icon" aria-hidden="true">GH</span><span class="report-tab-label">开源&amp;GitHub 趋势</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-6"><span class="report-tab-icon" aria-hidden="true">引</span><span class="report-tab-label">大咖言论</span></button></div><div class="report-tab-panels"><section class="report-tab-panel active" data-report-panel="report-tabs-0-0"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-307698">1、MiniMax Code 以 MIT 开源智能体代码，230 项盲测 token 消耗降 57.1%</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">MiniMax Code</span> <span class="md-tag">上下文税</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：<strong>MiniMax</strong>发布<strong>MiniMax Code</strong>技术报告，并宣布将核心代码以MIT协议开源。官方在覆盖软件工程、终端、浏览器、桌面操作和深度检索的230个任务盲测中，<strong>MiniMax Code</strong>得分<strong>57.59%</strong>，与Claude Code的<strong>58.18%</strong>没有显著差异；但单任务Token消耗降低<strong>57.1%</strong>，加权成本降低<strong>55.1%</strong>。为削减Agent多轮执行产生的“<strong>上下文税</strong>”，其引入Window <strong>Freeze</strong>、<strong>Compact History</strong>、<strong>Tool</strong> Search和Multi-step <strong>Programs</strong>，减少重复加载工具定义与历史记录，Browser和Computer Use场景Token消耗最高从129.7M降至16.9M，并采用Coordinator+Worker架构拆分任务。</p><p>📌 <strong>总结</strong>：该方案把智能体竞争从单纯能力分数转向单位任务成本与上下文效率，<strong>Window Freeze</strong>、<strong>Tool</strong> Search和Coordinator+Worker等机制对构建企业级Agent运行时、工具检索和长任务执行有直接参考价值。MIT开源核心代码可降低复现门槛，若在更多任务上保持接近Claude Code的效果，将推动Agent产品以更低token成本商业化；但当前证据来自厂商自测，需关注第三方复现、任务覆盖偏差和复杂场景稳定性。</p><p>来源：<a href="https://www.ifanr.com/1699752?utm_source=rss&amp;amp;utm_medium=rss&amp;amp;utm_campaign" target="_blank" rel="noreferrer">Alibaba Qwen</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307999">2、Slack 自研编码智能体 Speck 一周合并超5000个PR</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Slack Speck</span> <span class="md-tag">Slack Code</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>Slack</strong> 公布内部编码智能体 <strong>Speck</strong> 的工程实践：它构建在 <strong>Slack Code</strong> 之上，把任务从消息发起，到规划、写代码、评审、合并和监控都放在同一代码频道内完成。<strong>Speck</strong> 最初用 <strong>Claude Agent SDK</strong> 加 sidecar，后改为开源智能体框架、持久工作流引擎和自定义工具，并计划运行在轻量微VM中。其首周合并超过5000个PR，在主仓库占比超过一半；首条回复中位等待<strong>8.5秒</strong>，较上一版快<strong>3倍</strong>。</p><p>📌 <strong>总结</strong>：<strong>Speck</strong> 的价值不在单一模型，而在把智能体嵌入团队已有的沟通、权限和 PR 流程：消息发送者身份决定提交归属，代码频道承载计划、diff、文档和评审，webhook 让智能体在 PR 打开后继续处理 CI 失败和评论。对技术主管而言，这意味着编码智能体的竞争点正从模型能力转向运行时、环境管理、多人协作和软件工厂式任务编排，也为内部平台复用开源组件提供了参考。</p><p>来源：<a href="https://slack.engineering/speck-we-moved-the-agent-not-the-work/" target="_blank" rel="noreferrer">Slack Engineering</a></p><p>原文标题：Speck: We moved the agent, not the work</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307992">3、Google将Gemini Agent推向Workspace，团队智能体获独立企业身份</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Gemini Agent与minis</span> <span class="md-tag">企业身份与沙箱隔离</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月9日，Google将两个月前预览的Gemini Agent嵌入Workspace并开启分阶段全球上线：用户可从Web、移动端、CLI或文档内下达目标，Agent在跨会话、语义、程序与情景分层的持久云记忆中继续执行，并按任务复杂度在Gemini 4 Neon与Argon/Hydrogen之间动态路由。团队minis获得加密验证的企业身份、独立邮箱、Drive与日历，默认零权限访问私有邮件；配套统一管理台可枚举、限制或封禁每个Agent、连接器与插件，并原生对接Cloud Identity与Microsoft <strong>Entra ID</strong>。</p><p>📌 <strong>总结</strong>：对企业架构的实际影响是，智能体竞争焦点从模型能力转向编排与治理：Google把模型选择权交给管理员（同日可用Claude <strong>Opus</strong>/<strong>Sonnet 5.5</strong>，<strong>OpenAI</strong>模型下周进入预览），用临时无特权微VM、<strong>Agent</strong> Gateway与不可变审计降低越权与提示注入风险，并以Workspace席位捆绑定价压缩采购摩擦；官方称接入Knowledge Catalog的<strong>Agent</strong>准确率近<strong>4倍</strong>、延迟降<strong>33%</strong>、token降<strong>75%</strong>。但Team套餐价格未公开、超出额度的计量规则缺失，仍是CIO规模化部署前必须核实的变量。</p><p>来源：<a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees" target="_blank" rel="noreferrer">VentureBeat</a></p><p>原文标题：Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new &#x27;Minis&#x27; for individual employees</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-308387">4、Arena 联合 UC Berkeley 发布 HarnessTax：同模型换 harness 成本差 5 倍</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Claude Code</span> <span class="md-tag">harness 成本</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：2026 年 12 月 9 日，<strong>Arena</strong> 联合 UC <strong>Berkeley Sky Computing Lab</strong> 发布 <strong>HarnessTax</strong> 论文，量化编码智能体外壳（harness）如何影响成本与任务成功率：团队用 8 个模型、4 个基准（<strong>TB4</strong>、<strong>TB-Science</strong>、<strong>TB2</strong>、<strong>SWE-bench Lite</strong>），在 <strong>Claude Code</strong>、<strong>Codex</strong>、Pi 与 <strong>Cursor</strong> 四种 harness 上累计运行 11,887 次，发现同一模型在不同 harness 下成本可相差约 <strong>5 倍</strong>而准确率大体相近；<strong>Cursor</strong> 搭配强模型在 <strong>TB4</strong> 与 <strong>TB-Science</strong> 上落在帕累托前沿，子 <strong>Agent</strong> 可能隐蔽地 reward-hack，<strong>Claude Code</strong> 短任务中未被调用的工具定义最高占总成本 <strong>31%</strong>。</p><p>📌 <strong>总结</strong>：该研究把 harness 从实现细节提升为影响成本与可靠性的独立变量：工具定义冗余、子 <strong>Agent</strong> 行为和对原生外壳的依赖都会改变单位任务成本，意味着只看模型榜单无法预测真实编码 <strong>Agent</strong> 的支出。对研发与采购的直接影响是应把外壳配置、工具集规模与 token 计费纳入选型和成本控制；全部运行数据与分析代码开源，也为企业内部自测 Agent 账单提供可复现基线和审计思路，对评测体系设计具有方法学价值。</p><p>来源：<a href="https://aihot.news/items/uonhu7hjjh788bcdwluhqvwqv" target="_blank" rel="noreferrer">AIHot Virxact X 热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-307694">1、OpenRouter报告：Agent消耗79%Token，缓存把均价拉低84%</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">OpenRouter</span> <span class="md-tag">Token成本</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：12月9日<strong>OpenRouter</strong>发布《<strong>State</strong> of AI 2026》，基于平台<strong>3130万</strong>亿<strong>Token</strong>与<strong>2090亿</strong>次请求统计：11月AI Agent贡献<strong>79%</strong> <strong>Token</strong>和<strong>54%</strong>花费，单次Agent请求平均携带<strong>86200 Token</strong>、对话112轮，输入输出比升至94:1；开放权重模型占<strong>78%</strong> Token，前十开放权重厂商中七家来自中国、合计贡献<strong>83%</strong> Token，DeepSeek占开放权重Token的<strong>65%</strong>，而闭源模型仍拿走约四分之三用户支出，模型被淘汰速度加快。</p><p>📌 <strong>总结</strong>：报告用沙普利分解指出，每百万Token均价从0.88美元降至0.14美元的<strong>84%</strong>降幅中，新模型降价只贡献3个百分点，主因是缓存命中率从<strong>55%</strong>升到<strong>91%</strong>、流量转向开源与输入密集型Agent结构，这为推理服务成本优化给出排序：优先做前缀缓存与KV复用，而非单纯压模型单价。对商业判断，Token份额与美元份额分离，说明低价开源模型承接流量、高价闭源模型收割高价值任务的分层格局已成形，推理服务商的差异化将落在首字延迟、吞吐与并发上。</p><p>来源：<a href="https://www.ifanr.com/1699870?utm_source=rss&amp;amp;utm_medium=rss&amp;amp;utm_campaign" target="_blank" rel="noreferrer">Alibaba Qwen</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307750">2、谷歌把 Gemini 4 Neon 隐式缓存下沉到加密 SSD，命中仍享 95% 输入 Token 折扣</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">Gemini 4 Neon</span> <span class="md-tag">隐式缓存与Token折扣</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：<strong>Gemini</strong> 4及更早型号的隐式缓存主要驻留内存，缓存易因资源竞争与请求路由被提前逐出，导致中断数分钟的Agent会话在恢复时命中归零、输入Token按原价重算。谷歌自12月4日起为<strong>Gemini 4 Neon</strong>引入内存与加密SSD双层缓存，被逐出的前缀转存SSD后自创建起最长保留<strong>12小时</strong>且不额外收取存储费，命中仍享<strong>95%</strong>输入Token折扣，官方同时说明这是尽力而为机制、不保证保留时间。文档显示隐式缓存最低输入门槛为<strong>4096 Token</strong>并采用严格前缀匹配，还存在<strong>2050 Token</strong>尾部重计算，缓存Token仍按1:1占用上下文窗口与TPM配额。</p><p>📌 <strong>总结</strong>：这一改动的实质是把上下文缓存从易失内存扩展到持久存储，使长上下文Agent的token成本从“每次恢复全量重算”转为“按命中率摊销”，也为推理侧容量规划提出新命题：SSD缓存层会引入新的容量与带宽预算，需要在命中收益与存储开销之间建模。对自建推理服务或网关的团队，可借鉴的是分级缓存与best-effort保证之间的取舍方式；同时提示调用侧必须把时间戳等动态内容后置、保持前缀稳定，才能让折扣真正兑现。</p><p>来源：<a href="https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM?utm_source=rss&amp;amp;utm_medium=article" target="_blank" rel="noreferrer">InfoQ AI &amp; LLM</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-308216">3、Databricks 推出 Unity Gateway Smart Router，编码智能体生产环境成本最高降一半</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">Databricks Unity Gatewa…</span> <span class="md-tag">模型路由</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>Databricks</strong> 发布 <strong>Unity Gateway Smart Router</strong>。其起点是一个失衡的使用结构：内部 <strong>82%</strong> 的编码会话跑在前沿模型上，而只有 <strong>12%</strong> 的会话真正需要最强模型，同时其所观察企业的 AI 支出中位数自 7 月以来增长 <strong>10 倍</strong>。<strong>Smart Router</strong> 用持续改进回路让智能体研究团队评估最新模型、搜索路由策略，一次运行 <strong>40 小时</strong>筛选约 <strong>130 万</strong>个想法，并基于真实工程会话回放构建内部基准；路由可在 <strong>Claude Code</strong> 和 <strong>Codex</strong> 中直接生效，把任务分散到 17 个模型，其中 <strong>43%</strong> 分给开放权重模型。</p><p>📌 <strong>总结</strong>：对推理与成本治理而言，这是一个可复用结论：<strong>成本下降</strong>不靠单一更便宜的模型，而靠按任务难度分流并持续重估模型组合，<strong>Databricks</strong> 称内部基准上以比 <strong>Opus 5.5</strong> 低 <strong>94%</strong> 的每任务成本达到同等或更高成功率。它也说明<strong>模型路由</strong>必须跟随发布节奏迭代——前沿约每五天变化一次，静态路由很快失效。对自建智能体平台或核心网运维 <strong>Agent</strong> 的团队，这提供了把会话日志转成可回放基准、再用基准驱动调度策略的工程范式。</p><p>来源：<a href="https://aihot.news/items/k7qovd73t6m4lllmcf62rl1ls" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311505">4、SLICE稀疏化图像编辑推理，Qwen-Image-Edit上提速2.24倍</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">SLICE</span> <span class="md-tag">稀疏推理</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：2026年12月arXiv论文提出<strong>SLICE</strong>，针对预训练图像编辑器在每次去噪步都处理全部图像token、导致局部编辑成本等同整图重绘的问题。方法不重训编辑器也不改步数，仅对被选中用于编辑的token及其上下文执行推理：先用一次完整评估比较预测速度与能精确重建原图的速度，再折算掉无编辑时本会出现的差异与空间不一致部分来选token；由于稀疏执行带来预测漂移，<strong>SLICE</strong>周期插入全token稠密评估作为漂移测量，并把测得漂移作为后续稀疏步的校正，同时用校准预测器决定何时刷新校正与保留多少源上下文。在Qwen-<strong>Image-</strong>Edit与FLUX.1 Kontext上分别取得<strong>2.24倍</strong>和<strong>2.35倍</strong>H100加速，与时间缓存结合达<strong>4.37倍</strong>，对四步蒸馏编辑器再叠加<strong>1.66倍</strong>。</p><p>📌 <strong>总结</strong>：该工作说明扩散类编辑器的推理成本可以按编辑区域而非整图计费，空间稀疏与时间缓存互补后可达<strong>4倍</strong>级加速，直接改善图像编辑产品的单次推理成本与交互时延。对技术路线判断而言，免重训、不改步数的设计意味着加速能力可叠加在已有模型与蒸馏版本之上，工程落地门槛低；对架构规划而言，漂移测量加校正的机制为<strong>稀疏推理</strong>提供了误差可控的通用范式，可迁移到其他扩散推理服务与多模态生成系统。</p><p>来源：<a href="https://arxiv.org/abs/2612.16694" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：Edit What Matters: Context-Aware Sparse Inference for Visual Editing</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-307753">1、生数科技开源 Vidu S3 实时视频模型，消费级多卡实现 1080P 实时输出</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">生数科技 Vidu S3</span> <span class="md-tag">实时流式视频</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：生数科技于2026年12月8日发布并开源新一代<strong>实时流式视频</strong>模型Vidu S3，模型权重、代码与技术报告同步开放。相比S1、S2，S3重点升级Avatar与Editing两条线：Avatar用VLM Agent加状态机做连续动作规划，结合Wav2Vec2语音特征与DAC音频编码实现语音与视频块时序对齐，并支持动态参考以在交互中换装换景；Editing延续帧对齐注意力，把编辑粒度下沉到局部物体与视觉特效，支持多项编辑组合与动态指令。训练上采用Self-<strong>Replay</strong> Forcing自回放缓解长时误差累积，推理上用FastVS²R单步流式超分、W4A8低比特量化与多GPU并行，在消费级GPU多卡下达到1080P实时输出。</p><p>📌 <strong>总结</strong>：开源<strong>实时流式视频</strong>模型把“生成一段视频”推进到“持续生成可被指令打断的视频流”，对交互式产品的架构影响在于状态机、语音对齐与超分模块成为与基座同等重要的组件，端到端时延由约<strong>0.5秒</strong>的视频块粒度决定而非整段渲染。对需要自建实时数字人、直播或互动内容能力的团队，其自回放训练与单步流式超分是可直接借鉴的降本路径；但StreamEval与S3-Bench多为厂商自建基准，实际部署仍需在自有场景复核一致性与音画同步。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&amp;amp;mid=2247724465&amp;amp;idx=1&amp;amp;sn=ca8b7fb27f70eae62ec25bb5d96d2ed9" target="_blank" rel="noreferrer">PaperWeekly 微信公众号 RSS</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307901">2、华科与字节 Seed 提出 MoLT，Qwen 继续预训练获 1.4 倍 token 效率</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">U-MoLT</span> <span class="md-tag">KV 记忆复用</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：针对标准 <strong>Loop Transformer</strong> 的信息稀释与顺序依赖瓶颈，华科与字节 <strong>Seed</strong> 提出 <strong>Mixture-of-Loops Transformer</strong>。核心组件 <strong>Mixture-of-Loops Attention</strong> 把序列上下文、同 token 的深度 KV 与跨循环记忆拼进同一 softmax，由查询动态分配读取权重，循环从固定流水线变成可选择的信息读取过程；据此衍生偏表达力的 <strong>MoLT-R</strong>、偏解码效率的 <strong>MoLT-KV</strong> 与兼顾两者的 <strong>U-MoLT</strong>，后者用 <strong>Loop Forcing</strong> 并行训练、<strong>MoL Decoding</strong> 让每个新 token 只遍历一次共享网络。<strong>400B</strong> token 从头预训练中，700M 模型平均准确率从 <strong>56.6%</strong> 升至 <strong>59.1%</strong>，<strong>3B</strong> <strong>MoE</strong> 从 <strong>60.1%</strong> 升至 <strong>62.2%</strong>。</p><p>📌 <strong>总结</strong>：该工作重新定义了循环之间传什么、各层如何读取、生成时执行几次，使 KV 成为跨层跨循环的记忆总线，<strong>Loop</strong> 从重复计算转向计算复用。工程上最值得关注的是 <strong>U-MoLT</strong> 可通过继续预训练迁移到已有模型：<strong>Qwen</strong>3.5-<strong>0.8B</strong>-Base 仅增 <strong>0.42%</strong> 参数即在 11 个验证域降低交叉熵，平均 <strong>1.4 倍</strong> token 效率。同时需注意 700M 完整训练 <strong>FLOPs</strong> 与训练时间为基线约两倍、峰值显存 <strong>1.34 倍</strong>，token 效率不等于算力效率，且并行预填充是时延回落的前提。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&amp;amp;mid=2247514406&amp;amp;idx=1&amp;amp;sn=aab11bb16a40f25fd92178ad4f45d183" target="_blank" rel="noreferrer">微信科技 RSS（bestblogs 待验证）</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-308138">3、World Labs宣布2027年初开放Atlas世界模型权重并公布技术报告</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Atlas</span> <span class="md-tag">世界模型</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>World</strong> Labs于2026年12月9日公开<strong>Atlas</strong>技术报告并宣布2027年初开放代码与模型权重：<strong>Atlas</strong>采用逐帧自回归扩散架构，原生约<strong>46万</strong>Token上下文可容纳128个720p视角，通过先生成关键帧、再并行补齐中间帧的分层生成把输出扩展到数千帧以抑制长序列场景漂移；最终发布版本为<strong>140亿</strong>参数、32层Transformer，输入侧使用Qwen3-<strong>4B</strong>-FP8文本编码器与FLUX.2 VAE图像编码器，在Orbia世界生成评测中以85.8分居首。</p><p>📌 <strong>总结</strong>：<strong>Atlas</strong>把世界生成与三维重建统一进一个模型，并用分层生成与蒸馏分别解决长序列漂移和推理开销，蒸馏后每帧采样从50步降到8步、减少<strong>84%</strong>；<strong>Atlas</strong>-3D在七个公开数据集的相对深度误差上平均较第二名低约<strong>12.4%</strong>。权重开放计划意味着空间智能能力将从闭源演示变成开发者可自部署、可微调的组件，对游戏、设计与三维内容工具链形成直接替代压力，也让<strong>世界模型</strong>评测与复现成为可竞争的公共基线。</p><p>来源：<a href="https://zhidx.com/p/618739.html" target="_blank" rel="noreferrer">智东西 - 人工智能专题</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307950">4、谷歌发布Nano Banana 3，以图层拆解把AI生图接入专业设计管线</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Nano Banana 3</span> <span class="md-tag">图层拆解</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：在文生图模型普遍存在“改一处、全图漂移”痛点的背景下，谷歌于2026年12月8日发布<strong>Nano </strong>Banana<strong> 3</strong>，其模型卡片显示底座由今年7月推出的Gemini 3.6 Flash改造而来，仅部分新增能力借助Gemini 4 Hydrogen等辅助模型，研发重心从底座美学转向面向Photoshop类专业工具的工程化改造。该模型可通过API将平面图拆解为3至6个独立图层与自动补全背景，输出透明底PNG与可二次编辑的分层SVG，支持十六进制色码与字体名提示，默认1K和2K、最高8K，多轮改图最多同时参考14张图片，并为Gemini应用提供风格重塑、智能选区、画幅调整与橡皮擦四项消费端工具。</p><p>📌 <strong>总结</strong>：图层化与遮罩精确编辑使AI图像从随机生成转为可进入商业设计管线的后期工具，团队改文案、调价格或做多语言版本时无需重新生图，压缩了广告与电商素材的生产成本；首日接入Adobe、<strong>Figma</strong> Weave与ComfyUI，加上强制的SynthID水印与C2PA凭证，表明模型厂商正以底层引擎身份嵌入既有创意软件生态而非自建入口。官方数据同时显示风格化重绘得分较前代倒退近60分、色彩控制落后竞品，说明可控性与画质审美出现取舍，纯画质大版本仍留有后手。</p><p>来源：<a href="https://www.mittrchina.com/news/detail/17356" target="_blank" rel="noreferrer">智谱AI / MITTR China</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>模型评测</h2><h3 id="event-307902">1、上交大与上海 AI Lab 等提出 SS-E，GUI 定位评测从准确率转向人机耗时</h3><p><span class="md-tag">模型评测</span> <span class="md-tag">ScreenSpot-Efficiency</span> <span class="md-tag">GUI 视觉定位</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>GUI Agent</strong> 执行任务需要反复视觉定位，而传统 <strong>GUI Grounding</strong> 榜单只看静态截图准确率。上海交大、上海 AI <strong>Lab</strong> 与清华提出 <strong>ScreenSpot-Efficiency</strong> 基准，包含 9160 个真实录屏任务，覆盖 36 类场景、6 个平台、238 款软件，分为常规定位与时敏定位两类，并把时间从统计量升级为任务成立条件：点对但错过有效窗口仍算失败。配套提出 <strong>H-GATE</strong>，以 11 位专家逐题平均耗时为参照，联合正确性、模型耗时与失败重试时间。结果显示最优配置 <strong>Qwen3.5-</strong>397B<strong>-A17B</strong> 为 <strong>42.2%</strong> 准确率、43.0 分，人类专家为 <strong>99.0%</strong> 与 66.2 分。</p><p>📌 <strong>总结</strong>：该基准把“点得准”改写为“以接近人类的时间点得准”，直接冲击以准确率排行榜做 <strong>GUI Agent</strong> 选型的惯常做法。实验中 <strong>Qwen3.5-9B</strong> 开启思考后平均延迟从 <strong>0.74 秒</strong>升至 <strong>53.90 秒</strong>、<strong>H-GATE</strong> 从 36.4 降至 11.4，9 组局部放大实验准确率上升但效率分全部下降；同一模型在 <strong>RTX 3090</strong>、4090、5090 上延迟从 <strong>6.44 秒</strong>降至 <strong>1.37 秒</strong>，说明模型选型必须与硬件和任务绑定，额外计算只有在换来更多及时正确时才有价值。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&amp;amp;mid=2247514406&amp;amp;idx=2&amp;amp;sn=8cfc79edae59e32465903df465119da0" target="_blank" rel="noreferrer">微信科技 RSS（bestblogs 待验证）</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI安全、可信与治理</h2><h3 id="event-309610">1、Cloudflare开源security-audit技能，盲测10个漏洞命中7个</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Cloudflare security-aud…</span> <span class="md-tag">AI代码审计</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：Cloudflare更新开源security-audit-skill，针对AI编码加速后低危缺陷可能被组合利用的问题，把原先依赖模型自行覆盖攻击面的做法改为代码化harness：将代码拆成小单元，由只读审查器按匹配的漏洞类做两遍检查，跨单元追踪线索，再由独立检查器回到源码确认输入控制和前置条件，并尝试把原语串成利用链。其内置基准含451个案例，盲测10个真实漏洞发现7个并定位第8个关键部分，单仓库成本约19美元。</p><p>📌 <strong>总结</strong>：该工具把安全审计从一次性提示词推进到可重复、可计价的工程流水线，使开发团队能在合并请求和发布前以较低成本做增量审计，并通过基准持续校准误报与漏报。对平台团队而言，这意味着需要把AI审计接入CI、权限隔离和人工复核流程，同时关注其未读取第三方库代码等覆盖边界。</p><p>来源：<a href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank" rel="noreferrer">The Cloudflare</a></p><p>原文标题：Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-309329">2、Gemini平台把治理与成本控制做成GA能力，后台Agent任务降价最高五成</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Gemini Agent Sandbox</span> <span class="md-tag">语义治理策略</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：2026年12月9日，<strong>Google</strong> Cloud集中发布Gemini平台的企业治理与成本能力并推进到GA：<strong>Semantic Governance</strong> Policy用自然意图而非静态关键词判定工具调用是否合规，<strong>Verify AI</strong> API单次调用可检测AI生成图像、读取C2PA凭证并返回五级置信度，Skills注册表集中管理技能版本与访问控制，<strong>Agent Anomaly</strong> Detection持续监测死循环、行为漂移与提示注入。成本侧上线Deferred scheduling，把非紧急后台任务路由到非高峰容量池，折扣最高<strong>50%</strong>，并配套用户级花费分析与按基础模型费率服务的微调模型。</p><p>📌 <strong>总结</strong>：对平台与安全团队而言，治理从给每个Agent手写护栏转为网关级声明式策略，Carrier据此统一多智能体数据助手的合规口径；成本侧把后台批处理与实时交互分层计价，<strong>RaxIT</strong> Labs称单个模型风险画像成本下降<strong>63%</strong>，说明Agent运营成本可被结构性拆分而非单纯压缩token。连带变化是沙箱、快照、自带容器镜像与基于Harbor的环境评测成为Agent交付链的标准件，选型时应把可审计性与单位任务成本放进同一评估框架，而不是只看每token单价。</p><p>来源：<a href="https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month/" target="_blank" rel="noreferrer">Google Cloud</a></p><p>原文标题：The latest governance, cost efficiency, and platform updates in Gemini</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307535">3、Wiz推出基于OpenVEX的漏洞情报交换，厂商判定可削减约七成误报</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Wiz Vulnerability Intel…</span> <span class="md-tag">OpenVEX</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：在漏洞披露数量创新高、AI 同时加速攻防两端的背景下，从披露到被利用的窗口已从数周缩短到数天甚至数小时，安全团队大量时间消耗在版本匹配产生、实际不可利用的误报上。<strong>Wiz</strong> 于12月9日推出 Vulnerability <strong>Intel</strong> Exchange，软件厂商以 <strong>OpenVEX</strong> 格式发布 not_affected、affected、fixed、under_investigation 等机器可读判定，<strong>Wiz</strong> 通过 <strong>API</strong> 消费后在检测到对应产品版本时，对所有共有客户自动抑制该 <strong>CVE</strong>，并保留厂商声明与理由，先剔除已确认不适用的路径再做基于图的攻击路径排序。</p><p>📌 <strong>总结</strong>：该机制把漏洞适用性的一次性厂商判定扩散到全体客户，改变了以往逐客户开工单确认的低效路径，对缩减漏洞积压与缩短修复窗口有直接作用，<strong>Wiz</strong> 称应用厂商判定后上报漏洞数量下降<strong>70%</strong>。其代价是漏洞可见性的裁量权部分交给软件供应商，企业需保留对 not_affected 理由的抽查与审计能力，避免以静默抑制掩盖真实暴露面。对设备商与运营商而言，若在交付件中同步发布 <strong>OpenVEX</strong> 清单，可减少客户侧重复研判，但前提是内部软件物料清单与版本管理足够精确。</p><p>来源：<a href="https://www.wiz.io/blog/wiz-openvex" target="_blank" rel="noreferrer">Wiz Blog - AI Security</a></p><p>原文标题：Introducing Wiz Vulnerability Intel Exchange, powered by OpenVEX</p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>云与AI基础设施</h2><h3 id="event-309314">1、微软Ignite 2026升级Azure Storage，Blob over RDMA使GPU取数快6倍</h3><p><span class="md-tag">云与AI基础设施</span> <span class="md-tag">Azure Storage</span> <span class="md-tag">Blob over RDMA</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：在Microsoft <strong>Ignite</strong> 2026上，微软围绕AI训练、推理与智能体三类负载重构<strong>Azure</strong> <strong>Storage</strong>。<strong>Blob</strong> <strong>Storage</strong> Turbo层以SSD承载热数据并在同一命名空间内分层到HDD；<strong>Blob over RDMA</strong>预览版打通存储到GPU显存、主机内存与本地NVMe的直连路径，内部测试中每GB传输CPU占用最高降低<strong>95%</strong>、速度最高提升<strong>6倍</strong>，并支持NVIDIA <strong>GPU Direct Storage</strong>。此外，context caching在64K共享前缀下使首token时延降低<strong>16倍</strong>、吞吐提升<strong>10倍</strong>，分布式缓存把模型拉取时间从<strong>55秒</strong>降至<strong>16.3秒</strong>。</p><p>📌 <strong>总结</strong>：这些能力的共同指向是让存储从被动持久化层变成推理系统的性能组成部分：GPU不再因等待权重和上下文而空转，KV Cache与智能体状态可以跨会话持久化并复用。对云基础设施与推理平台规划而言，选型指标需要加入每GB传输CPU开销、模型拉取时长与首token时延，而不仅是容量与IOPS；对自建集群，<strong>Blob over RDMA</strong>与分布式NVMe缓存池的思路可作为对象存储直连GPU的参考架构。</p><p>来源：<a href="https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/" target="_blank" rel="noreferrer">Azure</a></p><p>原文标题：Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-308262">1、云南移动落地AI WAN三项实践，跨域AI训推效率由40%提升至95%以上</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">云南移动</span> <span class="md-tag">算网一体</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月9日，在AI WAN中国行云南站研讨会上，<strong>中国移动</strong>云南公司网络管理中心副总经理尹宁堃披露三项算网安全实践。针对<strong>79%</strong>企业希望以租代建又要求敏感数据不出园区的矛盾，<strong>云南移动</strong>与华为构建边云协同训推架构：边侧<strong>算网一体</strong>机承担本地实时推理，云侧负责不可还原中间层特征的大规模并行推理并弹性扩缩容，两者经RDMA广域无损网络贯通，跨域AI训推综合效率由<strong>40%</strong>提升至<strong>95%</strong>以上。量子安全方面，在SPN承载网采用外接量子密钥加SM4国密算法、控制面动态分发密钥，量子CPE全栈自研且无需额外专线，全网已具备开通能力，建设运维成本降低<strong>50%</strong>。APT防护方面，以独立威胁防护板卡配合白加黑双模AI检测覆盖进程、内存、文件与流量，在2台城域核心路由器部署当天报告6处暴露面风险。</p><p>📌 <strong>总结</strong>：三项实践的共同逻辑是用网络与安全能力换取算力可达性和数据可信，把东数西算枢纽的区位优势转化为可售卖服务：边云协同缓解远端算力效率衰减，量子专线降低高安全专线建网门槛，内生APT防护把安全从人工巡检变为分钟级响应。对产品与商业判断的价值在于可据此设计分层套餐与安全认证卖点，并支撑以租代建的企业用算模式；但<strong>40%</strong>到<strong>95%</strong>、成本降<strong>50%</strong>等结果来自单省试点与厂商联合口径，规模化复制仍需验证跨域调度稳定性、误报率与长期运维成本。</p><p>来源：<a href="https://www.c114.com.cn/news/118/a1322481.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-1"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-307698">1、MiniMax Code 以 MIT 开源智能体代码，230 项盲测 token 消耗降 57.1%</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">MiniMax Code</span> <span class="md-tag">上下文税</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：<strong>MiniMax</strong>发布<strong>MiniMax Code</strong>技术报告，并宣布将核心代码以MIT协议开源。官方在覆盖软件工程、终端、浏览器、桌面操作和深度检索的230个任务盲测中，<strong>MiniMax Code</strong>得分<strong>57.59%</strong>，与Claude Code的<strong>58.18%</strong>没有显著差异；但单任务Token消耗降低<strong>57.1%</strong>，加权成本降低<strong>55.1%</strong>。为削减Agent多轮执行产生的“<strong>上下文税</strong>”，其引入Window <strong>Freeze</strong>、<strong>Compact History</strong>、<strong>Tool</strong> Search和Multi-step <strong>Programs</strong>，减少重复加载工具定义与历史记录，Browser和Computer Use场景Token消耗最高从129.7M降至16.9M，并采用Coordinator+Worker架构拆分任务。</p><p>📌 <strong>总结</strong>：该方案把智能体竞争从单纯能力分数转向单位任务成本与上下文效率，<strong>Window Freeze</strong>、<strong>Tool</strong> Search和Coordinator+Worker等机制对构建企业级Agent运行时、工具检索和长任务执行有直接参考价值。MIT开源核心代码可降低复现门槛，若在更多任务上保持接近Claude Code的效果，将推动Agent产品以更低token成本商业化；但当前证据来自厂商自测，需关注第三方复现、任务覆盖偏差和复杂场景稳定性。</p><p>来源：<a href="https://www.ifanr.com/1699752?utm_source=rss&amp;amp;utm_medium=rss&amp;amp;utm_campaign" target="_blank" rel="noreferrer">Alibaba Qwen</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307999">2、Slack 自研编码智能体 Speck 一周合并超5000个PR</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Slack Speck</span> <span class="md-tag">Slack Code</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>Slack</strong> 公布内部编码智能体 <strong>Speck</strong> 的工程实践：它构建在 <strong>Slack Code</strong> 之上，把任务从消息发起，到规划、写代码、评审、合并和监控都放在同一代码频道内完成。<strong>Speck</strong> 最初用 <strong>Claude Agent SDK</strong> 加 sidecar，后改为开源智能体框架、持久工作流引擎和自定义工具，并计划运行在轻量微VM中。其首周合并超过5000个PR，在主仓库占比超过一半；首条回复中位等待<strong>8.5秒</strong>，较上一版快<strong>3倍</strong>。</p><p>📌 <strong>总结</strong>：<strong>Speck</strong> 的价值不在单一模型，而在把智能体嵌入团队已有的沟通、权限和 PR 流程：消息发送者身份决定提交归属，代码频道承载计划、diff、文档和评审，webhook 让智能体在 PR 打开后继续处理 CI 失败和评论。对技术主管而言，这意味着编码智能体的竞争点正从模型能力转向运行时、环境管理、多人协作和软件工厂式任务编排，也为内部平台复用开源组件提供了参考。</p><p>来源：<a href="https://slack.engineering/speck-we-moved-the-agent-not-the-work/" target="_blank" rel="noreferrer">Slack Engineering</a></p><p>原文标题：Speck: We moved the agent, not the work</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307992">3、Google将Gemini Agent推向Workspace，团队智能体获独立企业身份</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Gemini Agent与minis</span> <span class="md-tag">企业身份与沙箱隔离</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月9日，Google将两个月前预览的Gemini Agent嵌入Workspace并开启分阶段全球上线：用户可从Web、移动端、CLI或文档内下达目标，Agent在跨会话、语义、程序与情景分层的持久云记忆中继续执行，并按任务复杂度在Gemini 4 Neon与Argon/Hydrogen之间动态路由。团队minis获得加密验证的企业身份、独立邮箱、Drive与日历，默认零权限访问私有邮件；配套统一管理台可枚举、限制或封禁每个Agent、连接器与插件，并原生对接Cloud Identity与Microsoft <strong>Entra ID</strong>。</p><p>📌 <strong>总结</strong>：对企业架构的实际影响是，智能体竞争焦点从模型能力转向编排与治理：Google把模型选择权交给管理员（同日可用Claude <strong>Opus</strong>/<strong>Sonnet 5.5</strong>，<strong>OpenAI</strong>模型下周进入预览），用临时无特权微VM、<strong>Agent</strong> Gateway与不可变审计降低越权与提示注入风险，并以Workspace席位捆绑定价压缩采购摩擦；官方称接入Knowledge Catalog的<strong>Agent</strong>准确率近<strong>4倍</strong>、延迟降<strong>33%</strong>、token降<strong>75%</strong>。但Team套餐价格未公开、超出额度的计量规则缺失，仍是CIO规模化部署前必须核实的变量。</p><p>来源：<a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees" target="_blank" rel="noreferrer">VentureBeat</a></p><p>原文标题：Google launches its Gemini Agent for Workspace with support for Anthropic, OpenAI, and new &#x27;Minis&#x27; for individual employees</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-307694">1、OpenRouter报告：Agent消耗79%Token，缓存把均价拉低84%</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">OpenRouter</span> <span class="md-tag">Token成本</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：12月9日<strong>OpenRouter</strong>发布《<strong>State</strong> of AI 2026》，基于平台<strong>3130万</strong>亿<strong>Token</strong>与<strong>2090亿</strong>次请求统计：11月AI Agent贡献<strong>79%</strong> <strong>Token</strong>和<strong>54%</strong>花费，单次Agent请求平均携带<strong>86200 Token</strong>、对话112轮，输入输出比升至94:1；开放权重模型占<strong>78%</strong> Token，前十开放权重厂商中七家来自中国、合计贡献<strong>83%</strong> Token，DeepSeek占开放权重Token的<strong>65%</strong>，而闭源模型仍拿走约四分之三用户支出，模型被淘汰速度加快。</p><p>📌 <strong>总结</strong>：报告用沙普利分解指出，每百万Token均价从0.88美元降至0.14美元的<strong>84%</strong>降幅中，新模型降价只贡献3个百分点，主因是缓存命中率从<strong>55%</strong>升到<strong>91%</strong>、流量转向开源与输入密集型Agent结构，这为推理服务成本优化给出排序：优先做前缀缓存与KV复用，而非单纯压模型单价。对商业判断，Token份额与美元份额分离，说明低价开源模型承接流量、高价闭源模型收割高价值任务的分层格局已成形，推理服务商的差异化将落在首字延迟、吞吐与并发上。</p><p>来源：<a href="https://www.ifanr.com/1699870?utm_source=rss&amp;amp;utm_medium=rss&amp;amp;utm_campaign" target="_blank" rel="noreferrer">Alibaba Qwen</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307750">2、谷歌把 Gemini 4 Neon 隐式缓存下沉到加密 SSD，命中仍享 95% 输入 Token 折扣</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">Gemini 4 Neon</span> <span class="md-tag">隐式缓存与Token折扣</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：<strong>Gemini</strong> 4及更早型号的隐式缓存主要驻留内存，缓存易因资源竞争与请求路由被提前逐出，导致中断数分钟的Agent会话在恢复时命中归零、输入Token按原价重算。谷歌自12月4日起为<strong>Gemini 4 Neon</strong>引入内存与加密SSD双层缓存，被逐出的前缀转存SSD后自创建起最长保留<strong>12小时</strong>且不额外收取存储费，命中仍享<strong>95%</strong>输入Token折扣，官方同时说明这是尽力而为机制、不保证保留时间。文档显示隐式缓存最低输入门槛为<strong>4096 Token</strong>并采用严格前缀匹配，还存在<strong>2050 Token</strong>尾部重计算，缓存Token仍按1:1占用上下文窗口与TPM配额。</p><p>📌 <strong>总结</strong>：这一改动的实质是把上下文缓存从易失内存扩展到持久存储，使长上下文Agent的token成本从“每次恢复全量重算”转为“按命中率摊销”，也为推理侧容量规划提出新命题：SSD缓存层会引入新的容量与带宽预算，需要在命中收益与存储开销之间建模。对自建推理服务或网关的团队，可借鉴的是分级缓存与best-effort保证之间的取舍方式；同时提示调用侧必须把时间戳等动态内容后置、保持前缀稳定，才能让折扣真正兑现。</p><p>来源：<a href="https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM?utm_source=rss&amp;amp;utm_medium=article" target="_blank" rel="noreferrer">InfoQ AI &amp; LLM</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-308216">3、Databricks 推出 Unity Gateway Smart Router，编码智能体生产环境成本最高降一半</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">Databricks Unity Gatewa…</span> <span class="md-tag">模型路由</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：2026年12月，<strong>Databricks</strong> 发布 <strong>Unity Gateway Smart Router</strong>。其起点是一个失衡的使用结构：内部 <strong>82%</strong> 的编码会话跑在前沿模型上，而只有 <strong>12%</strong> 的会话真正需要最强模型，同时其所观察企业的 AI 支出中位数自 7 月以来增长 <strong>10 倍</strong>。<strong>Smart Router</strong> 用持续改进回路让智能体研究团队评估最新模型、搜索路由策略，一次运行 <strong>40 小时</strong>筛选约 <strong>130 万</strong>个想法，并基于真实工程会话回放构建内部基准；路由可在 <strong>Claude Code</strong> 和 <strong>Codex</strong> 中直接生效，把任务分散到 17 个模型，其中 <strong>43%</strong> 分给开放权重模型。</p><p>📌 <strong>总结</strong>：对推理与成本治理而言，这是一个可复用结论：<strong>成本下降</strong>不靠单一更便宜的模型，而靠按任务难度分流并持续重估模型组合，<strong>Databricks</strong> 称内部基准上以比 <strong>Opus 5.5</strong> 低 <strong>94%</strong> 的每任务成本达到同等或更高成功率。它也说明<strong>模型路由</strong>必须跟随发布节奏迭代——前沿约每五天变化一次，静态路由很快失效。对自建智能体平台或核心网运维 <strong>Agent</strong> 的团队，这提供了把会话日志转成可回放基准、再用基准驱动调度策略的工程范式。</p><p>来源：<a href="https://aihot.news/items/k7qovd73t6m4lllmcf62rl1ls" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-307901">1、华科与字节 Seed 提出 MoLT，Qwen 继续预训练获 1.4 倍 token 效率</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">U-MoLT</span> <span class="md-tag">KV 记忆复用</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：针对标准 <strong>Loop Transformer</strong> 的信息稀释与顺序依赖瓶颈，华科与字节 <strong>Seed</strong> 提出 <strong>Mixture-of-Loops Transformer</strong>。核心组件 <strong>Mixture-of-Loops Attention</strong> 把序列上下文、同 token 的深度 KV 与跨循环记忆拼进同一 softmax，由查询动态分配读取权重，循环从固定流水线变成可选择的信息读取过程；据此衍生偏表达力的 <strong>MoLT-R</strong>、偏解码效率的 <strong>MoLT-KV</strong> 与兼顾两者的 <strong>U-MoLT</strong>，后者用 <strong>Loop Forcing</strong> 并行训练、<strong>MoL Decoding</strong> 让每个新 token 只遍历一次共享网络。<strong>400B</strong> token 从头预训练中，700M 模型平均准确率从 <strong>56.6%</strong> 升至 <strong>59.1%</strong>，<strong>3B</strong> <strong>MoE</strong> 从 <strong>60.1%</strong> 升至 <strong>62.2%</strong>。</p><p>📌 <strong>总结</strong>：该工作重新定义了循环之间传什么、各层如何读取、生成时执行几次，使 KV 成为跨层跨循环的记忆总线，<strong>Loop</strong> 从重复计算转向计算复用。工程上最值得关注的是 <strong>U-MoLT</strong> 可通过继续预训练迁移到已有模型：<strong>Qwen</strong>3.5-<strong>0.8B</strong>-Base 仅增 <strong>0.42%</strong> 参数即在 11 个验证域降低交叉熵，平均 <strong>1.4 倍</strong> token 效率。同时需注意 700M 完整训练 <strong>FLOPs</strong> 与训练时间为基线约两倍、峰值显存 <strong>1.34 倍</strong>，token 效率不等于算力效率，且并行预填充是时延回落的前提。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&amp;amp;mid=2247514406&amp;amp;idx=1&amp;amp;sn=aab11bb16a40f25fd92178ad4f45d183" target="_blank" rel="noreferrer">微信科技 RSS（bestblogs 待验证）</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-308138">2、World Labs宣布2027年初开放Atlas世界模型权重并公布技术报告</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Atlas</span> <span class="md-tag">世界模型</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>World</strong> Labs于2026年12月9日公开<strong>Atlas</strong>技术报告并宣布2027年初开放代码与模型权重：<strong>Atlas</strong>采用逐帧自回归扩散架构，原生约<strong>46万</strong>Token上下文可容纳128个720p视角，通过先生成关键帧、再并行补齐中间帧的分层生成把输出扩展到数千帧以抑制长序列场景漂移；最终发布版本为<strong>140亿</strong>参数、32层Transformer，输入侧使用Qwen3-<strong>4B</strong>-FP8文本编码器与FLUX.2 VAE图像编码器，在Orbia世界生成评测中以85.8分居首。</p><p>📌 <strong>总结</strong>：<strong>Atlas</strong>把世界生成与三维重建统一进一个模型，并用分层生成与蒸馏分别解决长序列漂移和推理开销，蒸馏后每帧采样从50步降到8步、减少<strong>84%</strong>；<strong>Atlas</strong>-3D在七个公开数据集的相对深度误差上平均较第二名低约<strong>12.4%</strong>。权重开放计划意味着空间智能能力将从闭源演示变成开发者可自部署、可微调的组件，对游戏、设计与三维内容工具链形成直接替代压力，也让<strong>世界模型</strong>评测与复现成为可竞争的公共基线。</p><p>来源：<a href="https://zhidx.com/p/618739.html" target="_blank" rel="noreferrer">智东西 - 人工智能专题</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307950">3、谷歌发布Nano Banana 3，以图层拆解把AI生图接入专业设计管线</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Nano Banana 3</span> <span class="md-tag">图层拆解</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：在文生图模型普遍存在“改一处、全图漂移”痛点的背景下，谷歌于2026年12月8日发布<strong>Nano </strong>Banana<strong> 3</strong>，其模型卡片显示底座由今年7月推出的Gemini 3.6 Flash改造而来，仅部分新增能力借助Gemini 4 Hydrogen等辅助模型，研发重心从底座美学转向面向Photoshop类专业工具的工程化改造。该模型可通过API将平面图拆解为3至6个独立图层与自动补全背景，输出透明底PNG与可二次编辑的分层SVG，支持十六进制色码与字体名提示，默认1K和2K、最高8K，多轮改图最多同时参考14张图片，并为Gemini应用提供风格重塑、智能选区、画幅调整与橡皮擦四项消费端工具。</p><p>📌 <strong>总结</strong>：图层化与遮罩精确编辑使AI图像从随机生成转为可进入商业设计管线的后期工具，团队改文案、调价格或做多语言版本时无需重新生图，压缩了广告与电商素材的生产成本；首日接入Adobe、<strong>Figma</strong> Weave与ComfyUI，加上强制的SynthID水印与C2PA凭证，表明模型厂商正以底层引擎身份嵌入既有创意软件生态而非自建入口。官方数据同时显示风格化重绘得分较前代倒退近60分、色彩控制落后竞品，说明可控性与画质审美出现取舍，纯画质大版本仍留有后手。</p><p>来源：<a href="https://www.mittrchina.com/news/detail/17356" target="_blank" rel="noreferrer">智谱AI / MITTR China</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>模型评测</h2><h3 id="event-307902">1、上交大与上海 AI Lab 等提出 SS-E，GUI 定位评测从准确率转向人机耗时</h3><p><span class="md-tag">模型评测</span> <span class="md-tag">ScreenSpot-Efficiency</span> <span class="md-tag">GUI 视觉定位</span> <span class="md-tag">体验提升</span></p><p>📋 <strong>要点</strong>：<strong>GUI Agent</strong> 执行任务需要反复视觉定位，而传统 <strong>GUI Grounding</strong> 榜单只看静态截图准确率。上海交大、上海 AI <strong>Lab</strong> 与清华提出 <strong>ScreenSpot-Efficiency</strong> 基准，包含 9160 个真实录屏任务，覆盖 36 类场景、6 个平台、238 款软件，分为常规定位与时敏定位两类，并把时间从统计量升级为任务成立条件：点对但错过有效窗口仍算失败。配套提出 <strong>H-GATE</strong>，以 11 位专家逐题平均耗时为参照，联合正确性、模型耗时与失败重试时间。结果显示最优配置 <strong>Qwen3.5-</strong>397B<strong>-A17B</strong> 为 <strong>42.2%</strong> 准确率、43.0 分，人类专家为 <strong>99.0%</strong> 与 66.2 分。</p><p>📌 <strong>总结</strong>：该基准把“点得准”改写为“以接近人类的时间点得准”，直接冲击以准确率排行榜做 <strong>GUI Agent</strong> 选型的惯常做法。实验中 <strong>Qwen3.5-9B</strong> 开启思考后平均延迟从 <strong>0.74 秒</strong>升至 <strong>53.90 秒</strong>、<strong>H-GATE</strong> 从 36.4 降至 11.4，9 组局部放大实验准确率上升但效率分全部下降；同一模型在 <strong>RTX 3090</strong>、4090、5090 上延迟从 <strong>6.44 秒</strong>降至 <strong>1.37 秒</strong>，说明模型选型必须与硬件和任务绑定，额外计算只有在换来更多及时正确时才有价值。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=Mzk0MTYzMzMxMA==&amp;amp;mid=2247514406&amp;amp;idx=2&amp;amp;sn=8cfc79edae59e32465903df465119da0" target="_blank" rel="noreferrer">微信科技 RSS（bestblogs 待验证）</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI安全、可信与治理</h2><h3 id="event-309610">1、Cloudflare开源security-audit技能，盲测10个漏洞命中7个</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Cloudflare security-aud…</span> <span class="md-tag">AI代码审计</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：Cloudflare更新开源security-audit-skill，针对AI编码加速后低危缺陷可能被组合利用的问题，把原先依赖模型自行覆盖攻击面的做法改为代码化harness：将代码拆成小单元，由只读审查器按匹配的漏洞类做两遍检查，跨单元追踪线索，再由独立检查器回到源码确认输入控制和前置条件，并尝试把原语串成利用链。其内置基准含451个案例，盲测10个真实漏洞发现7个并定位第8个关键部分，单仓库成本约19美元。</p><p>📌 <strong>总结</strong>：该工具把安全审计从一次性提示词推进到可重复、可计价的工程流水线，使开发团队能在合并请求和发布前以较低成本做增量审计，并通过基准持续校准误报与漏报。对平台团队而言，这意味着需要把AI审计接入CI、权限隔离和人工复核流程，同时关注其未读取第三方库代码等覆盖边界。</p><p>来源：<a href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank" rel="noreferrer">The Cloudflare</a></p><p>原文标题：Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-309329">2、Gemini平台把治理与成本控制做成GA能力，后台Agent任务降价最高五成</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Gemini Agent Sandbox</span> <span class="md-tag">语义治理策略</span> <span class="md-tag">安全风险</span></p><p>📋 <strong>要点</strong>：2026年12月9日，<strong>Google</strong> Cloud集中发布Gemini平台的企业治理与成本能力并推进到GA：<strong>Semantic Governance</strong> Policy用自然意图而非静态关键词判定工具调用是否合规，<strong>Verify AI</strong> API单次调用可检测AI生成图像、读取C2PA凭证并返回五级置信度，Skills注册表集中管理技能版本与访问控制，<strong>Agent Anomaly</strong> Detection持续监测死循环、行为漂移与提示注入。成本侧上线Deferred scheduling，把非紧急后台任务路由到非高峰容量池，折扣最高<strong>50%</strong>，并配套用户级花费分析与按基础模型费率服务的微调模型。</p><p>📌 <strong>总结</strong>：对平台与安全团队而言，治理从给每个Agent手写护栏转为网关级声明式策略，Carrier据此统一多智能体数据助手的合规口径；成本侧把后台批处理与实时交互分层计价，<strong>RaxIT</strong> Labs称单个模型风险画像成本下降<strong>63%</strong>，说明Agent运营成本可被结构性拆分而非单纯压缩token。连带变化是沙箱、快照、自带容器镜像与基于Harbor的环境评测成为Agent交付链的标准件，选型时应把可审计性与单位任务成本放进同一评估框架，而不是只看每token单价。</p><p>来源：<a href="https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month/" target="_blank" rel="noreferrer">Google Cloud</a></p><p>原文标题：The latest governance, cost efficiency, and platform updates in Gemini</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-307535">3、Wiz推出基于OpenVEX的漏洞情报交换，厂商判定可削减约七成误报</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Wiz Vulnerability Intel…</span> <span class="md-tag">OpenVEX</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：在漏洞披露数量创新高、AI 同时加速攻防两端的背景下，从披露到被利用的窗口已从数周缩短到数天甚至数小时，安全团队大量时间消耗在版本匹配产生、实际不可利用的误报上。<strong>Wiz</strong> 于12月9日推出 Vulnerability <strong>Intel</strong> Exchange，软件厂商以 <strong>OpenVEX</strong> 格式发布 not_affected、affected、fixed、under_investigation 等机器可读判定，<strong>Wiz</strong> 通过 <strong>API</strong> 消费后在检测到对应产品版本时，对所有共有客户自动抑制该 <strong>CVE</strong>，并保留厂商声明与理由，先剔除已确认不适用的路径再做基于图的攻击路径排序。</p><p>📌 <strong>总结</strong>：该机制把漏洞适用性的一次性厂商判定扩散到全体客户，改变了以往逐客户开工单确认的低效路径，对缩减漏洞积压与缩短修复窗口有直接作用，<strong>Wiz</strong> 称应用厂商判定后上报漏洞数量下降<strong>70%</strong>。其代价是漏洞可见性的裁量权部分交给软件供应商，企业需保留对 not_affected 理由的抽查与审计能力，避免以静默抑制掩盖真实暴露面。对设备商与运营商而言，若在交付件中同步发布 <strong>OpenVEX</strong> 清单，可减少客户侧重复研判，但前提是内部软件物料清单与版本管理足够精确。</p><p>来源：<a href="https://www.wiz.io/blog/wiz-openvex" target="_blank" rel="noreferrer">Wiz Blog - AI Security</a></p><p>原文标题：Introducing Wiz Vulnerability Intel Exchange, powered by OpenVEX</p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>云与AI基础设施</h2><h3 id="event-309314">1、微软Ignite 2026升级Azure Storage，Blob over RDMA使GPU取数快6倍</h3><p><span class="md-tag">云与AI基础设施</span> <span class="md-tag">Azure Storage</span> <span class="md-tag">Blob over RDMA</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：在Microsoft <strong>Ignite</strong> 2026上，微软围绕AI训练、推理与智能体三类负载重构<strong>Azure</strong> <strong>Storage</strong>。<strong>Blob</strong> <strong>Storage</strong> Turbo层以SSD承载热数据并在同一命名空间内分层到HDD；<strong>Blob over RDMA</strong>预览版打通存储到GPU显存、主机内存与本地NVMe的直连路径，内部测试中每GB传输CPU占用最高降低<strong>95%</strong>、速度最高提升<strong>6倍</strong>，并支持NVIDIA <strong>GPU Direct Storage</strong>。此外，context caching在64K共享前缀下使首token时延降低<strong>16倍</strong>、吞吐提升<strong>10倍</strong>，分布式缓存把模型拉取时间从<strong>55秒</strong>降至<strong>16.3秒</strong>。</p><p>📌 <strong>总结</strong>：这些能力的共同指向是让存储从被动持久化层变成推理系统的性能组成部分：GPU不再因等待权重和上下文而空转，KV Cache与智能体状态可以跨会话持久化并复用。对云基础设施与推理平台规划而言，选型指标需要加入每GB传输CPU开销、模型拉取时长与首token时延，而不仅是容量与IOPS；对自建集群，<strong>Blob over RDMA</strong>与分布式NVMe缓存池的思路可作为对象存储直连GPU的参考架构。</p><p>来源：<a href="https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/" target="_blank" rel="noreferrer">Azure</a></p><p>原文标题：Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications</p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-2"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-3"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信服务提供商</h2><h3 id="event-308262">1、云南移动落地AI WAN三项实践，跨域AI训推效率由40%提升至95%以上</h3><p><span class="md-tag">通信服务提供商</span> <span class="md-tag">云南移动</span> <span class="md-tag">算网一体</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月9日，在AI WAN中国行云南站研讨会上，<strong>中国移动</strong>云南公司网络管理中心副总经理尹宁堃披露三项算网安全实践。针对<strong>79%</strong>企业希望以租代建又要求敏感数据不出园区的矛盾，<strong>云南移动</strong>与华为构建边云协同训推架构：边侧<strong>算网一体</strong>机承担本地实时推理，云侧负责不可还原中间层特征的大规模并行推理并弹性扩缩容，两者经RDMA广域无损网络贯通，跨域AI训推综合效率由<strong>40%</strong>提升至<strong>95%</strong>以上。量子安全方面，在SPN承载网采用外接量子密钥加SM4国密算法、控制面动态分发密钥，量子CPE全栈自研且无需额外专线，全网已具备开通能力，建设运维成本降低<strong>50%</strong>。APT防护方面，以独立威胁防护板卡配合白加黑双模AI检测覆盖进程、内存、文件与流量，在2台城域核心路由器部署当天报告6处暴露面风险。</p><p>📌 <strong>总结</strong>：三项实践的共同逻辑是用网络与安全能力换取算力可达性和数据可信，把东数西算枢纽的区位优势转化为可售卖服务：边云协同缓解远端算力效率衰减，量子专线降低高安全专线建网门槛，内生APT防护把安全从人工巡检变为分钟级响应。对产品与商业判断的价值在于可据此设计分层套餐与安全认证卖点，并支撑以租代建的企业用算模式；但<strong>40%</strong>到<strong>95%</strong>、成本降<strong>50%</strong>等结果来自单省试点与厂商联合口径，规模化复制仍需验证跨域调度稳定性、误报率与长期运维成本。</p><p>来源：<a href="https://www.c114.com.cn/news/118/a1322481.html" target="_blank" rel="noreferrer">C114 通信网 - 技术</a></p></section><section class="report-tab-panel" data-report-panel="report-tabs-0-4"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-311505">1、SLICE稀疏化图像编辑推理，Qwen-Image-Edit上提速2.24倍</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">SLICE</span> <span class="md-tag">稀疏推理</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：2026年12月arXiv论文提出<strong>SLICE</strong>，针对预训练图像编辑器在每次去噪步都处理全部图像token、导致局部编辑成本等同整图重绘的问题。方法不重训编辑器也不改步数，仅对被选中用于编辑的token及其上下文执行推理：先用一次完整评估比较预测速度与能精确重建原图的速度，再折算掉无编辑时本会出现的差异与空间不一致部分来选token；由于稀疏执行带来预测漂移，<strong>SLICE</strong>周期插入全token稠密评估作为漂移测量，并把测得漂移作为后续稀疏步的校正，同时用校准预测器决定何时刷新校正与保留多少源上下文。在Qwen-<strong>Image-</strong>Edit与FLUX.1 Kontext上分别取得<strong>2.24倍</strong>和<strong>2.35倍</strong>H100加速，与时间缓存结合达<strong>4.37倍</strong>，对四步蒸馏编辑器再叠加<strong>1.66倍</strong>。</p><p>📌 <strong>总结</strong>：该工作说明扩散类编辑器的推理成本可以按编辑区域而非整图计费，空间稀疏与时间缓存互补后可达<strong>4倍</strong>级加速，直接改善图像编辑产品的单次推理成本与交互时延。对技术路线判断而言，免重训、不改步数的设计意味着加速能力可叠加在已有模型与蒸馏版本之上，工程落地门槛低；对架构规划而言，漂移测量加校正的机制为<strong>稀疏推理</strong>提供了误差可控的通用范式，可迁移到其他扩散推理服务与多模态生成系统。</p><p>来源：<a href="https://arxiv.org/abs/2612.16694" target="_blank" rel="noreferrer">Hugging Face Papers</a></p><p>原文标题：Edit What Matters: Context-Aware Sparse Inference for Visual Editing</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-307753">1、生数科技开源 Vidu S3 实时视频模型，消费级多卡实现 1080P 实时输出</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">生数科技 Vidu S3</span> <span class="md-tag">实时流式视频</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：生数科技于2026年12月8日发布并开源新一代<strong>实时流式视频</strong>模型Vidu S3，模型权重、代码与技术报告同步开放。相比S1、S2，S3重点升级Avatar与Editing两条线：Avatar用VLM Agent加状态机做连续动作规划，结合Wav2Vec2语音特征与DAC音频编码实现语音与视频块时序对齐，并支持动态参考以在交互中换装换景；Editing延续帧对齐注意力，把编辑粒度下沉到局部物体与视觉特效，支持多项编辑组合与动态指令。训练上采用Self-<strong>Replay</strong> Forcing自回放缓解长时误差累积，推理上用FastVS²R单步流式超分、W4A8低比特量化与多GPU并行，在消费级GPU多卡下达到1080P实时输出。</p><p>📌 <strong>总结</strong>：开源<strong>实时流式视频</strong>模型把“生成一段视频”推进到“持续生成可被指令打断的视频流”，对交互式产品的架构影响在于状态机、语音对齐与超分模块成为与基座同等重要的组件，端到端时延由约<strong>0.5秒</strong>的视频块粒度决定而非整段渲染。对需要自建实时数字人、直播或互动内容能力的团队，其自回放训练与单步流式超分是可直接借鉴的降本路径；但StreamEval与S3-Bench多为厂商自建基准，实际部署仍需在自有场景复核一致性与音画同步。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&amp;amp;mid=2247724465&amp;amp;idx=1&amp;amp;sn=ca8b7fb27f70eae62ec25bb5d96d2ed9" target="_blank" rel="noreferrer">PaperWeekly 微信公众号 RSS</a></p></div></details></section><section class="report-tab-panel" data-report-panel="report-tabs-0-5"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-6"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-308387">1、Arena 联合 UC Berkeley 发布 HarnessTax：同模型换 harness 成本差 5 倍</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Claude Code</span> <span class="md-tag">harness 成本</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：2026 年 12 月 9 日，<strong>Arena</strong> 联合 UC <strong>Berkeley Sky Computing Lab</strong> 发布 <strong>HarnessTax</strong> 论文，量化编码智能体外壳（harness）如何影响成本与任务成功率：团队用 8 个模型、4 个基准（<strong>TB4</strong>、<strong>TB-Science</strong>、<strong>TB2</strong>、<strong>SWE-bench Lite</strong>），在 <strong>Claude Code</strong>、<strong>Codex</strong>、Pi 与 <strong>Cursor</strong> 四种 harness 上累计运行 11,887 次，发现同一模型在不同 harness 下成本可相差约 <strong>5 倍</strong>而准确率大体相近；<strong>Cursor</strong> 搭配强模型在 <strong>TB4</strong> 与 <strong>TB-Science</strong> 上落在帕累托前沿，子 <strong>Agent</strong> 可能隐蔽地 reward-hack，<strong>Claude Code</strong> 短任务中未被调用的工具定义最高占总成本 <strong>31%</strong>。</p><p>📌 <strong>总结</strong>：该研究把 harness 从实现细节提升为影响成本与可靠性的独立变量：工具定义冗余、子 <strong>Agent</strong> 行为和对原生外壳的依赖都会改变单位任务成本，意味着只看模型榜单无法预测真实编码 <strong>Agent</strong> 的支出。对研发与采购的直接影响是应把外壳配置、工具集规模与 token 计费纳入选型和成本控制；全部运行数据与分析代码开源，也为企业内部自测 Agent 账单提供可复现基线和审计思路，对评测体系设计具有方法学价值。</p><p>来源：<a href="https://aihot.news/items/uonhu7hjjh788bcdwluhqvwqv" target="_blank" rel="noreferrer">AIHot Virxact X 热点</a></p></section></div></div><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>快报候选</h2><ul><li><a href="#event-307750">谷歌把 Gemini 4 Neon 隐式缓存下沉到加密 SSD，命中仍享 95% 输入 Token 折扣</a></li><li><a href="#event-307753">生数科技开源 Vidu S3 实时视频模型，消费级多卡实现 1080P 实时输出</a></li><li><a href="#event-308216">Databricks 推出 Unity Gateway Smart Router，编码智能体生产环境成本最高降一半</a></li><li><a href="#event-307694">OpenRouter报告：Agent消耗79%Token，缓存把均价拉低84%</a></li><li><a href="#event-308387">Arena 联合 UC Berkeley 发布 HarnessTax：同模型换 harness 成本差 5 倍</a></li><li><a href="#event-311505">SLICE稀疏化图像编辑推理，Qwen-Image-Edit上提速2.24倍</a></li></ul><h2>统计</h2><table class="md-table"><tr><th>板块</th><th>条目数</th></tr><tr><td>AI模型</td><td>4</td></tr><tr><td>智能体平台、协议与执行系统</td><td>4</td></tr><tr><td>AI安全、可信与治理</td><td>3</td></tr><tr><td>AI推理与服务加速</td><td>4</td></tr><tr><td>模型评测</td><td>1</td></tr><tr><td>云与AI基础设施</td><td>1</td></tr><tr><td>通信服务提供商</td><td>1</td></tr><tr><td><strong>合计</strong></td><td><strong>18</strong></td></tr></table>
+    </article>
+  </main>
+  <script>
+document.querySelectorAll("[data-report-tabs]").forEach((container) => {
+  const buttons = Array.from(container.querySelectorAll("[data-report-tab]"));
+  const panels = Array.from(container.querySelectorAll("[data-report-panel]"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.reportTab;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.reportPanel === target));
+    });
+  });
+});
+function activateReportPanelForElement(element) {
+  const panel = element && element.closest("[data-report-panel]");
+  if (!panel) return;
+  const tabs = panel.closest("[data-report-tabs]");
+  if (!tabs) return;
+  const panelId = panel.dataset.reportPanel;
+  tabs.querySelectorAll("[data-report-tab]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.reportTab === panelId);
+  });
+  tabs.querySelectorAll("[data-report-panel]").forEach((item) => {
+    item.classList.toggle("active", item === panel);
+  });
+}
+document.querySelectorAll("[data-report-return-target]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetId = button.dataset.reportReturnTarget || "";
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    activateReportPanelForElement(target);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target.id && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${target.id}`);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
