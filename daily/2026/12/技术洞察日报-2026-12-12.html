@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术洞察日报 2026-12-12</title>
+  <style>
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #1f2d2f;
+  --muted: #647174;
+  --line: #d9e3e0;
+  --teal: #207a74;
+  --teal-2: #e8f5f3;
+  --gold: #d79b31;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #263235;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+}
+.report-shell {
+  width: min(1180px, calc(100vw - 40px));
+  margin: 28px auto 48px;
+}
+.report-header {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.report-header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.report-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.report-meta span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fbfdfc;
+}
+.report-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(30, 54, 55, 0.08);
+}
+.markdown {
+  line-height: 1.65;
+  margin: 0;
+  color: #263235;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.markdown h1 {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+  font-size: 26px;
+}
+.markdown h2 {
+  margin: 26px 0 12px;
+  padding: 8px 12px;
+  background: var(--teal-2);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+}
+.markdown h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+}
+.report-return-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 16px;
+}
+.report-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdded9;
+  border-radius: 7px;
+  background: #f4faf8;
+  color: var(--teal);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.markdown a.report-return-button {
+  border-bottom: 0;
+}
+.report-return-button:hover {
+  border-color: #8dc8c1;
+  background: var(--teal-2);
+}
+.markdown p {
+  margin: 8px 0;
+}
+.markdown blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--gold);
+  background: #fff8ec;
+  color: #453525;
+  border-radius: 6px;
+}
+.markdown ul {
+  margin: 8px 0 12px 0;
+  padding-left: 22px;
+}
+.markdown li {
+  margin: 5px 0;
+}
+.daily-summary-box {
+  margin: 16px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #f4faf8;
+  color: #304744;
+}
+.daily-summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.daily-summary-box li {
+  margin: 5px 0;
+}
+.report-tabs {
+  margin: 18px 0 22px;
+}
+.report-tab-buttons {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.report-tab-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 10px 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.report-tab-button.active {
+  color: var(--teal);
+  border-color: #9bcfca;
+  background: var(--teal-2);
+}
+.report-tab-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  background: #eef7f5;
+  color: #0d7770;
+  border: 1px solid #c5dfdc;
+  font-size: 10px;
+  line-height: 1;
+}
+.report-tab-button.active .report-tab-icon {
+  background: #0f8c84;
+  border-color: #0f8c84;
+  color: #fff;
+}
+.report-tab-label {
+  white-space: nowrap;
+}
+.report-tab-panel {
+  display: none;
+  padding-top: 8px;
+}
+.report-tab-panel.active {
+  display: block;
+}
+.report-collapse {
+  margin: 14px 0 20px;
+  border: 1px solid #cfe4df;
+  border-radius: 8px;
+  background: #fbfefd;
+}
+.report-collapse > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--teal);
+  background: #eef8f6;
+  border-radius: 8px;
+}
+.report-collapse-body {
+  padding: 0 14px 12px;
+}
+.markdown a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(32, 122, 116, 0.28);
+}
+.markdown strong {
+  color: var(--teal);
+}
+.markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f1f4f3;
+  color: #31545a;
+}
+.md-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  margin: 0 4px 4px 0;
+  border-radius: 999px;
+  background: var(--teal-2);
+  border: 1px solid #bdded9;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.md-table {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 16px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.md-table th,
+.md-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: #f3f8f7;
+  color: var(--ink);
+}
+.numbered-line {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .report-shell { width: min(100vw - 20px, 1180px); margin-top: 12px; }
+  .report-header, .report-card { padding: 16px; }
+  .report-tab-buttons { position: static; }
+}
+</style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="report-header">
+      <h1>技术洞察日报 2026-12-12</h1>
+      <div class="report-meta">
+        <span>报告类型：技术洞察日报</span>
+        <span>覆盖周期：2026-12-11T00:00:00+00:00 ~ 2026-12-12T00:00:00+00:00</span>
+        <span>HTML 导出时间：2026-12-15 19:02:32 CST</span>
+      </div>
+    </header>
+    <article class="report-card markdown">
+      <p><strong>日期：2026年12月12日</strong></p><p><strong>生成时间：2026-12-15 18:08 CST（Asia/Shanghai）</strong></p><p><strong>生效信源：9 个 | 本期条目：10 条 | 覆盖板块：4 个</strong></p><div class="daily-summary-box"><ul><li>板块分布：智能体平台、协议与执行系统 3 条，AI推理与服务加速 1 条，AI模型 5 条，AI安全、可信与治理 1 条，合计 10 条。</li><li>日报内容：OpenAI发布GPT-6.3 Astra，代理编码基准领先且任务成本降至十分之一；DoorDash 用 MCP 兼容网关解耦搜索，LLM 检索成本降 98% 且准确率不降；Cloudflare开源Rust推理引擎Infire，Kimi K2.7 Code预填吞吐比SGLang高44%；Databricks 发布 Instructed-Retriever-2，用单一搜索模型覆盖三类企业数据。</li><li>关键亮点：OpenAI发布GPT-6.3 Astra，代理编码基准领先且任务成本降至十分之一；DoorDash 用 MCP 兼容网关解耦搜索，LLM 检索成本降 98% 且准确率不降；Cloudflare开源Rust推理引擎Infire，Kimi K2.7 Code预填吞吐比SGLang高44%；Databricks 发布 Instructed-Retriever-2，用单一搜索模型覆盖三类企业数据。</li></ul></div><hr><h2 id="report-return-daily-headlines">今日头条</h2><ul><li><a href="#event-311179">OpenAI发布GPT-6.3 Astra，代理编码基准领先且任务成本降至十分之一</a></li><li><a href="#event-311390">DoorDash 用 MCP 兼容网关解耦搜索，LLM 检索成本降 98% 且准确率不降</a></li><li><a href="#event-311406">Cloudflare开源Rust推理引擎Infire，Kimi K2.7 Code预填吞吐比SGLang高44%</a></li><li><a href="#event-311841">Databricks 发布 Instructed-Retriever-2，用单一搜索模型覆盖三类企业数据</a></li><li><a href="#event-311944">Zyphra 开源 ZAYA1.5-8B-Diffusion，扩散解码提速 2.1 倍并支持 vLLM</a></li><li><a href="#event-311385">南洋理工联合微软研究院提出 SEEK，机器人未见场景成功率升至75.0%</a></li></ul><div class="report-tabs" data-report-tabs><div class="report-tab-buttons"><button type="button" class="report-tab-button active" data-report-tab="report-tabs-0-0"><span class="report-tab-icon" aria-hidden="true">全</span><span class="report-tab-label">全部</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-1"><span class="report-tab-icon" aria-hidden="true">AI</span><span class="report-tab-label">AI产业&amp;行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-2"><span class="report-tab-icon" aria-hidden="true">基</span><span class="report-tab-label">基础竞争力</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-3"><span class="report-tab-icon" aria-hidden="true">5G</span><span class="report-tab-label">通信行业动态</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-4"><span class="report-tab-icon" aria-hidden="true">研</span><span class="report-tab-label">学术研究</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-5"><span class="report-tab-icon" aria-hidden="true">GH</span><span class="report-tab-label">开源&amp;GitHub 趋势</span></button><button type="button" class="report-tab-button" data-report-tab="report-tabs-0-6"><span class="report-tab-icon" aria-hidden="true">引</span><span class="report-tab-label">大咖言论</span></button></div><div class="report-tab-panels"><section class="report-tab-panel active" data-report-panel="report-tabs-0-0"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-311385">1、南洋理工联合微软研究院提出 SEEK，机器人未见场景成功率升至75.0%</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">SEEK</span> <span class="md-tag">机器人操作自进化</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：南洋理工大学、微软研究院与新加坡国立大学联合提出 <strong>SEEK</strong> 框架，针对通用大模型直接控制机器人时每次尝试都像第一次、经验随任务结束丢失的问题，在不修改模型参数、不使用示范数据的前提下把执行经验沉淀为两部分：可复用的程序策略 <strong>SEPP</strong> 承担重复决策，持久动作效果库 <strong>PAEB</strong> 记录每步观测、动作与实测后果。模型仅在程序求助或进度停滞时被调用，并在每次尝试后复盘决定保留、替换或回退程序。在 <strong>RoboDojo</strong> 的34个非 <strong>Open</strong> 任务、340局未见场景上，成功率由<strong>40.7%</strong>升至<strong>75.0%</strong>，每局模型调用从63.2次降至14.1次。</p><p>📌 <strong>总结</strong>：该结果说明机器人操作的能力增长可以不完全依赖底座模型换代，而由程序沉淀加效果记忆承担，这对具身智能的工程架构有两点直接影响：一是把高频重复推理从模型侧迁移到可执行程序，显著压低每局模型调用与 token 成本；二是给出可回退的经验版本管理机制，使失败记录变成可检索资产。对核心网运维等同样存在高频重复操作与低频长尾异常的 <strong>Agent</strong> 场景，这种双留存结构具备迁移参考价值；但真机任务提升幅度为<strong>24.5%</strong>、明显低于仿真，说明定位与操作精度仍受底层控制限制。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&amp;amp;mid=2247724516&amp;amp;idx=2&amp;amp;sn=e3e8c056be3d716fafd436904eb2e4ce" target="_blank" rel="noreferrer">PaperWeekly 微信公众号 RSS</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311390">2、DoorDash 用 MCP 兼容网关解耦搜索，LLM 检索成本降 98% 且准确率不降</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">DoorDash DSG</span> <span class="md-tag">MCP 搜索网关</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：<strong>DoorDash</strong> 为其 <strong>LLM</strong> 查询理解系统自研了兼容 <strong>MCP</strong> 的解耦式搜索增强网关 <strong>DSG</strong>，把证据检索与模型推理拆开，应用无需更换底层模型即可切换搜索服务商。请求先经过查询归一化、精确缓存与语义缓存，未命中时再按 <strong>YAML</strong> 适配器路由至 <strong>Serper</strong>、<strong>Bright Data</strong>、<strong>Firecrawl</strong>、<strong>Exa</strong>、<strong>Tavily</strong> 或 <strong>OpenAI</strong>、<strong>Anthropic</strong> 原生搜索，单家失败可切换备用；遥测记录服务商选择、缓存命中、检索深度、延迟与成本。评估显示，7,988 条零售查询准确率 <strong>93.90%</strong>，高于原生搜索的 <strong>93.40%</strong>；每千条搜索成本由 7.90 美元降至 0.11 美元，长尾查询由 10.37 美元降至 0.146 美元，均不含模型推理成本。</p><p>📌 <strong>总结</strong>：缓存预热后命中率从 <strong>6.2%</strong> 升至 <strong>99.4%</strong>，平均延迟由 4570 毫秒降至 1465 毫秒，成本降至每千条 0.0045 美元，说明把检索层从模型 <strong>API</strong> 中解耦出来可以同时改善成本、延迟与可观测性。但 <strong>DoorDash</strong> 也承认在强调信息时效性的 <strong>FreshQA</strong> 上原生搜索更优，多跳推理与第三方搜索可靠性仍是短板，这划清了该架构的适用边界：适合稳定事实型检索与高并发查询理解，而非强时效或多跳证据聚合场景。</p><p>来源：<a href="https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&amp;amp;utm_medium=article" target="_blank" rel="noreferrer">InfoQ AI &amp; LLM</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311792">3、Cisco 用 IQ MCP Server 串联多租户运维，MSP 免写中间件落地 AgenticOps</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Cisco IQ MCP Server</span> <span class="md-tag">AgenticOps</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月11日，<strong>Cisco</strong> 在合作伙伴博客发布系列第二篇，说明 <strong>MSP</strong> 如何用 <strong>Cisco</strong> IQ 的 <strong>Product</strong>、<strong>Asset</strong>、<strong>Assessment</strong>、<strong>Lifecycle</strong>、<strong>Conformance</strong> &amp; <strong>Standards</strong> 五类 <strong>REST API</strong> 与官方 <strong>Cisco IQ MCP Server</strong> 构建 <strong>AgenticOps</strong>。具体做法是让 AI 智能体在严格只读的发现循环中并行拉取 <strong>Meraki</strong> 分支与 <strong>Catalyst</strong> 园区的多租户清单、计算暴露面并生成结构化变更工单，由 <strong>NOC</strong> 工程师签核后再执行写入，Cisco 称该路径不需要自研中间件或专职软件团队。</p><p>📌 <strong>总结</strong>：对运营商与企业运维团队，这意味着跨多租户的网络巡检、漏洞评分与生命周期核查可收敛为 <strong>MCP</strong> 工具调用，工程师产出从脚本语法转向运维意图描述，排障人力结构随之变化。其只读发现加人工签核的约束，为智能体在核心网等高敏环境的权限边界提供可借鉴模板：先做可审计的读侧自动化，再逐步开放写操作。风险在于效果依赖厂商 <strong>API</strong> 覆盖度与目录完整性，后续需关注多 <strong>MCP</strong> 编排的实测数据而非厂商叙述。</p><p>来源：<a href="https://blogs.cisco.com/partner/this-is-the-way-how-msps-turn-cisco-iq-apis-and-mcp-into-practical-agenticops" target="_blank" rel="noreferrer">Cisco</a></p><p>原文标题：This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-311406">1、Cloudflare开源Rust推理引擎Infire，Kimi K2.7 Code预填吞吐比SGLang高44%</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">Infire</span> <span class="md-tag">PD分离</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年12月11日，Cloudflare以Apache 2.0开源Rust编写的推理引擎<strong>Infire</strong>：路由、prefill、decode三类服务分离，prefill在TP4与PP2、decode在TP8与PP1的8×H200节点上运行，经Mooncake传输引擎用RDMA直接搬运KV cache并支持FP8布局，省去CPU中转；内部基准显示运行Kimi <strong>K2.7</strong> Code时prefill吞吐较<strong>SGLang</strong> 0.5.18高约<strong>44%</strong>、decode高约<strong>14%</strong>，<strong>Workers</strong> AI转<strong>PD分离</strong>后p90单token耗时约降<strong>3倍</strong>。</p><p>📌 <strong>总结</strong>：它给出<strong>PD分离</strong>工程化的可复用细节：GPU内存预分配KV cache页并注册RDMA、用请求ID与token摘要校验传输目标、FP8使cache体积与理想传输时延减半，可作为serving架构选型的参考实现。与此同时Cloudflare明确<strong>Infire</strong>已落后一代、不再用于新模型部署，说明自研引擎的人力维护成本正超过性能收益，多数团队应把工程投入押在<strong>SGLang</strong>与vLLM等社区生态。</p><p>来源：<a href="https://blog.cloudflare.com/open-sourcing-infire/" target="_blank" rel="noreferrer">The Cloudflare</a></p><p>原文标题：Open-sourcing Infire: Lessons from building an inference engine in Rust</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-311179">1、OpenAI发布GPT-6.3 Astra，代理编码基准领先且任务成本降至十分之一</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">GPT-6.3 Astra</span> <span class="md-tag">代理编码</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>OpenAI</strong>于2026年12月11日发布旗舰模型<strong>GPT-6.3 Astra</strong>，并同步推送到ChatGPT、<strong>Code</strong>x与API。该模型在Terminal-<strong>Bench 4.</strong>1<strong>代理编码</strong>任务得分<strong>67.3%</strong>、单任务成本4.40美元，在Vals <strong>Code</strong> Migration基准达到<strong>89.6%</strong>，ChatGPT付费用户额度提升至前代<strong>3倍</strong>；模型原生支持音频与视频token处理，可联合编码视频帧以降低分析成本，Codex与Responses API新增persistent mode，允许单任务持续工作最长<strong>24小时</strong>，在内部数学难题集上从<strong>67.3%</strong>提升到<strong>78.5%</strong>。</p><p>📌 <strong>总结</strong>：对技术路线而言，<strong>GPT-6.3 Astra</strong>以不变价格提供更强的<strong>代理编码</strong>与专业工作能力，说明前沿厂商竞争重心正从刷分转向单位任务成本与长时自主执行；原生音视频理解替代转录与抽帧工具链，会改变视频问答和语音Agent评测的产品架构；persistent mode让长周期工程任务成为可交付能力，预研与研发团队需重新评估Agent编排、上下文管理与算力预算。</p><p>来源：<a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noreferrer">OpenAI</a></p><p>原文标题：Introducing GPT‑6.3 Astra</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311841">2、Databricks 发布 Instructed-Retriever-2，用单一搜索模型覆盖三类企业数据</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Instructed-Retriever-2</span> <span class="md-tag">智能体搜索</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：12 月 11 日，<strong>Databricks</strong> 发布 <strong>Instructed-Retriever-2</strong>，把原先只覆盖文档的检索模型扩展为同时服务工作区资产（表、看板、<strong>Genie Agent</strong>）、文档以及经 <strong>MCP</strong> 接入的企业应用（<strong>Slack</strong>、<strong>Jira</strong>、<strong>Confluence</strong>、<strong>Google</strong> Drive）的单一搜索子智能体，由主智能体以工具或子代理方式调用。模型负责生成检索查询并对候选重排，只回传最高排名的证据，避免原始结果占满主智能体上下文；配合并行 <strong>Wide</strong> 与迭代 <strong>Deep</strong> 组合的 <strong>Wide</strong>&amp;<strong>Deep</strong> 搜索在质量、延迟与单次查询成本间取点。官方称其单独运行即快于并更准于 <strong>GLM-5.3</strong>、<strong>GPT-6 Luna</strong>、<strong>Claude Sonnet</strong> 5、<strong>Qwen3.8-27B</strong> 和 <strong>Claude Haiku 5.5</strong>，延迟约为后者一半。</p><p>📌 <strong>总结</strong>：该发布把企业智能体的检索环节从通用前沿模型代劳转为专用小模型承担，并通过上下文裁剪直接压低主智能体的 token 成本与端到端延迟，意味着检索可作为独立可优化、可替换的组件纳入 <strong>Agent</strong> 架构。同篇给出的工程改造更具参考价值：搜索库重写后高负载下吞吐提升 <strong>4 倍</strong>、平均延迟降 <strong>25%</strong>–<strong>65%</strong>，推理引擎优化使中位延迟降约 <strong>77%</strong>、网络开销降 <strong>31.5%</strong>、<strong>GPU</strong> serving 时间降 <strong>33.5%</strong>，说明检索类智能体的竞争力很大程度取决于 serving 与库层优化而非模型规模。</p><p>来源：<a href="https://aihot.news/items/vhsjqzk92hzabai3v43jsp0dp" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311819">3、Thinking Machines Lab开源Inkling 2 Mini Base预训练检查点</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Inkling 2 Mini Base</span> <span class="md-tag">开源基础模型</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：<strong>Thinking Machines</strong> Lab于2026年12月11日以Apache 2.0在Hugging Face开源<strong>Inkling 2 Mini Base</strong>，这是Inkling 2 Mini完成SFT与强化学习之前的预训练检查点。该模型沿用<strong>26.4B</strong>参数循环MoE架构，每token激活<strong>3.4B</strong>参数、三次传递合计<strong>5.4B</strong>，并经历专家剪枝和从更大内部基础模型蒸馏的修复阶段。发布目的是让研究者从无后训练偏置的起点研究角色训练、对齐与后训练方法，也可在Tinker上采样或做LoRA微调。</p><p>📌 <strong>总结</strong>：开放基础检查点把模型发布从“成品助手”转向“可研究起点”，使团队能在不继承开发者后训练人格和响应格式的前提下，自定义角色、试验中期训练与RL配方，并复现对齐对行为的影响。<strong>Apache 2.</strong>0权重和Tinker微调路径降低了后训练实验门槛，对做模型行为研究、角色训练和低成本领域适配的团队有直接复用价值；但该检查点不是开箱即用聊天模型，需自行承担后训练与评测工作。</p><p>来源：<a href="https://aihot.news/items/cbntyjcnhbjj5174qxir719by" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311944">4、Zyphra 开源 ZAYA1.5-8B-Diffusion，扩散解码提速 2.1 倍并支持 vLLM</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">ZAYA1.5-8B-Diffusion</span> <span class="md-tag">扩散语言模型</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：<strong>Zyphra</strong> 发布开源权重<strong>扩散语言模型</strong> <strong>ZAYA1.5-</strong>8B<strong>-Diffusion</strong>，采用 <strong>MoE</strong> 架构，总参数 <strong>8.8B</strong>、激活参数 <strong>1.3B</strong>，支持 <strong>131072 token</strong> 上下文。模型在同一前向传播中完成扩散草稿与自回归验证，官方称解码速度最高提升 <strong>2.1 倍</strong>，<strong>SWE-bench Verified</strong> 得分 <strong>61.1%</strong>。权重以 <strong>Apache 2.0</strong> 发布，并提供 vLLM 首日支持，便于在现有推理栈上直接部署验证，其中加速与基准成绩均为官方口径，尚待第三方复现。</p><p>📌 <strong>总结</strong>：自推测解码把草稿生成与验证压进同一前向传播，若 <strong>2.1 倍</strong>解码加速在外部复现成立，<strong>扩散语言模型</strong>将从研究演示走向可服务的推理选项，为低激活参数、长上下文场景提供 <strong>Transformer</strong> 之外的架构备选。<strong>Apache 2.0</strong> 权重叠加 vLLM 首日支持，降低了工程团队验证门槛，也意味着推理框架需要同时适配自回归与扩散两类解码路径。</p><p>来源：<a href="https://aihot.news/items/fb1l60mqc787vr572l12kd5q6" target="_blank" rel="noreferrer">AIHot Virxact 新闻资讯热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311816">5、Familiar 发布 27B 全双工语音模型，首词响应延迟 0.94 秒</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Familiar-1</span> <span class="md-tag">全双工语音</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：面向企业电话销售场景的语音 AI 公司 <strong>Familiar</strong> 发布 <strong>27B</strong> 端到端<strong>全双工语音</strong>模型 <strong>Familiar-1</strong>，提出一套适用于不同参数规模与架构的转换训练方法，把现有文本大模型转成原生语音交互模型，并已在 <strong>4B</strong>、<strong>9B</strong>、<strong>27B</strong> 三种规模验证，转换后分别保留文本基座约 <strong>87.3%</strong>、<strong>88.6%</strong> 和 <strong>90.0%</strong> 的评测成绩。模型每 80 毫秒同步处理用户音频输入与语音生成，自行决定保持沉默、开始说话或让出话轮，无需额外话轮检测与委派式推理。真人电话测试中首词响应中位延迟 <strong>0.94 秒</strong>，用户打断后停止说话中位耗时 <strong>0.48 秒</strong>。</p><p>📌 <strong>总结</strong>：该模型的意义在于把<strong>全双工语音</strong>能力从依赖外部 <strong>LLM</strong> 的级联架构，转向在单一模型内完成语音推理与话轮控制，从而削减一次模型调用带来的延迟与成本，也避免委派过程中上下文与情绪的丢失。编译优化后 <strong>27B</strong> 模型可在单张 <strong>A100 80GB</strong> 上以约 <strong>1.45 倍</strong>实时速度运行，说明中等规模全双工模型具备单卡部署可行性，对私有化语音客服的算力规划有直接参考价值；但关键成绩多来自团队自建基准，外部复现仍待观察。</p><p>来源：<a href="https://www.rtecommunity.dev/t/t_BNbwf5gQB6syuv" target="_blank" rel="noreferrer">RTE Community</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI安全、可信与治理</h2><h3 id="event-311164">1、Wiz 推出供应链网关，在安装前拦截恶意 npm/PyPI 包以约束 AI 编码智能体</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Wiz Supply Chain Gateway</span> <span class="md-tag">npm/PyPI 供应链投毒</span> <span class="md-tag">供应链风险</span></p><p>📋 <strong>要点</strong>：<strong>Wiz</strong> 于 12 月 11 日推出处于公开预览的 <strong>Supply Chain Gateway</strong>，部署在开发者机器与公共包仓库之间，对每一次 npm 与 <strong>PyPI</strong> 安装请求做内联判定。判定依据包括威胁情报中的已知恶意包、团队自定义策略、新发布版本的可配置冷却期、install hook 行为与包名仿冒检查，并可统一施加到 CI 流水线，使智能体在会话中自动选包与人工安装服从同一套规则。<strong>Wiz</strong> 引用 s1ngularity、<strong>Cline CLI</strong> 被投毒与 axios 事件说明恶意版本常在数小时内完成投递。</p><p>📌 <strong>总结</strong>：该方案把依赖治理时点从安装后扫描前移到安装前拦截，正面回应 AI 编码智能体以机器速度选包、把恶意 postinstall 脚本带上高权限工作站的现实风险。对平台与安全架构而言，依赖网关需与 CI、终端传感器和凭据图谱联动，形成从包到云资源的可追溯链路；对预研规划，智能体自主决策带来的供应链攻击面正在成为 <strong>Agent</strong> 运行时的必备准入控制项，而非可选加固。</p><p>来源：<a href="https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway" target="_blank" rel="noreferrer">Wiz Blog - AI Security</a></p><p>原文标题：Introducing Wiz Supply Chain Gateway</p></div></details><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信设备供应商</h2></section><section class="report-tab-panel" data-report-panel="report-tabs-0-1"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-311390">1、DoorDash 用 MCP 兼容网关解耦搜索，LLM 检索成本降 98% 且准确率不降</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">DoorDash DSG</span> <span class="md-tag">MCP 搜索网关</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：<strong>DoorDash</strong> 为其 <strong>LLM</strong> 查询理解系统自研了兼容 <strong>MCP</strong> 的解耦式搜索增强网关 <strong>DSG</strong>，把证据检索与模型推理拆开，应用无需更换底层模型即可切换搜索服务商。请求先经过查询归一化、精确缓存与语义缓存，未命中时再按 <strong>YAML</strong> 适配器路由至 <strong>Serper</strong>、<strong>Bright Data</strong>、<strong>Firecrawl</strong>、<strong>Exa</strong>、<strong>Tavily</strong> 或 <strong>OpenAI</strong>、<strong>Anthropic</strong> 原生搜索，单家失败可切换备用；遥测记录服务商选择、缓存命中、检索深度、延迟与成本。评估显示，7,988 条零售查询准确率 <strong>93.90%</strong>，高于原生搜索的 <strong>93.40%</strong>；每千条搜索成本由 7.90 美元降至 0.11 美元，长尾查询由 10.37 美元降至 0.146 美元，均不含模型推理成本。</p><p>📌 <strong>总结</strong>：缓存预热后命中率从 <strong>6.2%</strong> 升至 <strong>99.4%</strong>，平均延迟由 4570 毫秒降至 1465 毫秒，成本降至每千条 0.0045 美元，说明把检索层从模型 <strong>API</strong> 中解耦出来可以同时改善成本、延迟与可观测性。但 <strong>DoorDash</strong> 也承认在强调信息时效性的 <strong>FreshQA</strong> 上原生搜索更优，多跳推理与第三方搜索可靠性仍是短板，这划清了该架构的适用边界：适合稳定事实型检索与高并发查询理解，而非强时效或多跳证据聚合场景。</p><p>来源：<a href="https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&amp;amp;utm_medium=article" target="_blank" rel="noreferrer">InfoQ AI &amp; LLM</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311792">2、Cisco 用 IQ MCP Server 串联多租户运维，MSP 免写中间件落地 AgenticOps</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">Cisco IQ MCP Server</span> <span class="md-tag">AgenticOps</span> <span class="md-tag">运维效率提升</span></p><p>📋 <strong>要点</strong>：2026年12月11日，<strong>Cisco</strong> 在合作伙伴博客发布系列第二篇，说明 <strong>MSP</strong> 如何用 <strong>Cisco</strong> IQ 的 <strong>Product</strong>、<strong>Asset</strong>、<strong>Assessment</strong>、<strong>Lifecycle</strong>、<strong>Conformance</strong> &amp; <strong>Standards</strong> 五类 <strong>REST API</strong> 与官方 <strong>Cisco IQ MCP Server</strong> 构建 <strong>AgenticOps</strong>。具体做法是让 AI 智能体在严格只读的发现循环中并行拉取 <strong>Meraki</strong> 分支与 <strong>Catalyst</strong> 园区的多租户清单、计算暴露面并生成结构化变更工单，由 <strong>NOC</strong> 工程师签核后再执行写入，Cisco 称该路径不需要自研中间件或专职软件团队。</p><p>📌 <strong>总结</strong>：对运营商与企业运维团队，这意味着跨多租户的网络巡检、漏洞评分与生命周期核查可收敛为 <strong>MCP</strong> 工具调用，工程师产出从脚本语法转向运维意图描述，排障人力结构随之变化。其只读发现加人工签核的约束，为智能体在核心网等高敏环境的权限边界提供可借鉴模板：先做可审计的读侧自动化，再逐步开放写操作。风险在于效果依赖厂商 <strong>API</strong> 覆盖度与目录完整性，后续需关注多 <strong>MCP</strong> 编排的实测数据而非厂商叙述。</p><p>来源：<a href="https://blogs.cisco.com/partner/this-is-the-way-how-msps-turn-cisco-iq-apis-and-mcp-into-practical-agenticops" target="_blank" rel="noreferrer">Cisco</a></p><p>原文标题：This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI推理与服务加速</h2><h3 id="event-311406">1、Cloudflare开源Rust推理引擎Infire，Kimi K2.7 Code预填吞吐比SGLang高44%</h3><p><span class="md-tag">AI推理与服务加速</span> <span class="md-tag">Infire</span> <span class="md-tag">PD分离</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：2026年12月11日，Cloudflare以Apache 2.0开源Rust编写的推理引擎<strong>Infire</strong>：路由、prefill、decode三类服务分离，prefill在TP4与PP2、decode在TP8与PP1的8×H200节点上运行，经Mooncake传输引擎用RDMA直接搬运KV cache并支持FP8布局，省去CPU中转；内部基准显示运行Kimi <strong>K2.7</strong> Code时prefill吞吐较<strong>SGLang</strong> 0.5.18高约<strong>44%</strong>、decode高约<strong>14%</strong>，<strong>Workers</strong> AI转<strong>PD分离</strong>后p90单token耗时约降<strong>3倍</strong>。</p><p>📌 <strong>总结</strong>：它给出<strong>PD分离</strong>工程化的可复用细节：GPU内存预分配KV cache页并注册RDMA、用请求ID与token摘要校验传输目标、FP8使cache体积与理想传输时延减半，可作为serving架构选型的参考实现。与此同时Cloudflare明确<strong>Infire</strong>已落后一代、不再用于新模型部署，说明自研引擎的人力维护成本正超过性能收益，多数团队应把工程投入押在<strong>SGLang</strong>与vLLM等社区生态。</p><p>来源：<a href="https://blog.cloudflare.com/open-sourcing-infire/" target="_blank" rel="noreferrer">The Cloudflare</a></p><p>原文标题：Open-sourcing Infire: Lessons from building an inference engine in Rust</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI模型</h2><h3 id="event-311179">1、OpenAI发布GPT-6.3 Astra，代理编码基准领先且任务成本降至十分之一</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">GPT-6.3 Astra</span> <span class="md-tag">代理编码</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：<strong>OpenAI</strong>于2026年12月11日发布旗舰模型<strong>GPT-6.3 Astra</strong>，并同步推送到ChatGPT、<strong>Code</strong>x与API。该模型在Terminal-<strong>Bench 4.</strong>1<strong>代理编码</strong>任务得分<strong>67.3%</strong>、单任务成本4.40美元，在Vals <strong>Code</strong> Migration基准达到<strong>89.6%</strong>，ChatGPT付费用户额度提升至前代<strong>3倍</strong>；模型原生支持音频与视频token处理，可联合编码视频帧以降低分析成本，Codex与Responses API新增persistent mode，允许单任务持续工作最长<strong>24小时</strong>，在内部数学难题集上从<strong>67.3%</strong>提升到<strong>78.5%</strong>。</p><p>📌 <strong>总结</strong>：对技术路线而言，<strong>GPT-6.3 Astra</strong>以不变价格提供更强的<strong>代理编码</strong>与专业工作能力，说明前沿厂商竞争重心正从刷分转向单位任务成本与长时自主执行；原生音视频理解替代转录与抽帧工具链，会改变视频问答和语音Agent评测的产品架构；persistent mode让长周期工程任务成为可交付能力，预研与研发团队需重新评估Agent编排、上下文管理与算力预算。</p><p>来源：<a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noreferrer">OpenAI</a></p><p>原文标题：Introducing GPT‑6.3 Astra</p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311841">2、Databricks 发布 Instructed-Retriever-2，用单一搜索模型覆盖三类企业数据</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Instructed-Retriever-2</span> <span class="md-tag">智能体搜索</span> <span class="md-tag">成本下降</span></p><p>📋 <strong>要点</strong>：12 月 11 日，<strong>Databricks</strong> 发布 <strong>Instructed-Retriever-2</strong>，把原先只覆盖文档的检索模型扩展为同时服务工作区资产（表、看板、<strong>Genie Agent</strong>）、文档以及经 <strong>MCP</strong> 接入的企业应用（<strong>Slack</strong>、<strong>Jira</strong>、<strong>Confluence</strong>、<strong>Google</strong> Drive）的单一搜索子智能体，由主智能体以工具或子代理方式调用。模型负责生成检索查询并对候选重排，只回传最高排名的证据，避免原始结果占满主智能体上下文；配合并行 <strong>Wide</strong> 与迭代 <strong>Deep</strong> 组合的 <strong>Wide</strong>&amp;<strong>Deep</strong> 搜索在质量、延迟与单次查询成本间取点。官方称其单独运行即快于并更准于 <strong>GLM-5.3</strong>、<strong>GPT-6 Luna</strong>、<strong>Claude Sonnet</strong> 5、<strong>Qwen3.8-27B</strong> 和 <strong>Claude Haiku 5.5</strong>，延迟约为后者一半。</p><p>📌 <strong>总结</strong>：该发布把企业智能体的检索环节从通用前沿模型代劳转为专用小模型承担，并通过上下文裁剪直接压低主智能体的 token 成本与端到端延迟，意味着检索可作为独立可优化、可替换的组件纳入 <strong>Agent</strong> 架构。同篇给出的工程改造更具参考价值：搜索库重写后高负载下吞吐提升 <strong>4 倍</strong>、平均延迟降 <strong>25%</strong>–<strong>65%</strong>，推理引擎优化使中位延迟降约 <strong>77%</strong>、网络开销降 <strong>31.5%</strong>、<strong>GPU</strong> serving 时间降 <strong>33.5%</strong>，说明检索类智能体的竞争力很大程度取决于 serving 与库层优化而非模型规模。</p><p>来源：<a href="https://aihot.news/items/vhsjqzk92hzabai3v43jsp0dp" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311819">3、Thinking Machines Lab开源Inkling 2 Mini Base预训练检查点</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Inkling 2 Mini Base</span> <span class="md-tag">开源基础模型</span> <span class="md-tag">研发效率提升</span></p><p>📋 <strong>要点</strong>：<strong>Thinking Machines</strong> Lab于2026年12月11日以Apache 2.0在Hugging Face开源<strong>Inkling 2 Mini Base</strong>，这是Inkling 2 Mini完成SFT与强化学习之前的预训练检查点。该模型沿用<strong>26.4B</strong>参数循环MoE架构，每token激活<strong>3.4B</strong>参数、三次传递合计<strong>5.4B</strong>，并经历专家剪枝和从更大内部基础模型蒸馏的修复阶段。发布目的是让研究者从无后训练偏置的起点研究角色训练、对齐与后训练方法，也可在Tinker上采样或做LoRA微调。</p><p>📌 <strong>总结</strong>：开放基础检查点把模型发布从“成品助手”转向“可研究起点”，使团队能在不继承开发者后训练人格和响应格式的前提下，自定义角色、试验中期训练与RL配方，并复现对齐对行为的影响。<strong>Apache 2.</strong>0权重和Tinker微调路径降低了后训练实验门槛，对做模型行为研究、角色训练和低成本领域适配的团队有直接复用价值；但该检查点不是开箱即用聊天模型，需自行承担后训练与评测工作。</p><p>来源：<a href="https://aihot.news/items/cbntyjcnhbjj5174qxir719by" target="_blank" rel="noreferrer">AIHot Virxact 一手信源热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311944">4、Zyphra 开源 ZAYA1.5-8B-Diffusion，扩散解码提速 2.1 倍并支持 vLLM</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">ZAYA1.5-8B-Diffusion</span> <span class="md-tag">扩散语言模型</span> <span class="md-tag">架构替代</span></p><p>📋 <strong>要点</strong>：<strong>Zyphra</strong> 发布开源权重<strong>扩散语言模型</strong> <strong>ZAYA1.5-</strong>8B<strong>-Diffusion</strong>，采用 <strong>MoE</strong> 架构，总参数 <strong>8.8B</strong>、激活参数 <strong>1.3B</strong>，支持 <strong>131072 token</strong> 上下文。模型在同一前向传播中完成扩散草稿与自回归验证，官方称解码速度最高提升 <strong>2.1 倍</strong>，<strong>SWE-bench Verified</strong> 得分 <strong>61.1%</strong>。权重以 <strong>Apache 2.0</strong> 发布，并提供 vLLM 首日支持，便于在现有推理栈上直接部署验证，其中加速与基准成绩均为官方口径，尚待第三方复现。</p><p>📌 <strong>总结</strong>：自推测解码把草稿生成与验证压进同一前向传播，若 <strong>2.1 倍</strong>解码加速在外部复现成立，<strong>扩散语言模型</strong>将从研究演示走向可服务的推理选项，为低激活参数、长上下文场景提供 <strong>Transformer</strong> 之外的架构备选。<strong>Apache 2.0</strong> 权重叠加 vLLM 首日支持，降低了工程团队验证门槛，也意味着推理框架需要同时适配自回归与扩散两类解码路径。</p><p>来源：<a href="https://aihot.news/items/fb1l60mqc787vr572l12kd5q6" target="_blank" rel="noreferrer">AIHot Virxact 新闻资讯热点</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><h3 id="event-311816">5、Familiar 发布 27B 全双工语音模型，首词响应延迟 0.94 秒</h3><p><span class="md-tag">AI模型</span> <span class="md-tag">Familiar-1</span> <span class="md-tag">全双工语音</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：面向企业电话销售场景的语音 AI 公司 <strong>Familiar</strong> 发布 <strong>27B</strong> 端到端<strong>全双工语音</strong>模型 <strong>Familiar-1</strong>，提出一套适用于不同参数规模与架构的转换训练方法，把现有文本大模型转成原生语音交互模型，并已在 <strong>4B</strong>、<strong>9B</strong>、<strong>27B</strong> 三种规模验证，转换后分别保留文本基座约 <strong>87.3%</strong>、<strong>88.6%</strong> 和 <strong>90.0%</strong> 的评测成绩。模型每 80 毫秒同步处理用户音频输入与语音生成，自行决定保持沉默、开始说话或让出话轮，无需额外话轮检测与委派式推理。真人电话测试中首词响应中位延迟 <strong>0.94 秒</strong>，用户打断后停止说话中位耗时 <strong>0.48 秒</strong>。</p><p>📌 <strong>总结</strong>：该模型的意义在于把<strong>全双工语音</strong>能力从依赖外部 <strong>LLM</strong> 的级联架构，转向在单一模型内完成语音推理与话轮控制，从而削减一次模型调用带来的延迟与成本，也避免委派过程中上下文与情绪的丢失。编译优化后 <strong>27B</strong> 模型可在单张 <strong>A100 80GB</strong> 上以约 <strong>1.45 倍</strong>实时速度运行，说明中等规模全双工模型具备单卡部署可行性，对私有化语音客服的算力规划有直接参考价值；但关键成绩多来自团队自建基准，外部复现仍待观察。</p><p>来源：<a href="https://www.rtecommunity.dev/t/t_BNbwf5gQB6syuv" target="_blank" rel="noreferrer">RTE Community</a></p><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>AI安全、可信与治理</h2><h3 id="event-311164">1、Wiz 推出供应链网关，在安装前拦截恶意 npm/PyPI 包以约束 AI 编码智能体</h3><p><span class="md-tag">AI安全、可信与治理</span> <span class="md-tag">Wiz Supply Chain Gateway</span> <span class="md-tag">npm/PyPI 供应链投毒</span> <span class="md-tag">供应链风险</span></p><p>📋 <strong>要点</strong>：<strong>Wiz</strong> 于 12 月 11 日推出处于公开预览的 <strong>Supply Chain Gateway</strong>，部署在开发者机器与公共包仓库之间，对每一次 npm 与 <strong>PyPI</strong> 安装请求做内联判定。判定依据包括威胁情报中的已知恶意包、团队自定义策略、新发布版本的可配置冷却期、install hook 行为与包名仿冒检查，并可统一施加到 CI 流水线，使智能体在会话中自动选包与人工安装服从同一套规则。<strong>Wiz</strong> 引用 s1ngularity、<strong>Cline CLI</strong> 被投毒与 axios 事件说明恶意版本常在数小时内完成投递。</p><p>📌 <strong>总结</strong>：该方案把依赖治理时点从安装后扫描前移到安装前拦截，正面回应 AI 编码智能体以机器速度选包、把恶意 postinstall 脚本带上高权限工作站的现实风险。对平台与安全架构而言，依赖网关需与 CI、终端传感器和凭据图谱联动，形成从包到云资源的可追溯链路；对预研规划，智能体自主决策带来的供应链攻击面正在成为 <strong>Agent</strong> 运行时的必备准入控制项，而非可选加固。</p><p>来源：<a href="https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway" target="_blank" rel="noreferrer">Wiz Blog - AI Security</a></p><p>原文标题：Introducing Wiz Supply Chain Gateway</p></div></details></section><section class="report-tab-panel" data-report-panel="report-tabs-0-2"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-3"><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>通信设备供应商</h2></section><section class="report-tab-panel" data-report-panel="report-tabs-0-4"><details class="report-collapse" open><summary>AI核心技术板块</summary><div class="report-collapse-body"><hr><h2>智能体平台、协议与执行系统</h2><h3 id="event-311385">1、南洋理工联合微软研究院提出 SEEK，机器人未见场景成功率升至75.0%</h3><p><span class="md-tag">智能体平台、协议与执行系统</span> <span class="md-tag">SEEK</span> <span class="md-tag">机器人操作自进化</span> <span class="md-tag">性能提升</span></p><p>📋 <strong>要点</strong>：南洋理工大学、微软研究院与新加坡国立大学联合提出 <strong>SEEK</strong> 框架，针对通用大模型直接控制机器人时每次尝试都像第一次、经验随任务结束丢失的问题，在不修改模型参数、不使用示范数据的前提下把执行经验沉淀为两部分：可复用的程序策略 <strong>SEPP</strong> 承担重复决策，持久动作效果库 <strong>PAEB</strong> 记录每步观测、动作与实测后果。模型仅在程序求助或进度停滞时被调用，并在每次尝试后复盘决定保留、替换或回退程序。在 <strong>RoboDojo</strong> 的34个非 <strong>Open</strong> 任务、340局未见场景上，成功率由<strong>40.7%</strong>升至<strong>75.0%</strong>，每局模型调用从63.2次降至14.1次。</p><p>📌 <strong>总结</strong>：该结果说明机器人操作的能力增长可以不完全依赖底座模型换代，而由程序沉淀加效果记忆承担，这对具身智能的工程架构有两点直接影响：一是把高频重复推理从模型侧迁移到可执行程序，显著压低每局模型调用与 token 成本；二是给出可回退的经验版本管理机制，使失败记录变成可检索资产。对核心网运维等同样存在高频重复操作与低频长尾异常的 <strong>Agent</strong> 场景，这种双留存结构具备迁移参考价值；但真机任务提升幅度为<strong>24.5%</strong>、明显低于仿真，说明定位与操作精度仍受底层控制限制。</p><p>来源：<a href="https://mp.weixin.qq.com/s?__biz=MzIwMTc4ODE0Mw==&amp;amp;mid=2247724516&amp;amp;idx=2&amp;amp;sn=e3e8c056be3d716fafd436904eb2e4ce" target="_blank" rel="noreferrer">PaperWeekly 微信公众号 RSS</a></p></div></details></section><section class="report-tab-panel" data-report-panel="report-tabs-0-5"><ul><li>暂无入选条目</li></ul></section><section class="report-tab-panel" data-report-panel="report-tabs-0-6"><ul><li>暂无入选条目</li></ul></section></div></div><div class="report-return-row"><a class="report-return-button" href="#report-return-daily-headlines" data-report-return-target="report-return-daily-headlines">返回</a></div><hr><h2>快报候选</h2><ul><li><a href="#event-311179">OpenAI发布GPT-6.3 Astra，代理编码基准领先且任务成本降至十分之一</a></li><li><a href="#event-311390">DoorDash 用 MCP 兼容网关解耦搜索，LLM 检索成本降 98% 且准确率不降</a></li><li><a href="#event-311841">Databricks 发布 Instructed-Retriever-2，用单一搜索模型覆盖三类企业数据</a></li><li><a href="#event-311819">Thinking Machines Lab开源Inkling 2 Mini Base预训练检查点</a></li></ul><h2>统计</h2><table class="md-table"><tr><th>板块</th><th>条目数</th></tr><tr><td>AI模型</td><td>5</td></tr><tr><td>智能体平台、协议与执行系统</td><td>3</td></tr><tr><td>通信设备供应商</td><td>0</td></tr><tr><td>AI推理与服务加速</td><td>1</td></tr><tr><td>AI安全、可信与治理</td><td>1</td></tr><tr><td><strong>合计</strong></td><td><strong>10</strong></td></tr></table>
+    </article>
+  </main>
+  <script>
+document.querySelectorAll("[data-report-tabs]").forEach((container) => {
+  const buttons = Array.from(container.querySelectorAll("[data-report-tab]"));
+  const panels = Array.from(container.querySelectorAll("[data-report-panel]"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.reportTab;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      panels.forEach((panel) => panel.classList.toggle("active", panel.dataset.reportPanel === target));
+    });
+  });
+});
+function activateReportPanelForElement(element) {
+  const panel = element && element.closest("[data-report-panel]");
+  if (!panel) return;
+  const tabs = panel.closest("[data-report-tabs]");
+  if (!tabs) return;
+  const panelId = panel.dataset.reportPanel;
+  tabs.querySelectorAll("[data-report-tab]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.reportTab === panelId);
+  });
+  tabs.querySelectorAll("[data-report-panel]").forEach((item) => {
+    item.classList.toggle("active", item === panel);
+  });
+}
+document.querySelectorAll("[data-report-return-target]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    const targetId = button.dataset.reportReturnTarget || "";
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    activateReportPanelForElement(target);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target.id && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${target.id}`);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
